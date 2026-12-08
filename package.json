@@ -15,7 +15,8 @@
     "test:etiqueta": "node --experimental-strip-types --test tests/etiqueta.test.mjs",
     "test:cargar": "node --experimental-strip-types --test tests/cargar.test.mjs",
     "test:hooks": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/iniciarCarga.test.mjs",
-    "test:estado": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/estadoGlobal.test.mjs"
+    "test:estado": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/estadoGlobal.test.mjs",
+    "test:formatos": "node --experimental-strip-types --test tests/filtros.test.mjs tests/formatos.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
