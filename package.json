@@ -11,7 +11,8 @@
     "test:catalogo": "node --experimental-strip-types --test tests/catalogo.test.mjs",
     "test:filtrar": "node --experimental-strip-types --test tests/filtrar.test.mjs",
     "test:resumir": "node --experimental-strip-types --test tests/resumir.test.mjs",
-    "test:reclutar": "node --experimental-strip-types --test tests/reclutar.test.mjs"
+    "test:reclutar": "node --experimental-strip-types --test tests/reclutar.test.mjs",
+    "test:etiqueta": "node --experimental-strip-types --test tests/etiqueta.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
