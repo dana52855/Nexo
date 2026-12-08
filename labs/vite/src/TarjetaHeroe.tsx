@@ -3,9 +3,11 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 type TarjetaHeroeProps = {
   heroe: Heroe;
   onReclutar: (heroe: Heroe) => void;
+  reclutado?: boolean;
+  equipoCompleto?: boolean;
 };
 
-export function TarjetaHeroe({ heroe, onReclutar }: TarjetaHeroeProps) {
+export function TarjetaHeroe({ heroe, onReclutar, reclutado = false, equipoCompleto = false }: TarjetaHeroeProps) {
   const arte = heroe.arte;
   const estadisticas = {
     Fuerza: heroe.fuerza,
@@ -41,8 +43,12 @@ export function TarjetaHeroe({ heroe, onReclutar }: TarjetaHeroeProps) {
             </div>
           ))}
         </dl>
-        <button type="button" onClick={() => onReclutar(heroe)}>
-          Reclutar
+        <button
+          type="button"
+          disabled={reclutado || equipoCompleto}
+          onClick={() => onReclutar(heroe)}
+        >
+          {reclutado ? "Reclutado" : equipoCompleto ? "Equipo completo" : "Reclutar"}
         </button>
       </div>
     </article>
