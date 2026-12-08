@@ -8,7 +8,7 @@ import { useSesion } from "../context/sesion";
 import { useEquipo } from "../context/equipo";
 import { EditorEquipo, type DatosEquipo } from "./EditorEquipo";
 
-export function FormularioEquipo() {
+export function FormularioEquipo({ onGuardado }: { onGuardado?: () => void } = {}) {
   const { sesion, gestionarErrorPrivado } = useSesion();
   const { ids, despachar } = useEquipo();
   const [resultado, setResultado] = useState<Equipo | null>(null);
@@ -24,6 +24,7 @@ export function FormularioEquipo() {
       // guardarEquipoTipado llama crearEquipo y valida su JSON con interpretarEquipo.
       const equipo = await guardarEquipoTipado(sesion.token, datos);
       setResultado(equipo);
+      onGuardado?.();
       if (equipo.integrantes.length <= 4 && new Set(equipo.integrantes).size === equipo.integrantes.length) {
         despachar({ tipo: "vaciar" });
         equipo.integrantes.forEach(id => despachar({ tipo: "añadir", id }));
