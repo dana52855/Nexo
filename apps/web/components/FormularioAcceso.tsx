@@ -1,42 +1,50 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { iniciarSesion, registrarUsuario } from "../lib/autenticacion";
+import { iniciarSesion, registrarUsuario, type Credenciales } from "../lib/autenticacion";
+import { erroresPorCampo } from "../lib/erroresFormulario";
 import { useSesion } from "../context/sesion";
 
+const accesoSchema = z.object({
+  usuario: z.string().trim().min(1, "Introduce tu alias."),
+  clave: z.string().min(1, "Introduce tu clave."),
+});
+
 export function FormularioAcceso() {
+  const uid = useId();
   const { sesion, guardarSesion } = useSesion();
   const router = useRouter();
   const [registro, setRegistro] = useState(false);
-  const [usuario, setUsuario] = useState("");
-  const [clave, setClave] = useState("");
-  const [ocupado, setOcupado] = useState(false);
-  const [error, setError] = useState("");
   const bloqueo = useRef(false);
+  const { register, handleSubmit, reset, getValues, setError, clearErrors,
+    formState: { errors, isSubmitting } } = useForm<Credenciales>({
+    resolver: zodResolver(accesoSchema),
+    defaultValues: { usuario: "", clave: "" },
+  });
 
-  async function enviar(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault();
+  async function enviar(datos: Credenciales) {
     if (bloqueo.current) return;
-    setError("");
-    if (!usuario.trim() || !clave) {
-      setError("Introduce tu alias y clave.");
-      return;
-    }
     bloqueo.current = true;
-    setOcupado(true);
+    clearErrors("root");
     try {
-      const datos = { usuario: usuario.trim(), clave };
-      const resultado = await (registro ? registrarUsuario(datos) : iniciarSesion(datos));
+      const validacion = accesoSchema.safeParse(datos);
+      if (!validacion.success) return;
+      const resultado = await (registro ? registrarUsuario(validacion.data) : iniciarSesion(validacion.data));
       guardarSesion(resultado);
-      setClave("");
+      reset({ usuario: "", clave: "" });
       router.replace("/");
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : "No se pudo completar el acceso.");
+      setError("root.servidor", { message: fallo instanceof Error ? fallo.message : "No se pudo completar el acceso." });
+      for (const [campo, mensaje] of Object.entries(erroresPorCampo(fallo))) {
+        if (campo === "usuario" || campo === "clave") setError(campo, { type: "server", message: mensaje });
+      }
     } finally {
       bloqueo.current = false;
-      setOcupado(false);
     }
   }
 
@@ -44,26 +52,25 @@ export function FormularioAcceso() {
 
   return (
     <section aria-label="Acceso a Nexo">
-      <button type="button" disabled={ocupado} onClick={() => {
+      <button type="button" disabled={isSubmitting} onClick={() => {
         setRegistro(actual => !actual);
-        setError("");
-        setClave("");
+        reset({ usuario: getValues("usuario"), clave: "" });
       }}>{registro ? "Volver a ingresar" : "Crear una cuenta"}</button>
-      <form className="form-rest" onSubmit={enviar}>
+      <form className="form-rest" onSubmit={handleSubmit(enviar)} noValidate>
         <h2>{registro ? "Registro" : "Inicio de sesión"}</h2>
-        <label>Alias
-          <input name="usuario" autoComplete="username" required value={usuario} disabled={ocupado}
-            onChange={evento => setUsuario(evento.target.value)} />
-        </label>
-        <label>Clave
-          <input name="clave" type="password" autoComplete={registro ? "new-password" : "current-password"} required
-            value={clave} disabled={ocupado} onChange={evento => setClave(evento.target.value)} />
-        </label>
-        {error && <p role="alert">{error}</p>}
-        <button type="submit" disabled={ocupado}>
-          {ocupado ? registro ? "Registrando…" : "Ingresando…" : registro ? "Registrarme" : "Ingresar"}
+        <label htmlFor={uid + "-usuario"}>Alias</label>
+        <input id={uid + "-usuario"} {...register("usuario")} autoComplete="username" disabled={isSubmitting}
+          aria-invalid={!!errors.usuario} aria-describedby={errors.usuario ? uid + "-error-usuario" : undefined} />
+        {errors.usuario && <p className="error-campo" role="alert" id={uid + "-error-usuario"}>{errors.usuario.message}</p>}
+        <label htmlFor={uid + "-clave"}>Clave</label>
+        <input id={uid + "-clave"} {...register("clave")} type="password" autoComplete={registro ? "new-password" : "current-password"}
+          disabled={isSubmitting} aria-invalid={!!errors.clave} aria-describedby={errors.clave ? uid + "-error-clave" : undefined} />
+        {errors.clave && <p className="error-campo" role="alert" id={uid + "-error-clave"}>{errors.clave.message}</p>}
+        {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? registro ? "Registrando…" : "Ingresando…" : registro ? "Registrarme" : "Ingresar"}
         </button>
-        {ocupado && <p role="status">Procesando solicitud…</p>}
+        {isSubmitting && <p role="status">Procesando solicitud…</p>}
       </form>
     </section>
   );
