@@ -10,7 +10,7 @@ import { listarAsignaciones } from "../lib/operaciones";
 import { interpretarAsignacion, interpretarAsignaciones, type Asignacion } from "../lib/respuestaMision";
 import type { Equipo } from "../lib/respuestaEquipo";
 
-function AsignadorPrivado({ token, misionId }: { token: string; misionId: number }) {
+function AsignadorPrivado({ token, misionId, revisionEquipos }: { token: string; misionId: number; revisionEquipos: number }) {
   const { gestionarErrorPrivado } = useSesion();
   const [equipos, setEquipos] = useState<Equipo[]>([]);
   const [asignaciones, setAsignaciones] = useState<Asignacion[]>([]);
@@ -25,6 +25,7 @@ function AsignadorPrivado({ token, misionId }: { token: string; misionId: number
 
   useEffect(() => {
     let vigente = true;
+    setCargando(true);
     async function cargar() {
       try {
         const [listaEquipos, listaAsignaciones] = await Promise.all([
@@ -47,7 +48,7 @@ function AsignadorPrivado({ token, misionId }: { token: string; misionId: number
     }
     void cargar();
     return () => { vigente = false; };
-  }, [token, misionId, intento, gestionarErrorPrivado]);
+  }, [token, misionId, intento, revisionEquipos, gestionarErrorPrivado]);
 
   function recargar() {
     setCargando(true);
@@ -124,8 +125,8 @@ function AsignadorPrivado({ token, misionId }: { token: string; misionId: number
   );
 }
 
-export function AsignadorEquipo({ misionId }: { misionId: number }) {
+export function AsignadorEquipo({ misionId, revisionEquipos }: { misionId: number; revisionEquipos: number }) {
   const { sesion } = useSesion();
   if (!sesion) return <p><Link href="/ingresar">Ingresa</Link> para asignar un equipo guardado.</p>;
-  return <AsignadorPrivado key={sesion.token + ":" + misionId} token={sesion.token} misionId={misionId} />;
+  return <AsignadorPrivado key={sesion.token + ":" + misionId} token={sesion.token} misionId={misionId} revisionEquipos={revisionEquipos} />;
 }
