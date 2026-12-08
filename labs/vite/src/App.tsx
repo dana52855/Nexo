@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
-import { serializarFiltros } from "../../../packages/dominio/filtros";
-import { Catalogo } from "./Catalogo";
+import { serializarFiltros } from "@dominio/filtros";
+import { Catalogo } from "@/Catalogo";
 import { EstadoCatalogo } from "./EstadoCatalogo";
 import { Aviso } from "./ui";
 import { EquipoProvider, useEquipo } from "./EquipoContext";
