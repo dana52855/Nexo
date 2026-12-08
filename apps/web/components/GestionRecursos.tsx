@@ -205,7 +205,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
       <ul className="lista-rendering">
         {lista.map((item) => (
           <li key={item.id}>
-            <strong>{typeof item.nombre === "string" ? item.nombre : "Asignación " + item.id}</strong>
+            <strong>{typeof item.nombre === "string" ? item.nombre : (esEquipo ? "Equipo " : "Asignación ") + item.id}</strong>
             <p>ID: {item.id}</p>
             <div className="acciones-rest">
               <button type="button" disabled={deshabilitado} onClick={() => consultar(item.id)}>Consultar</button>
@@ -246,7 +246,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
           </div>
         </form>
       )}
-      <dialog ref={dialogo} aria-label={"Eliminar " + singular} onCancel={() => setConfirmar(null)}>
+      <dialog ref={dialogo} aria-label={"Eliminar " + singular} onCancel={(evento) => { evento.preventDefault(); setConfirmar(null); }}>
         <h3>¿Eliminar {singular} {confirmar}?</h3>
         <p>Esta operación no se puede deshacer.</p>
         <div className="acciones-rest">
