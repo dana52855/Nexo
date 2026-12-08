@@ -50,3 +50,11 @@ test("JSON exitoso inválido rechaza", async (t) => {
   t.mock.method(globalThis, "fetch", async () => new Response("no JSON"));
   await assert.rejects(obtenerHeroe(37), SyntaxError);
 });
+
+test("conserva error.mensaje anidado de la API en los tres métodos", async (t) => {
+  const mensaje = "No tienes autorización";
+  t.mock.method(globalThis, "fetch", async () => Response.json({ error: { codigo: "denegado", mensaje }, mensaje: "No usar este mensaje" }, { status: 403 }));
+  for (const invocar of [() => obtenerHeroes(1), () => obtenerHeroe(37), () => crearEquipo("t", entrada)]) {
+    await assert.rejects(invocar(), error => error instanceof Error && error.status === 403 && error.message === mensaje);
+  }
+});
