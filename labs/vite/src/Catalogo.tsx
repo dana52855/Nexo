@@ -131,7 +131,6 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
           <form
             className="buscador filtros-catalogo"
             aria-label="Filtros del catálogo"
-            onChange={evento => aplicarFormulario(evento.currentTarget)}
             onSubmit={evento => {
               evento.preventDefault();
               aplicarFormulario(evento.currentTarget);
@@ -144,10 +143,14 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
               type="search"
               value={filtros.nombre}
               placeholder="Ej. Bruma"
-              onChange={() => {}}
+              onChange={evento => {
+                if (evento.currentTarget.form) aplicarFormulario(evento.currentTarget.form);
+              }}
             />
             <label htmlFor="filtrar-rol">Rol</label>
-            <select id="filtrar-rol" name="rol" value={filtros.rol} onChange={() => {}}>
+            <select id="filtrar-rol" name="rol" value={filtros.rol} onChange={evento => {
+                if (evento.currentTarget.form) aplicarFormulario(evento.currentTarget.form);
+              }}>
               <option value="">Todos los roles</option>
               {filtros.rol !== "" && !rolesDisponibles.includes(filtros.rol) && (
                 <option value={filtros.rol}>{filtros.rol} (no disponible)</option>
