@@ -16,7 +16,7 @@ export default function Planificador({ heroes }: { heroes: Heroe[] }) {
   return (
     <section aria-labelledby="titulo-planificador">
       <h2 id="titulo-planificador">Planificador interactivo</h2>
-      <p>Formación local; guardar y asignar en la API se implementa en los pasos siguientes.</p>
+      <p>Forma el equipo y utiliza el panel lateral para guardarlo y asignarlo a la misión.</p>
       <p role="status">{ids.length} de 4 integrantes · {resumen.coste} créditos · Potencia {resumen.potencia}</p>
       {equipo.length !== ids.length && <p role="alert">Hay IDs no disponibles; los totales son parciales.</p>}
       <ul>
