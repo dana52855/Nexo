@@ -14,7 +14,8 @@
     "test:reclutar": "node --experimental-strip-types --test tests/reclutar.test.mjs",
     "test:etiqueta": "node --experimental-strip-types --test tests/etiqueta.test.mjs",
     "test:cargar": "node --experimental-strip-types --test tests/cargar.test.mjs",
-    "test:hooks": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/iniciarCarga.test.mjs"
+    "test:hooks": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/iniciarCarga.test.mjs",
+    "test:estado": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/estadoGlobal.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
