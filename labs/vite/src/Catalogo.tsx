@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -6,27 +7,44 @@ import { useCatalogo } from "./useCatalogo";
 import { useEquipo } from "./EquipoContext";
 import { resolverEquipo } from "./equipoGuardado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
+import { leerFormularioFiltros } from "./filtrosURL";
+import type { Filtros } from "./filtrosURL";
 
 type CatalogoProps = {
   url: string;
-  texto: string;
-  onTexto: (texto: string) => void;
+  filtros: Filtros;
+  onFiltros: (filtros: Filtros) => void;
   rolesRequeridos: string[];
   onRequisito: (rol: string, requerido: boolean) => void;
 };
 
-export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: CatalogoProps) {
+export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito }: CatalogoProps) {
+  const [errorFiltros, setErrorFiltros] = useState("");
   const { carga, heroes, reintentar, cancelarCarga } = useCatalogo(url);
   const { ids, dispatch } = useEquipo();
   const { equipo, faltantes } = resolverEquipo(ids, heroes);
   const ultimoId = ids[ids.length - 1];
   const heroeSeleccionado = equipo.find(heroe => heroe.id === ultimoId);
-  const heroesFiltrados = filtrarHeroes(heroes, texto);
+  const heroesFiltrados = filtrarHeroes(heroes, filtros.nombre)
+    .filter(heroe => filtros.rol === "" || heroe.rol === filtros.rol);
   const resumen = resumirEquipo(equipo);
   const rolesDisponibles = [...new Set(heroes.map(heroe => heroe.rol))];
   const cumpleRequisitos = rolesRequeridos.every(rol =>
     equipo.some(heroe => heroe.rol === rol)
   );
+
+  function aplicarFormulario(formulario: HTMLFormElement) {
+    try {
+      const valores = leerFormularioFiltros(new FormData(formulario));
+      if (valores.rol !== "" && !rolesDisponibles.includes(valores.rol) && valores.rol !== filtros.rol) {
+        throw new Error("Selecciona un rol del catálogo.");
+      }
+      onFiltros(valores);
+      setErrorFiltros("");
+    } catch (error: unknown) {
+      setErrorFiltros(error instanceof Error ? error.message : "No pudimos aplicar los filtros.");
+    }
+  }
 
   function manejarReclutamiento(heroe: Heroe) {
     dispatch({ tipo: "añadir", id: heroe.id });
@@ -110,16 +128,44 @@ export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: 
 
           <h2>{carga.datos.length} héroes disponibles</h2>
           <button type="button" onClick={reintentar}>Recargar catálogo</button>
-          <div className="buscador">
+          <form
+            className="buscador filtros-catalogo"
+            aria-label="Filtros del catálogo"
+            onSubmit={evento => {
+              evento.preventDefault();
+              aplicarFormulario(evento.currentTarget);
+            }}
+          >
             <label htmlFor="buscar-heroe">Buscar héroe por nombre</label>
             <input
               id="buscar-heroe"
+              name="nombre"
               type="search"
-              value={texto}
+              value={filtros.nombre}
               placeholder="Ej. Bruma"
-              onChange={evento => onTexto(evento.target.value)}
+              onChange={evento => {
+                if (evento.currentTarget.form) aplicarFormulario(evento.currentTarget.form);
+              }}
             />
-          </div>
+            <label htmlFor="filtrar-rol">Rol</label>
+            <select id="filtrar-rol" name="rol" value={filtros.rol} onChange={evento => {
+                if (evento.currentTarget.form) aplicarFormulario(evento.currentTarget.form);
+              }}>
+              <option value="">Todos los roles</option>
+              {filtros.rol !== "" && !rolesDisponibles.includes(filtros.rol) && (
+                <option value={filtros.rol}>{filtros.rol} (no disponible)</option>
+              )}
+              {rolesDisponibles.map(rol => <option key={rol} value={rol}>{rol}</option>)}
+            </select>
+            <div className="acciones-filtros">
+              <button type="submit">Aplicar filtros</button>
+              <button type="button" onClick={() => {
+                onFiltros({ nombre: "", rol: "" });
+                setErrorFiltros("");
+              }}>Limpiar filtros</button>
+            </div>
+            {errorFiltros && <p role="alert">{errorFiltros}</p>}
+          </form>
           <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes</p>
           {heroesFiltrados.length === 0 ? (
             <p>No se encontraron héroes.</p>
