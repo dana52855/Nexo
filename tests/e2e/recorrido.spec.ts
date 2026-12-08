@@ -47,7 +47,8 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
   });
 
   await test.step("2. Reclutar dos héroes en la formación de la misión 1", async () => {
-    await page.goto("/formacion/1");
+    // La sesión vive solo en memoria: navegar con Link evita una recarga completa.
+    await page.getByRole("link", { name: /formación de la misión 1/i }).click();
     const botones = page.getByRole("button", { name: textos.reclutar });
     await expect(botones.first(), "No hay botones «Reclutar»: revisa que el catálogo cargue en /formacion/1.").toBeVisible();
     await botones.nth(0).click();
@@ -66,7 +67,7 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
   await test.step("4. Recargar, volver a ingresar y encontrar el equipo en /equipos", async () => {
     await page.reload();
     await ingresar(page);
-    await page.goto("/equipos");
+    await page.getByRole("link", { name: /^mis equipos$/i }).click();
     await expect(
       page.getByText(nombre, { exact: true }),
       "El equipo no aparece tras recargar: /equipos debe consultar la API, no un estado local.",
