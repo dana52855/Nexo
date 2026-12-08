@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
+import { serializarFiltros } from "../../../packages/dominio/filtros";
 import { Catalogo } from "./Catalogo";
 import { EquipoProvider, useEquipo } from "./EquipoContext";
 import { useBusquedaURL } from "./useBusquedaURL";
@@ -19,7 +20,7 @@ export function App() {
 function Laboratorio() {
   const { ids, dispatch, guardado } = useEquipo();
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
-  const { texto, cambiarTexto } = useBusquedaURL();
+  const { filtros, cambiarFiltros } = useBusquedaURL();
   const [mostrarCatalogo, setMostrarCatalogo] = useState(true);
   const [mision, setMision] = useState<Parameters<typeof etiquetaMision>[0]>(undefined);
   const [editor, setEditor] = useState<EstadoCarga<typeof import("./EditorMision").default> | null>(null);
@@ -88,6 +89,7 @@ function Laboratorio() {
 
       <section aria-labelledby="titulo-catalogo">
         <h2 id="titulo-catalogo">Catálogo</h2>
+        <p>Consulta serializada: <code className="consulta-filtros">{serializarFiltros(filtros.nombre, filtros.rol)}</code></p>
         <button
           type="button"
           aria-expanded={mostrarCatalogo}
@@ -100,8 +102,8 @@ function Laboratorio() {
           {mostrarCatalogo ? (
             <Catalogo
               url={urlCatalogo}
-              texto={texto}
-              onTexto={cambiarTexto}
+              filtros={filtros}
+              onFiltros={cambiarFiltros}
               rolesRequeridos={rolesRequeridos}
               onRequisito={cambiarRequisito}
             />
