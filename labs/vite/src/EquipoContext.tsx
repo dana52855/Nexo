@@ -22,14 +22,15 @@ function restaurarEquipo(): number[] {
 
 export function EquipoProvider({ children }: { children: ReactNode }) {
   const [ids, dispatch] = useReducer(equipoReducer, undefined, restaurarEquipo);
-  const [guardado, setGuardado] = useState<boolean | null>(null);
+  const [resultadoGuardado, setResultadoGuardado] = useState<{ ids: number[]; ok: boolean } | null>(null);
+  const guardado = resultadoGuardado?.ids === ids ? resultadoGuardado.ok : null;
 
   useEffect(() => {
     try {
       guardarEquipo(window.localStorage, ids);
-      setGuardado(true);
+      setResultadoGuardado({ ids, ok: true });
     } catch {
-      setGuardado(false);
+      setResultadoGuardado({ ids, ok: false });
     }
   }, [ids]);
 
