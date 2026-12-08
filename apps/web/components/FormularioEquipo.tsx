@@ -8,7 +8,7 @@ import { useSesion } from "../context/sesion";
 import { useEquipo } from "../context/equipo";
 
 export function FormularioEquipo() {
-  const { sesion } = useSesion();
+  const { sesion, gestionarErrorPrivado } = useSesion();
   const { ids } = useEquipo();
   const [nombre, setNombre] = useState("");
   const [guardando, setGuardando] = useState(false);
@@ -38,10 +38,12 @@ export function FormularioEquipo() {
         const lista: unknown = await listarEquipos(sesion.token);
         if (!Array.isArray(lista)) throw new Error("Lista inválida");
         setResultado(`Equipo guardado: ${datos.nombre}. ${lista.length} equipos en tu cuenta.`);
-      } catch {
+      } catch (fallo) {
+        gestionarErrorPrivado(fallo, sesion.token);
         setError("El equipo fue creado, pero no se pudo actualizar la lista. Consulta Mis equipos antes de repetir.");
       }
     } catch (fallo: unknown) {
+      gestionarErrorPrivado(fallo, sesion.token);
       const status = fallo instanceof Error && "status" in fallo ? fallo.status : undefined;
       setError(status === 401 ? "Sesión no autorizada. Vuelve a ingresar." :
         fallo instanceof Error ? fallo.message : "No se pudo confirmar el guardado.");
@@ -52,7 +54,7 @@ export function FormularioEquipo() {
   }
 
   if (!sesion) return (
-    <p>Para guardar en la API debes <Link href="/ingresar">ingresar</Link>. La autenticación se completa en el paso 19.</p>
+    <p>Para guardar en la API debes <Link href="/ingresar">ingresar</Link>.</p>
   );
 
   return (
