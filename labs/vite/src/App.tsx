@@ -3,6 +3,8 @@ import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
 import { Catalogo } from "./Catalogo";
+import { EstadoCatalogo } from "./EstadoCatalogo";
+import { Aviso } from "./ui";
 import { EquipoProvider, useEquipo } from "./EquipoContext";
 import { useBusquedaURL } from "./useBusquedaURL";
 import { MAX_HEROES } from "../../../packages/dominio/reclutar";
@@ -22,6 +24,8 @@ function Laboratorio() {
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const { filtros, cambiarFiltros } = useBusquedaURL();
   const [mostrarCatalogo, setMostrarCatalogo] = useState(true);
+  const [ejemplo, setEjemplo] = useState<"cargando" | "error" | "vacio" | "lista">("lista");
+  const [seleccionEjemplo, setSeleccionEjemplo] = useState<number | null>(null);
   const [mision, setMision] = useState<Parameters<typeof etiquetaMision>[0]>(undefined);
   const [editor, setEditor] = useState<EstadoCarga<typeof import("./EditorMision").default> | null>(null);
   const { nombre: nombreMision, presupuesto } = etiquetaMision(mision);
@@ -55,7 +59,7 @@ function Laboratorio() {
         <h2 id="titulo-guardado">Equipo guardado</h2>
         <p role="status">{ids.length} de {MAX_HEROES} integrantes seleccionados.</p>
         {guardado === true && <p role="status">Cambios guardados automáticamente en este navegador.</p>}
-        {guardado === false && <p role="alert">No se pudo guardar el equipo. Los cambios se conservan solo durante esta sesión.</p>}
+        {guardado === false && <Aviso tipo="error">No se pudo guardar el equipo. Los cambios se conservan solo durante esta sesión.</Aviso>}
         <button type="button" disabled={ids.length === 0} onClick={() => dispatch({ tipo: "vaciar" })}>
           Vaciar equipo
         </button>
@@ -86,6 +90,31 @@ function Laboratorio() {
           {EditorMision && <EditorMision mision={mision} onCambiar={setMision} />}
         </div>
       </section>
+
+      <details className="equipo">
+        <summary>Demostración de estados UI (datos de prueba)</summary>
+        <label htmlFor="estado-demo">Estado del catálogo</label>
+        <select id="estado-demo" value={ejemplo} onChange={evento => {
+          const valor = evento.target.value;
+          if (valor === "cargando" || valor === "error" || valor === "vacio" || valor === "lista") {
+            setEjemplo(valor);
+            setSeleccionEjemplo(null);
+          }
+        }}>
+          <option value="cargando">Cargando</option>
+          <option value="error">Error</option>
+          <option value="vacio">Vacío</option>
+          <option value="lista">Lista</option>
+        </select>
+        <EstadoCatalogo
+          estado={ejemplo === "vacio" || ejemplo === "lista" ? "listo" : ejemplo}
+          heroes={ejemplo === "lista" ? [{ id: 37, nombre: "Raíz" }] : []}
+          error="Error de ejemplo al cargar"
+          onReintentar={() => setEjemplo("lista")}
+          onSeleccionar={setSeleccionEjemplo}
+        />
+        {seleccionEjemplo !== null && <Aviso>ID seleccionado: {seleccionEjemplo}</Aviso>}
+      </details>
 
       <section aria-labelledby="titulo-catalogo">
         <h2 id="titulo-catalogo">Catálogo</h2>
