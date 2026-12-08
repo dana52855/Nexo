@@ -9,8 +9,8 @@ async function solicitar(ruta: string, opciones: RequestInit): Promise<unknown> 
     let mensaje = `Error HTTP ${respuesta.status}`;
     try {
       const datos = await respuesta.json();
-      const detalle = datos?.mensaje ?? datos?.message ?? datos?.error;
-      if (typeof detalle === "string" && detalle.trim()) mensaje = detalle;
+      const detalle = datos?.error?.mensaje ?? datos?.mensaje ?? datos?.message ?? datos?.error;
+      if (typeof detalle === "string") mensaje = detalle;
     } catch {
       // Si no hay JSON de error, se conserva el mensaje HTTP.
     }
