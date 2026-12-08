@@ -34,3 +34,11 @@ h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.15; }
 .lista-rendering { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
 .lista-rendering li { border: 1px solid var(--color-borde-fuerte); border-radius: .75rem; padding: 1rem; }
 .lista-rendering h2 { margin: 0; font-size: 1.2rem; }
+.gestor-recursos { margin-block: 2rem; min-width: 0; }
+.acciones-rest { display: flex; flex-wrap: wrap; gap: .5rem; }
+.form-rest { display: grid; gap: 1rem; max-width: 40rem; padding: 1rem; border: 1px solid var(--color-borde-fuerte); border-radius: .75rem; }
+.form-rest label { display: grid; gap: .4rem; }
+.form-rest input, .form-rest textarea { font: inherit; padding: .5rem; min-width: 0; width: 100%; }
+.json-rest { white-space: pre-wrap; overflow-wrap: anywhere; }
+.gestor-recursos dialog { max-width: calc(100% - 2rem); background: #172c2e; color: #eef5ec; border: 1px solid var(--color-borde-fuerte); border-radius: .75rem; }
+.gestor-recursos dialog::backdrop { background: rgb(0 0 0 / .75); }
