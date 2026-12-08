@@ -20,14 +20,16 @@ async function solicitar(
 
   if (!respuesta.ok) {
     let mensaje = `Error HTTP ${respuesta.status}`;
+    let detalles: unknown;
     try {
       const json = await respuesta.json();
       const detalle = json?.error?.mensaje ?? json?.mensaje ?? json?.message ?? json?.error;
       if (typeof detalle === "string") mensaje = detalle;
+      detalles = json?.error?.detalles ?? json?.error?.campos ?? json?.detalles ?? json?.campos;
     } catch {
       // Conserva el mensaje HTTP si no hay JSON.
     }
-    throw Object.assign(new Error(mensaje), { status: respuesta.status });
+    throw Object.assign(new Error(mensaje), { status: respuesta.status, detalles });
   }
 
   if (respuesta.status === 204 || method === "DELETE") return undefined;
