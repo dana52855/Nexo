@@ -23,12 +23,12 @@ test("devuelve el objeto recibido completo y sin datos fijos", async (t) => {
   assert.deepEqual(await cargarCatalogoServidor(api), { heroes: [], extra: true });
 });
 
-test("rechaza HTTP 404 y 503 sin leer el JSON", async (t) => {
-  for (const status of [404, 503]) {
+test("rechaza HTTP 400, 404 y 503 con status numérico sin leer el JSON", async (t) => {
+  for (const status of [400, 404, 503]) {
     const respuesta = new Response(null, { status });
     const json = t.mock.method(respuesta, "json");
     const fetchMock = t.mock.method(globalThis, "fetch", async () => respuesta);
-    await assert.rejects(cargarCatalogoServidor(api), new RegExp(String(status)));
+    await assert.rejects(cargarCatalogoServidor(api), (error) => error instanceof Error && error.status === status && error.message.includes(String(status)));
     assert.equal(json.mock.callCount(), 0);
     fetchMock.mock.restore();
   }
