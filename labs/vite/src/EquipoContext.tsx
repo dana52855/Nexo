@@ -1,23 +1,40 @@
-import { createContext, useContext, useReducer } from "react";
+import { createContext, useContext, useEffect, useReducer, useState } from "react";
 import type { Dispatch, ReactNode } from "react";
-import {
-  equipoReducer,
-  estadoEquipoInicial,
-} from "../../../packages/dominio/equipoReducer";
-import type { EstadoEquipo, AccionEquipo } from "../../../packages/dominio/equipoReducer";
+import { equipoReducer } from "../../../packages/dominio/equipoReducer";
+import type { Accion } from "../../../packages/dominio/equipoReducer";
+import { guardarEquipo, leerEquipoGuardado } from "./equipoGuardado";
 
 type ValorEquipoContext = {
-  estado: EstadoEquipo;
-  dispatch: Dispatch<AccionEquipo>;
+  ids: number[];
+  dispatch: Dispatch<Accion>;
+  guardado: boolean | null;
 };
 
 const EquipoContext = createContext<ValorEquipoContext | null>(null);
 
+function restaurarEquipo(): number[] {
+  try {
+    return leerEquipoGuardado(window.localStorage);
+  } catch {
+    return [];
+  }
+}
+
 export function EquipoProvider({ children }: { children: ReactNode }) {
-  const [estado, dispatch] = useReducer(equipoReducer, estadoEquipoInicial);
+  const [ids, dispatch] = useReducer(equipoReducer, undefined, restaurarEquipo);
+  const [guardado, setGuardado] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      guardarEquipo(window.localStorage, ids);
+      setGuardado(true);
+    } catch {
+      setGuardado(false);
+    }
+  }, [ids]);
 
   return (
-    <EquipoContext.Provider value={{ estado, dispatch }}>
+    <EquipoContext.Provider value={{ ids, dispatch, guardado }}>
       {children}
     </EquipoContext.Provider>
   );
