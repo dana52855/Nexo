@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config labs/vite/vite.config.ts",
-    "build": "tsc --noEmit && vite build --config labs/vite/vite.config.ts",
+    "build": "npm run typecheck && vite build --config labs/vite/vite.config.ts",
     "preview": "vite preview --config labs/vite/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test:catalogo": "node --experimental-strip-types --test tests/catalogo.test.mjs",
@@ -17,7 +17,11 @@
     "test:hooks": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/iniciarCarga.test.mjs",
     "test:estado": "node --experimental-strip-types --test tests/equipoReducer.test.mjs tests/estadoGlobal.test.mjs",
     "test:formatos": "node --experimental-strip-types --test tests/filtros.test.mjs tests/formatos.test.mjs",
-    "test:ui": "node --test tests/estadoCatalogo.test.mjs"
+    "test:ui": "node --test tests/estadoCatalogo.test.mjs",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -25,10 +29,18 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.1",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
     "typescript": "5.6.3",
+    "typescript-eslint": "^8.46.4",
     "vite": "8.4.0",
-    "@vitejs/plugin-react": "6.3.0"
+    "vitest": "^4.1.11"
   }
 }
