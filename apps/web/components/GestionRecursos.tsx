@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
 import { EditorEquipo, type DatosEquipo } from "./EditorEquipo";
+import { listarEquiposTipados, obtenerEquipoTipado, guardarEquipoTipado, reemplazarEquipoTipado, actualizarEquipoTipado, clasificarFalloEquipo } from "../lib/clienteEquipos";
 import {
-  listarEquipos, obtenerEquipo, crearEquipo, reemplazarEquipo, actualizarEquipo, eliminarEquipo,
+  crearEquipo, reemplazarEquipo, actualizarEquipo, eliminarEquipo,
   listarAsignaciones, obtenerAsignacion, crearAsignacion, reemplazarAsignacion,
   actualizarAsignacion, eliminarAsignacion,
 } from "../lib/operaciones";
@@ -23,7 +24,7 @@ type Acciones = {
 };
 
 const equipos: Acciones = {
-  listar: listarEquipos, obtener: obtenerEquipo, crear: crearEquipo, reemplazar: reemplazarEquipo,
+  listar: listarEquiposTipados, obtener: obtenerEquipoTipado, crear: crearEquipo, reemplazar: reemplazarEquipo,
   actualizar: actualizarEquipo, eliminar: eliminarEquipo,
 };
 const asignaciones: Acciones = {
@@ -46,6 +47,11 @@ function coleccion(valor: unknown): Recurso[] {
 }
 
 function mensajeError(error: unknown, equipo: boolean) {
+  if (equipo) {
+    const fallo = clasificarFalloEquipo(error);
+    if (fallo.tipo === "formato") return "Respuesta inválida: no se pudo validar el equipo. Consulta la lista antes de repetir.";
+    if (fallo.tipo === "red") return "Error de conexión: " + fallo.mensaje;
+  }
   const status = error instanceof Error && "status" in error ? error.status : undefined;
   const mensaje = error instanceof Error ? error.message : "No se pudo completar la operación.";
   switch (status) {
@@ -150,6 +156,23 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
     }, propagar);
   }
 
+  async function guardarEquipo(datos: DatosEquipo) {
+    if (!editor) return;
+    await ejecutar(async () => {
+      const confirmado = editor.modo === "crear"
+        ? await guardarEquipoTipado(token, datos)
+        : editor.id === undefined
+          ? (() => { throw new Error("Falta el identificador del equipo."); })()
+          : editor.modo === "reemplazar"
+            ? await reemplazarEquipoTipado(token, editor.id, datos)
+            : await actualizarEquipoTipado(token, editor.id, datos);
+      setEditor(null);
+      setDetalle(confirmado);
+      setAviso("Equipo confirmado por la API: " + confirmado.nombre + ". Consultando la lista nuevamente…");
+      recargar();
+    }, true);
+  }
+
   async function guardarAsignacion(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     try {
@@ -228,7 +251,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
             inicial={inicialEquipo} ocupado={deshabilitado}
             textoBoton={editor.modo === "crear" ? "Guardar equipo" : "Guardar cambios"}
             onCancelar={() => setEditor(null)}
-            onGuardar={datos => persistir(datos, true)} />
+            onGuardar={guardarEquipo} />
         </section>
       )}
       {editor && !esEquipo && (
