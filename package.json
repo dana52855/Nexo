@@ -7,11 +7,13 @@
     "dev": "vite --config labs/vite/vite.config.ts",
     "build": "tsc --noEmit && vite build --config labs/vite/vite.config.ts",
     "preview": "vite preview --config labs/vite/vite.config.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:catalogo": "node --experimental-strip-types --test tests/catalogo.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@types/react": "18.3.12",
