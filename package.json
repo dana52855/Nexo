@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build --config labs/vite/vite.config.ts",
     "preview": "vite preview --config labs/vite/vite.config.ts",
     "typecheck": "tsc --noEmit",
-    "test:catalogo": "node --experimental-strip-types --test tests/catalogo.test.mjs"
+    "test:catalogo": "node --experimental-strip-types --test tests/catalogo.test.mjs",
+    "test:filtrar": "node --experimental-strip-types --test tests/filtrar.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
