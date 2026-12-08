@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
 import { EditorEquipo, type DatosEquipo } from "./EditorEquipo";
+import type { Equipo } from "../lib/respuestaEquipo";
 import { listarEquiposTipados, obtenerEquipoTipado, guardarEquipoTipado, reemplazarEquipoTipado, actualizarEquipoTipado, clasificarFalloEquipo } from "../lib/clienteEquipos";
 import {
   crearEquipo, reemplazarEquipo, actualizarEquipo, eliminarEquipo,
@@ -159,13 +160,15 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
   async function guardarEquipo(datos: DatosEquipo) {
     if (!editor) return;
     await ejecutar(async () => {
-      const confirmado = editor.modo === "crear"
-        ? await guardarEquipoTipado(token, datos)
-        : editor.id === undefined
-          ? (() => { throw new Error("Falta el identificador del equipo."); })()
-          : editor.modo === "reemplazar"
-            ? await reemplazarEquipoTipado(token, editor.id, datos)
-            : await actualizarEquipoTipado(token, editor.id, datos);
+      let confirmado: Equipo;
+      if (editor.modo === "crear") {
+        confirmado = await guardarEquipoTipado(token, datos);
+      } else {
+        if (editor.id === undefined) throw new Error("Falta el identificador del equipo.");
+        confirmado = editor.modo === "reemplazar"
+          ? await reemplazarEquipoTipado(token, editor.id, datos)
+          : await actualizarEquipoTipado(token, editor.id, datos);
+      }
       setEditor(null);
       setDetalle(confirmado);
       setAviso("Equipo confirmado por la API: " + confirmado.nombre + ". Consultando la lista nuevamente…");
