@@ -1,11 +1,13 @@
 import { cargarCatalogoServidor } from "./catalogoServidor";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 
-export async function obtenerCatalogoValidado() {
+export function apiCatalogo(): string {
   const api = process.env.NEXT_PUBLIC_NEXO_API;
   if (!api) throw new Error("Falta configurar NEXT_PUBLIC_NEXO_API en .env.local");
+  return api;
+}
 
-  const datos = await cargarCatalogoServidor(api);
+export function interpretarHeroes(datos: unknown) {
   const resultado = validarCatalogo(datos);
   if (resultado.estado !== "listo") throw new Error(
     resultado.estado === "error" ? resultado.mensaje : "Catálogo no disponible",
@@ -15,4 +17,8 @@ export async function obtenerCatalogoValidado() {
     throw new Error("El catálogo contiene identificadores inválidos o repetidos");
   }
   return resultado.datos;
+}
+
+export async function obtenerCatalogoValidado() {
+  return interpretarHeroes(await cargarCatalogoServidor(apiCatalogo()));
 }
