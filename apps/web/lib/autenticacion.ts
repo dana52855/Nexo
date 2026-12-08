@@ -8,14 +8,16 @@ async function solicitar(ruta: string, opciones: RequestInit) {
   const respuesta = await fetch(`${API}${ruta}`, opciones);
   if (!respuesta.ok) {
     let mensaje = `Error HTTP ${respuesta.status}`;
+    let detalles: unknown;
     try {
       const datos = await respuesta.json();
       const detalle = datos?.error?.mensaje ?? datos?.mensaje ?? datos?.message ?? datos?.error;
       if (typeof detalle === "string") mensaje = detalle;
+      detalles = datos?.error?.detalles ?? datos?.error?.campos ?? datos?.detalles ?? datos?.campos;
     } catch {
       // Conserva el mensaje HTTP si no hay JSON.
     }
-    throw Object.assign(new Error(mensaje), { status: respuesta.status });
+    throw Object.assign(new Error(mensaje), { status: respuesta.status, detalles });
   }
   if (respuesta.status === 204) return undefined;
   return respuesta.json();
