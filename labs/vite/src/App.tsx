@@ -3,11 +3,14 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
-  const [heroeSeleccionado, setHeroeSeleccionado] = useState<Heroe | null>(null);
+  const [equipo, setEquipo] = useState<Heroe[]>([]);
+  const [ultimoId, setUltimoId] = useState<number | null>(null);
+  const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [intento, setIntento] = useState(0);
   const [texto, setTexto] = useState("");
 
@@ -51,6 +54,33 @@ export function App() {
     ? filtrarHeroes(carga.datos, texto)
     : [];
 
+  const resumen = resumirEquipo(equipo);
+  const heroeSeleccionado = equipo.find(heroe => heroe.id === ultimoId);
+  const rolesDisponibles = carga.estado === "listo"
+    ? [...new Set(carga.datos.map(heroe => heroe.rol))]
+    : [];
+  const cumpleRequisitos = rolesRequeridos.every(rol =>
+    equipo.some(heroe => heroe.rol === rol)
+  );
+
+  function reclutar(heroe: Heroe) {
+    setEquipo(actual => actual.some(miembro => miembro.id === heroe.id)
+      ? actual
+      : [...actual, heroe]);
+    setUltimoId(heroe.id);
+  }
+
+  function retirar(id: number) {
+    setEquipo(actual => actual.filter(heroe => heroe.id !== id));
+    setUltimoId(actual => actual === id ? null : actual);
+  }
+
+  function cambiarRequisito(rol: string, requerido: boolean) {
+    setRolesRequeridos(actual => requerido
+      ? actual.includes(rol) ? actual : [...actual, rol]
+      : actual.filter(item => item !== rol));
+  }
+
   return (
     <main>
       <header>
@@ -76,6 +106,51 @@ export function App() {
         </div>
       ) : (
         <>
+          <section className="equipo" aria-labelledby="titulo-equipo">
+            <h2 id="titulo-equipo">Mi equipo</h2>
+            <dl className="resumen-equipo" aria-live="polite">
+              <div><dt>Coste total</dt><dd>{resumen.coste} créditos</dd></div>
+              <div><dt>Potencia</dt><dd>{resumen.potencia}</dd></div>
+              <div><dt>Roles</dt><dd>{resumen.roles.join(", ") || "Ninguno"}</dd></div>
+            </dl>
+            {equipo.length === 0 ? (
+              <p>Aún no has reclutado héroes.</p>
+            ) : (
+              <ul className="lista-equipo">
+                {equipo.map(heroe => (
+                  <li key={heroe.id}>
+                    <span>{heroe.nombre} · {heroe.rol}</span>
+                    <button type="button" onClick={() => retirar(heroe.id)} aria-label={`Retirar a ${heroe.nombre}`}>
+                      Retirar
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <fieldset className="requisitos">
+              <legend>Roles requeridos para el equipo</legend>
+              <p>Selecciona los roles que quieras exigir en este laboratorio.</p>
+              {rolesDisponibles.length === 0 && <p>No hay roles disponibles.</p>}
+              {rolesDisponibles.map(rol => (
+                <label key={rol}>
+                  <input
+                    type="checkbox"
+                    checked={rolesRequeridos.includes(rol)}
+                    onChange={evento => cambiarRequisito(rol, evento.target.checked)}
+                  />
+                  {rol}
+                </label>
+              ))}
+              <p role="status">
+                {rolesRequeridos.length === 0
+                  ? "Sin requisitos seleccionados."
+                  : cumpleRequisitos
+                    ? "El equipo cumple todos los roles requeridos."
+                    : "Faltan roles requeridos en el equipo."}
+              </p>
+            </fieldset>
+          </section>
+
           <h2>{carga.datos.length} héroes disponibles</h2>
           <div className="buscador">
             <label htmlFor="buscar-heroe">Buscar héroe por nombre</label>
@@ -93,7 +168,7 @@ export function App() {
           ) : (
             <div className="catalogo">
               {heroesFiltrados.map(heroe => (
-                <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={setHeroeSeleccionado} />
+                <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={reclutar} />
               ))}
             </div>
           )}
