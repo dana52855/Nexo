@@ -3,7 +3,10 @@ export async function cargarCatalogoServidor(api: string): Promise<unknown> {
   const respuesta = await fetch(url, { cache: "no-store" });
 
   if (!respuesta.ok) {
-    throw new Error(`Error HTTP ${respuesta.status}`);
+    throw Object.assign(
+      new Error(`Error HTTP ${respuesta.status}`),
+      { status: respuesta.status }
+    );
   }
 
   return respuesta.json();
