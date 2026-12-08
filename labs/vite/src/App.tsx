@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
-import { validarCatalogo } from "../../../packages/dominio/catalogo";
+import { cargarJSON } from "../../../packages/dominio/cargar";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -20,41 +20,55 @@ export function App() {
   const [mision, setMision] = useState<Parameters<typeof etiquetaMision>[0]>(undefined);
   const [editor, setEditor] = useState<EstadoCarga<typeof import("./EditorMision").default> | null>(null);
 
+  const controladorCarga = useRef<AbortController | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
+    controladorCarga.current = controller;
     setCarga({ estado: "cargando" });
 
     async function cargarCatalogo() {
       try {
-        let datos: unknown;
+        const usarFixture = import.meta.env.DEV &&
+          new URLSearchParams(window.location.search).get("fixture") === "catalogo-invalido";
+        const url = (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo";
+        const datosPendientes: Promise<unknown> = usarFixture
+          ? import("./fixtures/catalogo-invalido").then(modulo => modulo.catalogoInvalido)
+          : cargarJSON<unknown>(url, controller.signal);
 
-        if (import.meta.env.DEV && new URLSearchParams(window.location.search).get("fixture") === "catalogo-invalido") {
-          const { catalogoInvalido } = await import("./fixtures/catalogo-invalido");
-          datos = catalogoInvalido;
-        } else {
-          const respuesta = await fetch(
-            (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo",
-            { signal: controller.signal }
-          );
-          if (!respuesta.ok) throw new Error("No pudimos cargar los héroes");
-          datos = await respuesta.json();
-        }
+        const [datos, { validarCatalogo }] = await Promise.all([
+          datosPendientes,
+          import("../../../packages/dominio/catalogo"),
+        ]);
 
-        const resultado = validarCatalogo(datos);
-        if (!controller.signal.aborted) setCarga(resultado);
+        if (!controller.signal.aborted) setCarga(validarCatalogo(datos));
       } catch (error: unknown) {
         if (!controller.signal.aborted) {
+          controller.abort();
           setCarga({
             estado: "error",
             mensaje: error instanceof Error ? error.message : "No pudimos cargar los héroes",
           });
         }
+      } finally {
+        if (controladorCarga.current === controller) controladorCarga.current = null;
       }
     }
 
     void cargarCatalogo();
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      if (controladorCarga.current === controller) controladorCarga.current = null;
+    };
   }, [intento]);
+
+  function cancelarCarga() {
+    const controller = controladorCarga.current;
+    if (!controller) return;
+    controller.abort();
+    controladorCarga.current = null;
+    setCarga({ estado: "error", mensaje: "Petición cancelada. Puedes reintentar la carga." });
+  }
 
   const heroesFiltrados = carga.estado === "listo"
     ? filtrarHeroes(carga.datos, texto)
@@ -144,7 +158,10 @@ export function App() {
       </section>
 
       {carga.estado === "cargando" ? (
-        <p role="status">Buscando héroes…</p>
+        <div>
+          <p role="status">Buscando héroes…</p>
+          <button type="button" onClick={cancelarCarga}>Cancelar carga</button>
+        </div>
       ) : carga.estado === "error" ? (
         <div role="alert">
           <p>{carga.mensaje}</p>
@@ -201,6 +218,7 @@ export function App() {
           </section>
 
           <h2>{carga.datos.length} héroes disponibles</h2>
+          <button type="button" onClick={() => setIntento(n => n + 1)}>Recargar catálogo</button>
           <div className="buscador">
             <label htmlFor="buscar-heroe">Buscar héroe por nombre</label>
             <input
