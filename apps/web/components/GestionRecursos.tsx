@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
+import { EditorEquipo, type DatosEquipo } from "./EditorEquipo";
 import {
   listarEquipos, obtenerEquipo, crearEquipo, reemplazarEquipo, actualizarEquipo, eliminarEquipo,
   listarAsignaciones, obtenerAsignacion, crearAsignacion, reemplazarAsignacion,
@@ -69,8 +70,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
   const [aviso, setAviso] = useState("");
   const [detalle, setDetalle] = useState<Recurso | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
-  const [nombre, setNombre] = useState("");
-  const [integrantes, setIntegrantes] = useState("");
+  const [inicialEquipo, setInicialEquipo] = useState<DatosEquipo | undefined>(undefined);
   const [json, setJson] = useState("{}");
   const [confirmar, setConfirmar] = useState<number | null>(null);
   const bloqueo = useRef(false);
@@ -108,7 +108,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
     setIntento((n) => n + 1);
   }
 
-  async function ejecutar(operacion: () => Promise<void>) {
+  async function ejecutar(operacion: () => Promise<void>, propagar = false) {
     if (bloqueo.current || cargando) return;
     bloqueo.current = true;
     setOcupado(true);
@@ -119,6 +119,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
     } catch (fallo) {
       gestionarErrorPrivado(fallo, token);
       setError(mensajeError(fallo, esEquipo));
+      if (propagar) throw fallo;
     } finally {
       bloqueo.current = false;
       setOcupado(false);
@@ -127,48 +128,39 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
 
   function iniciarEditor(modo: Editor["modo"], item?: Recurso) {
     setEditor({ modo, id: item?.id });
-    setNombre(typeof item?.nombre === "string" ? item.nombre : "");
-    setIntegrantes(Array.isArray(item?.integrantes) && item.integrantes.every((id) => typeof id === "number")
-      ? item.integrantes.join(", ") : "");
+    setInicialEquipo(item ? {
+      nombre: typeof item.nombre === "string" ? item.nombre : "",
+      integrantes: Array.isArray(item.integrantes) && item.integrantes.every(id => typeof id === "number") ? item.integrantes : [NaN, NaN],
+    } : undefined);
     setJson("{}");
   }
 
-  async function guardar(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault();
+  async function persistir(datos: Record<string, unknown>, propagar = false) {
     if (!editor) return;
     await ejecutar(async () => {
-      let datos: Record<string, unknown>;
-      if (esEquipo) {
-        const limpio = nombre.trim();
-        if (!limpio) throw new Error("Escribe el nombre del equipo.");
-        datos = { nombre: limpio };
-        if (editor.modo !== "actualizar" || integrantes.trim()) {
-          const ids = integrantes.split(",").map((valor) => Number(valor.trim()));
-          if (!integrantes.trim() || ids.length > 4 || ids.some((id) => !Number.isSafeInteger(id) || id <= 0) ||
-              new Set(ids).size !== ids.length) {
-            throw new Error("Introduce entre uno y cuatro IDs positivos distintos, separados por comas.");
-          }
-          datos.integrantes = ids;
-        }
-      } else {
-        const valor: unknown = JSON.parse(json);
-        if (typeof valor !== "object" || valor === null || Array.isArray(valor)) {
-          throw new Error("Introduce un objeto JSON con los campos que exige la API.");
-        }
-        datos = valor as Record<string, unknown>;
-      }
-
       if (editor.modo === "crear") await acciones.crear(token, datos);
       else if (editor.id !== undefined) {
         if (editor.modo === "reemplazar") await acciones.reemplazar(token, editor.id, datos);
         else await acciones.actualizar(token, editor.id, datos);
       } else throw new Error("Falta el identificador del recurso.");
-
       setEditor(null);
       setDetalle(null);
       setAviso("Cambios confirmados por la API. Consultando la lista nuevamente…");
       recargar();
-    });
+    }, propagar);
+  }
+
+  async function guardarAsignacion(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    try {
+      const valor: unknown = JSON.parse(json);
+      if (typeof valor !== "object" || valor === null || Array.isArray(valor)) {
+        throw new Error("Introduce un objeto JSON con los campos que exige la API.");
+      }
+      await persistir(valor as Record<string, unknown>);
+    } catch (fallo) {
+      setError(mensajeError(fallo, esEquipo));
+    }
   }
 
   function consultar(id: number) {
@@ -229,25 +221,23 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
           <button type="button" onClick={() => setDetalle(null)}>Cerrar detalle</button>
         </section>
       )}
-      {editor && (
-        <form className="form-rest" onSubmit={guardar}>
-          <h3>{editor.modo === "crear" ? "Crear" : editor.modo === "reemplazar" ? "Reemplazar" : "Editar"} {singular}</h3>
-          {esEquipo ? (
-            <>
-              <label>Nombre del equipo<input required value={nombre} onChange={(e) => setNombre(e.target.value)} disabled={ocupado} /></label>
-              <label>IDs de integrantes, separados por comas
-                <input value={integrantes} onChange={(e) => setIntegrantes(e.target.value)} required={editor.modo !== "actualizar"} disabled={ocupado} />
-              </label>
-              {editor.modo === "actualizar" && <p>Deja los IDs vacíos para modificar solo el nombre.</p>}
-            </>
-          ) : (
-            <>
-              <p>Introduce los campos de asignación documentados por la docente. En PATCH, solo los que cambian.</p>
-              <label>Datos de asignación (JSON)<textarea rows={6} required value={json} onChange={(e) => setJson(e.target.value)} disabled={ocupado} /></label>
-            </>
-          )}
+      {editor && esEquipo && (
+        <section>
+          <h3>{editor.modo === "crear" ? "Crear" : editor.modo === "reemplazar" ? "Reemplazar" : "Editar"} equipo</h3>
+          <EditorEquipo key={editor.modo + "-" + (editor.id ?? "nuevo")}
+            inicial={inicialEquipo} ocupado={deshabilitado}
+            textoBoton={editor.modo === "crear" ? "Guardar equipo" : "Guardar cambios"}
+            onCancelar={() => setEditor(null)}
+            onGuardar={datos => persistir(datos, true)} />
+        </section>
+      )}
+      {editor && !esEquipo && (
+        <form className="form-rest" onSubmit={guardarAsignacion}>
+          <h3>{editor.modo === "crear" ? "Crear" : editor.modo === "reemplazar" ? "Reemplazar" : "Editar"} asignación</h3>
+          <p>Introduce los campos de asignación documentados por la docente. En PATCH, solo los que cambian.</p>
+          <label>Datos de asignación (JSON)<textarea rows={6} required value={json} onChange={(e) => setJson(e.target.value)} disabled={ocupado} /></label>
           <div className="acciones-rest">
-            <button type="submit" disabled={deshabilitado}>{editor.modo === "crear" ? "Guardar " + singular : "Guardar cambios"}</button>
+            <button type="submit" disabled={deshabilitado}>{editor.modo === "crear" ? "Guardar asignación" : "Guardar cambios"}</button>
             <button type="button" disabled={ocupado} onClick={() => setEditor(null)}>Cancelar</button>
           </div>
         </form>
