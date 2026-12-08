@@ -7,6 +7,7 @@ import { useSesion } from "../context/sesion";
 const enlaces = [
   { href: "/", texto: "Campaña" },
   { href: "/catalogo", texto: "Catálogo" },
+  { href: "/informacion", texto: "Información" },
   { href: "/equipos", texto: "Mis equipos" },
 ];
 
