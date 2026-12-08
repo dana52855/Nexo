@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
 import {
   listarEquipos, obtenerEquipo, crearEquipo, reemplazarEquipo, actualizarEquipo, eliminarEquipo,
@@ -59,6 +60,7 @@ function mensajeError(error: unknown, equipo: boolean) {
 type Editor = { modo: "crear" | "actualizar" | "reemplazar"; id?: number };
 
 function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolean; acciones: Acciones }) {
+  const { gestionarErrorPrivado } = useSesion();
   const [lista, setLista] = useState<Recurso[]>([]);
   const [cargando, setCargando] = useState(true);
   const [ocupado, setOcupado] = useState(false);
@@ -81,14 +83,17 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
         const datos = coleccion(await acciones.listar(token));
         if (vigente) setLista(datos);
       } catch (fallo) {
-        if (vigente) setError(mensajeError(fallo, esEquipo));
+        if (vigente) {
+          gestionarErrorPrivado(fallo, token);
+          setError(mensajeError(fallo, esEquipo));
+        }
       } finally {
         if (vigente) setCargando(false);
       }
     }
     void cargar();
     return () => { vigente = false; };
-  }, [acciones, token, intento, esEquipo]);
+  }, [acciones, token, intento, esEquipo, gestionarErrorPrivado]);
 
   useEffect(() => {
     const elemento = dialogo.current;
@@ -112,6 +117,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
     try {
       await operacion();
     } catch (fallo) {
+      gestionarErrorPrivado(fallo, token);
       setError(mensajeError(fallo, esEquipo));
     } finally {
       bloqueo.current = false;
@@ -260,7 +266,11 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
 
 export function GestionRecursos() {
   const { sesion } = useSesion();
-  if (!sesion) return <p>Para consultar tus recursos, <Link href="/ingresar">ingresa con tu cuenta</Link>. La autenticación se completa en el paso 19.</p>;
+  const router = useRouter();
+  useEffect(() => {
+    if (!sesion) router.replace("/ingresar");
+  }, [sesion, router]);
+  if (!sesion) return <p>Para consultar tus recursos, <Link href="/ingresar">ingresa con tu cuenta</Link>.</p>;
   return (
     <div key={sesion.token}>
       <Gestor token={sesion.token} esEquipo acciones={equipos} />
