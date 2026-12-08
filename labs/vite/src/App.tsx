@@ -4,12 +4,15 @@ import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { reclutar, MAX_HEROES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
-  const [equipo, setEquipo] = useState<Heroe[]>([]);
-  const [ultimoId, setUltimoId] = useState<number | null>(null);
+  const [{ equipo, ultimoId }, setReclutamiento] = useState<{
+    equipo: Heroe[];
+    ultimoId: number | null;
+  }>({ equipo: [], ultimoId: null });
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [intento, setIntento] = useState(0);
   const [texto, setTexto] = useState("");
@@ -63,16 +66,20 @@ export function App() {
     equipo.some(heroe => heroe.rol === rol)
   );
 
-  function reclutar(heroe: Heroe) {
-    setEquipo(actual => actual.some(miembro => miembro.id === heroe.id)
-      ? actual
-      : [...actual, heroe]);
-    setUltimoId(heroe.id);
+  function manejarReclutamiento(heroe: Heroe) {
+    setReclutamiento(actual => {
+      const nuevoEquipo = reclutar(actual.equipo, heroe);
+      return nuevoEquipo === actual.equipo
+        ? actual
+        : { equipo: nuevoEquipo, ultimoId: heroe.id };
+    });
   }
 
   function retirar(id: number) {
-    setEquipo(actual => actual.filter(heroe => heroe.id !== id));
-    setUltimoId(actual => actual === id ? null : actual);
+    setReclutamiento(actual => ({
+      equipo: actual.equipo.filter(heroe => heroe.id !== id),
+      ultimoId: actual.ultimoId === id ? null : actual.ultimoId,
+    }));
   }
 
   function cambiarRequisito(rol: string, requerido: boolean) {
@@ -108,6 +115,7 @@ export function App() {
         <>
           <section className="equipo" aria-labelledby="titulo-equipo">
             <h2 id="titulo-equipo">Mi equipo</h2>
+            <p role="status">{equipo.length} de {MAX_HEROES} integrantes{equipo.length >= MAX_HEROES ? " · Equipo completo. Retira un héroe para reclutar otro." : ""}</p>
             <dl className="resumen-equipo" aria-live="polite">
               <div><dt>Coste total</dt><dd>{resumen.coste} créditos</dd></div>
               <div><dt>Potencia</dt><dd>{resumen.potencia}</dd></div>
@@ -168,7 +176,13 @@ export function App() {
           ) : (
             <div className="catalogo">
               {heroesFiltrados.map(heroe => (
-                <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={reclutar} />
+                <TarjetaHeroe
+                  key={heroe.id}
+                  heroe={heroe}
+                  onReclutar={manejarReclutamiento}
+                  reclutado={equipo.some(miembro => miembro.id === heroe.id)}
+                  equipoCompleto={equipo.length >= MAX_HEROES}
+                />
               ))}
             </div>
           )}
