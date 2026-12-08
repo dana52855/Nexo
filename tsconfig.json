@@ -12,7 +12,15 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": [
+        "./labs/vite/src/*"
+      ],
+      "@dominio/*": [
+        "./packages/dominio/*"
+      ]
+    }
   },
   "include": [
     "labs/vite/src",
