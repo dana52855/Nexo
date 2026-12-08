@@ -3,6 +3,8 @@ import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { Catalogo } from "./Catalogo";
 import { EquipoProvider, useEquipo } from "./EquipoContext";
+import { useBusquedaURL } from "./useBusquedaURL";
+import { MAX_HEROES } from "../../../packages/dominio/reclutar";
 
 const urlCatalogo = (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo";
 
@@ -15,15 +17,14 @@ export function App() {
 }
 
 function Laboratorio() {
-  const { estado: { equipo, ultimoId } } = useEquipo();
+  const { ids, dispatch, guardado } = useEquipo();
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
-  const [texto, setTexto] = useState("");
+  const { texto, cambiarTexto } = useBusquedaURL();
   const [mostrarCatalogo, setMostrarCatalogo] = useState(true);
   const [mision, setMision] = useState<Parameters<typeof etiquetaMision>[0]>(undefined);
   const [editor, setEditor] = useState<EstadoCarga<typeof import("./EditorMision").default> | null>(null);
   const { nombre: nombreMision, presupuesto } = etiquetaMision(mision);
   const EditorMision = editor?.estado === "listo" ? editor.datos : null;
-  const heroeSeleccionado = equipo.find(heroe => heroe.id === ultimoId);
 
   async function abrirEditorMision() {
     setEditor({ estado: "cargando" });
@@ -49,11 +50,15 @@ function Laboratorio() {
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
 
-      <p role="status">
-        {heroeSeleccionado
-          ? `Héroe seleccionado: ${heroeSeleccionado.nombre}`
-          : "Ningún héroe seleccionado"}
-      </p>
+      <section className="equipo" aria-labelledby="titulo-guardado">
+        <h2 id="titulo-guardado">Equipo guardado</h2>
+        <p role="status">{ids.length} de {MAX_HEROES} integrantes seleccionados.</p>
+        {guardado === true && <p role="status">Cambios guardados automáticamente en este navegador.</p>}
+        {guardado === false && <p role="alert">No se pudo guardar el equipo. Los cambios se conservan solo durante esta sesión.</p>}
+        <button type="button" disabled={ids.length === 0} onClick={() => dispatch({ tipo: "vaciar" })}>
+          Vaciar equipo
+        </button>
+      </section>
 
       <section className="equipo" aria-labelledby="titulo-mision">
         <h2 id="titulo-mision">Misión actual</h2>
@@ -96,7 +101,7 @@ function Laboratorio() {
             <Catalogo
               url={urlCatalogo}
               texto={texto}
-              onTexto={setTexto}
+              onTexto={cambiarTexto}
               rolesRequeridos={rolesRequeridos}
               onRequisito={cambiarRequisito}
             />
