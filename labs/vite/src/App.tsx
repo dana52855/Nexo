@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
+import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
   const [heroeSeleccionado, setHeroeSeleccionado] = useState<Heroe | null>(null);
   const [intento, setIntento] = useState(0);
+  const [texto, setTexto] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -45,6 +47,10 @@ export function App() {
     return () => controller.abort();
   }, [intento]);
 
+  const heroesFiltrados = carga.estado === "listo"
+    ? filtrarHeroes(carga.datos, texto)
+    : [];
+
   return (
     <main>
       <header>
@@ -71,11 +77,26 @@ export function App() {
       ) : (
         <>
           <h2>{carga.datos.length} héroes disponibles</h2>
-          <div className="catalogo">
-            {carga.datos.map(heroe => (
-              <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={setHeroeSeleccionado} />
-            ))}
+          <div className="buscador">
+            <label htmlFor="buscar-heroe">Buscar héroe por nombre</label>
+            <input
+              id="buscar-heroe"
+              type="search"
+              value={texto}
+              placeholder="Ej. Bruma"
+              onChange={evento => setTexto(evento.target.value)}
+            />
           </div>
+          <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes</p>
+          {heroesFiltrados.length === 0 ? (
+            <p>No se encontraron héroes.</p>
+          ) : (
+            <div className="catalogo">
+              {heroesFiltrados.map(heroe => (
+                <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={setHeroeSeleccionado} />
+              ))}
+            </div>
+          )}
         </>
       )}
     </main>
