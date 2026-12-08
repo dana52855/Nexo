@@ -18,9 +18,9 @@ export function PanelEquipo({ misionId }: Props) {
         Muestra los cuatro puestos con los héroes de ids y un botón para retirar cada uno.
         El reducer del paso 10 impide repetidos y un quinto integrante.
       </Pendiente>
-      <Pendiente pasos={[5, 20]} titulo="Presupuesto, potencia y requisitos">
+      <Pendiente pasos={[5, 22]} titulo="Presupuesto, potencia y requisitos">
         Calcula coste, potencia y roles con resumirEquipo (paso 5) y compáralos con la misión.
-        El nombre del equipo y los integrantes se validan con el formulario del paso 20.
+        El formulario ya valida nombre e integrantes; los requisitos de la misión se cargarán en el paso 22.
       </Pendiente>
       <FormularioEquipo />
       <Pendiente pasos={[18, 21, 22]} titulo="Asignación y persistencia">
