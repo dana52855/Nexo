@@ -68,7 +68,7 @@ export function SesionProveedor({ children }: { children: ReactNode }) {
       try {
         const usuario = await obtenerUsuarioActual(token!);
         if (!esUsuario(usuario)) throw new Error("Usuario inválido.");
-        if (vigente) setSesion(actual => actual?.token === token ? { ...actual, usuario } : actual);
+        if (vigente) setSesion(actual => actual && actual.token === token ? { ...actual, usuario } : actual);
       } catch (error) {
         if (vigente) {
           gestionarErrorPrivado(error, token!);
