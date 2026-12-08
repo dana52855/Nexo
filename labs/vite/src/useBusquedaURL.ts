@@ -1,20 +1,21 @@
 import { useEffect, useState } from "react";
-import { leerBusqueda, escribirBusqueda } from "./busquedaURL";
+import { leerFiltros, escribirFiltros } from "./filtrosURL";
+import type { Filtros } from "./filtrosURL";
 
 export function useBusquedaURL() {
-  const [texto, setTexto] = useState(() => leerBusqueda(window.location.href));
+  const [filtros, setFiltros] = useState(() => leerFiltros(window.location.href));
 
   useEffect(() => {
-    const sincronizar = () => setTexto(leerBusqueda(window.location.href));
+    const sincronizar = () => setFiltros(leerFiltros(window.location.href));
     window.addEventListener("popstate", sincronizar);
     return () => window.removeEventListener("popstate", sincronizar);
   }, []);
 
-  function cambiarTexto(valor: string) {
-    const destino = escribirBusqueda(window.location.href, valor);
+  function cambiarFiltros(valor: Filtros) {
+    const destino = escribirFiltros(window.location.href, valor);
     window.history.replaceState(window.history.state, "", destino);
-    setTexto(valor);
+    setFiltros(valor);
   }
 
-  return { texto, cambiarTexto };
+  return { filtros, cambiarFiltros };
 }
