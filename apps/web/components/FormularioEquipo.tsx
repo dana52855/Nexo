@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
-import { crearEquipo } from "../lib/servicios";
+import { crearEquipo, listarEquipos } from "../lib/operaciones";
 import { useSesion } from "../context/sesion";
 import { useEquipo } from "../context/equipo";
 
@@ -34,6 +34,13 @@ export function FormularioEquipo() {
       const id = respuesta && typeof respuesta === "object" && "id" in respuesta &&
         typeof respuesta.id === "number" ? respuesta.id : null;
       setResultado(`Equipo guardado: ${datos.nombre}${id === null ? "" : ` (ID ${id})`}`);
+      try {
+        const lista: unknown = await listarEquipos(sesion.token);
+        if (!Array.isArray(lista)) throw new Error("Lista inválida");
+        setResultado(`Equipo guardado: ${datos.nombre}. ${lista.length} equipos en tu cuenta.`);
+      } catch {
+        setError("El equipo fue creado, pero no se pudo actualizar la lista. Consulta Mis equipos antes de repetir.");
+      }
     } catch (fallo: unknown) {
       const status = fallo instanceof Error && "status" in fallo ? fallo.status : undefined;
       setError(status === 401 ? "Sesión no autorizada. Vuelve a ingresar." :
