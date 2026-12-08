@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
 import { equipoSchema } from "../lib/formulario";
 import { erroresPorCampo } from "../lib/erroresFormulario";
+import { clasificarFalloEquipo } from "../lib/clienteEquipos";
 
 export type DatosEquipo = z.infer<typeof equipoSchema>;
 
@@ -43,7 +44,13 @@ export function EditorEquipo({ inicial, integrantesExternos, onGuardar, onCancel
       if (!resultado.success) return;
       await onGuardar(resultado.data);
     } catch (error) {
-      setError("root.servidor", { message: error instanceof Error ? error.message : "No se pudo guardar el equipo." });
+      const fallo = clasificarFalloEquipo(error);
+      const mensaje = fallo.tipo === "formato"
+        ? "Respuesta inválida: no se pudo confirmar el formato del equipo. Consulta Mis equipos antes de repetir."
+        : fallo.tipo === "http" ? `HTTP ${fallo.status}: ${fallo.mensaje}`
+        : fallo.tipo === "red" ? `Error de conexión: ${fallo.mensaje}`
+        : fallo.mensaje;
+      setError("root.servidor", { message: mensaje });
       for (const [campo, mensaje] of Object.entries(erroresPorCampo(error))) {
         if (campo === "nombre" || campo === "integrantes" || /^integrantes\.[0-3]$/.test(campo)) {
           setError(campo as "nombre" | "integrantes" | `integrantes.${number}`, { type: "server", message: mensaje });
