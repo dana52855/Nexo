@@ -4,6 +4,7 @@ import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { MAX_HEROES } from "../../../packages/dominio/reclutar";
 import { useCatalogo } from "./useCatalogo";
 import { useEquipo } from "./EquipoContext";
+import { resolverEquipo } from "./equipoGuardado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
 type CatalogoProps = {
@@ -16,7 +17,10 @@ type CatalogoProps = {
 
 export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: CatalogoProps) {
   const { carga, heroes, reintentar, cancelarCarga } = useCatalogo(url);
-  const { estado: { equipo }, dispatch } = useEquipo();
+  const { ids, dispatch } = useEquipo();
+  const { equipo, faltantes } = resolverEquipo(ids, heroes);
+  const ultimoId = ids[ids.length - 1];
+  const heroeSeleccionado = equipo.find(heroe => heroe.id === ultimoId);
   const heroesFiltrados = filtrarHeroes(heroes, texto);
   const resumen = resumirEquipo(equipo);
   const rolesDisponibles = [...new Set(heroes.map(heroe => heroe.rol))];
@@ -25,7 +29,7 @@ export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: 
   );
 
   function manejarReclutamiento(heroe: Heroe) {
-    dispatch({ tipo: "reclutar", heroe });
+    dispatch({ tipo: "añadir", id: heroe.id });
   }
 
   function retirar(id: number) {
@@ -50,13 +54,15 @@ export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: 
         <>
           <section className="equipo" aria-labelledby="titulo-equipo">
             <h2 id="titulo-equipo">Mi equipo</h2>
-            <p role="status">{equipo.length} de {MAX_HEROES} integrantes{equipo.length >= MAX_HEROES ? " · Equipo completo. Retira un héroe para reclutar otro." : ""}</p>
+            <p role="status">{ids.length} de {MAX_HEROES} integrantes{ids.length >= MAX_HEROES ? " · Equipo completo. Retira un héroe para reclutar otro." : ""}</p>
+            <p role="status">{heroeSeleccionado ? `Héroe seleccionado: ${heroeSeleccionado.nombre}` : ultimoId === undefined ? "Ningún héroe seleccionado" : `Héroe seleccionado (ID ${ultimoId}) no disponible en el catálogo`}</p>
+            {faltantes.length > 0 && <p role="alert">Algunos héroes guardados no están disponibles. Los totales solo incluyen los héroes encontrados; puedes retirar los IDs faltantes.</p>}
             <dl className="resumen-equipo" aria-live="polite">
-              <div><dt>Coste total</dt><dd>{resumen.coste} créditos</dd></div>
-              <div><dt>Potencia</dt><dd>{resumen.potencia}</dd></div>
+              <div><dt>{faltantes.length ? "Coste parcial" : "Coste total"}</dt><dd>{resumen.coste} créditos</dd></div>
+              <div><dt>{faltantes.length ? "Potencia parcial" : "Potencia"}</dt><dd>{resumen.potencia}</dd></div>
               <div><dt>Roles</dt><dd>{resumen.roles.join(", ") || "Ninguno"}</dd></div>
             </dl>
-            {equipo.length === 0 ? (
+            {ids.length === 0 ? (
               <p>Aún no has reclutado héroes.</p>
             ) : (
               <ul className="lista-equipo">
@@ -66,6 +72,12 @@ export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: 
                     <button type="button" onClick={() => retirar(heroe.id)} aria-label={`Retirar a ${heroe.nombre}`}>
                       Retirar
                     </button>
+                  </li>
+                ))}
+                {faltantes.map(id => (
+                  <li key={id}>
+                    <span>Héroe no disponible (ID {id})</span>
+                    <button type="button" onClick={() => retirar(id)} aria-label={`Retirar ID ${id}`}>Retirar</button>
                   </li>
                 ))}
               </ul>
@@ -89,7 +101,9 @@ export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: 
                   ? "Sin requisitos seleccionados."
                   : cumpleRequisitos
                     ? "El equipo cumple todos los roles requeridos."
-                    : "Faltan roles requeridos en el equipo."}
+                    : faltantes.length > 0
+                      ? "No se pueden comprobar todos los requisitos: faltan datos de héroes."
+                      : "Faltan roles requeridos en el equipo."}
               </p>
             </fieldset>
           </section>
@@ -116,8 +130,8 @@ export function Catalogo({ url, texto, onTexto, rolesRequeridos, onRequisito }: 
                   key={heroe.id}
                   heroe={heroe}
                   onReclutar={manejarReclutamiento}
-                  reclutado={equipo.some(miembro => miembro.id === heroe.id)}
-                  equipoCompleto={equipo.length >= MAX_HEROES}
+                  reclutado={ids.includes(heroe.id)}
+                  equipoCompleto={ids.length >= MAX_HEROES}
                 />
               ))}
             </div>
