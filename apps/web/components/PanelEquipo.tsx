@@ -2,6 +2,7 @@
 
 import { useEquipo } from "../context/equipo";
 import { Pendiente } from "./Pendiente";
+import { FormularioEquipo } from "./FormularioEquipo";
 
 type Props = {
   misionId: number;
@@ -21,10 +22,9 @@ export function PanelEquipo({ misionId }: Props) {
         Calcula coste, potencia y roles con resumirEquipo (paso 5) y compáralos con la misión.
         El nombre del equipo y los integrantes se validan con el formulario del paso 20.
       </Pendiente>
-      <Pendiente pasos={[17, 18, 21, 22]} titulo="Guardar y asignar">
-        Con la sesión activa: crearEquipo (paso 17 o 18), valida la respuesta con interpretarEquipo
-        (paso 21) y asigna el equipo a la misión con asignarEquipo por GraphQL (paso 22) o con
-        crearAsignacion. Muestra los errores de la API (400, 401, 409) junto al botón.
+      <FormularioEquipo />
+      <Pendiente pasos={[18, 21, 22]} titulo="Asignación y persistencia">
+        Valida la respuesta y conecta la asignación de equipos a misiones en los siguientes pasos.
       </Pendiente>
     </aside>
   );
