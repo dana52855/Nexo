@@ -3,6 +3,7 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar, MAX_HEROES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
@@ -16,6 +17,8 @@ export function App() {
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [intento, setIntento] = useState(0);
   const [texto, setTexto] = useState("");
+  const [mision, setMision] = useState<Parameters<typeof etiquetaMision>[0]>(undefined);
+  const [editor, setEditor] = useState<EstadoCarga<typeof import("./EditorMision").default> | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,6 +60,8 @@ export function App() {
     ? filtrarHeroes(carga.datos, texto)
     : [];
 
+  const { nombre: nombreMision, presupuesto } = etiquetaMision(mision);
+  const EditorMision = editor?.estado === "listo" ? editor.datos : null;
   const resumen = resumirEquipo(equipo);
   const heroeSeleccionado = equipo.find(heroe => heroe.id === ultimoId);
   const rolesDisponibles = carga.estado === "listo"
@@ -65,6 +70,16 @@ export function App() {
   const cumpleRequisitos = rolesRequeridos.every(rol =>
     equipo.some(heroe => heroe.rol === rol)
   );
+
+  async function abrirEditorMision() {
+    setEditor({ estado: "cargando" });
+    try {
+      const { default: Componente } = await import("./EditorMision");
+      setEditor({ estado: "listo", datos: Componente });
+    } catch {
+      setEditor({ estado: "error", mensaje: "No pudimos cargar el editor de misión. Inténtalo de nuevo." });
+    }
+  }
 
   function manejarReclutamiento(heroe: Heroe) {
     setReclutamiento(actual => {
@@ -101,6 +116,32 @@ export function App() {
           ? `Héroe seleccionado: ${heroeSeleccionado.nombre}`
           : "Ningún héroe seleccionado"}
       </p>
+
+      <section className="equipo" aria-labelledby="titulo-mision">
+        <h2 id="titulo-mision">Misión actual</h2>
+        <p>Configuración local de práctica; no modifica las misiones del servidor.</p>
+        <dl className="resumen-equipo" aria-live="polite">
+          <div><dt>Nombre</dt><dd>{nombreMision === "" ? <em>Nombre vacío (se conserva)</em> : nombreMision}</dd></div>
+          <div><dt>Presupuesto</dt><dd>{presupuesto} créditos</dd></div>
+        </dl>
+        <button
+          type="button"
+          aria-controls="panel-editor-mision"
+          aria-expanded={editor?.estado === "listo"}
+          disabled={editor?.estado === "cargando"}
+          onClick={() => {
+            if (editor?.estado === "listo") setEditor(null);
+            else void abrirEditorMision();
+          }}
+        >
+          {editor?.estado === "listo" ? "Cerrar editor" : editor?.estado === "cargando" ? "Cargando editor…" : editor?.estado === "error" ? "Reintentar editor" : "Editar misión"}
+        </button>
+        <div id="panel-editor-mision">
+          {editor?.estado === "cargando" && <p role="status">Cargando editor de misión…</p>}
+          {editor?.estado === "error" && <p role="alert">{editor.mensaje}</p>}
+          {EditorMision && <EditorMision mision={mision} onCambiar={setMision} />}
+        </div>
+      </section>
 
       {carga.estado === "cargando" ? (
         <p role="status">Buscando héroes…</p>
