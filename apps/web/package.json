@@ -13,7 +13,8 @@
     "test:graphql": "node --experimental-strip-types --test ../../tests/consultas.test.mjs ../../tests/respuestaMision.test.mjs",
     "test:cache": "node --experimental-strip-types --test ../../tests/cacheCatalogo.test.mjs",
     "perf:cache": "node --experimental-strip-types ../../scripts/medir-cache.mjs",
-    "perf:bundle": "node ../../scripts/medir-bundle.mjs"
+    "perf:bundle": "node ../../scripts/medir-bundle.mjs",
+    "test": "node --experimental-strip-types --test ../../tests/catalogoServidor.test.mjs ../../tests/servicios.test.mjs ../../tests/operaciones.test.mjs ../../tests/autenticacion.test.mjs ../../tests/formulario.test.mjs ../../tests/erroresFormulario.test.mjs ../../tests/respuestaEquipo.test.mjs ../../tests/clienteEquipos.test.mjs ../../tests/consultas.test.mjs ../../tests/respuestaMision.test.mjs ../../tests/cacheCatalogo.test.mjs ../../tests/normalizarIds.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
