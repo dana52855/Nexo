@@ -44,3 +44,7 @@
 .filtros input, .filtros select { width: 100%; }
 .filtros > button { justify-self: start; grid-column: 1 / -1; padding: var(--espacio-2) var(--espacio-3); background: var(--color-superficie); color: var(--color-texto); border: 1px solid var(--color-borde-fuerte); font-size: var(--texto-sm); }
 @media (max-width: 42rem) { .filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .filtros > label:first-child { grid-column: 1 / -1; } }
+
+.titulo { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--espacio-3); margin-bottom: var(--espacio-4); }
+.titulo h2,.titulo p { margin: 0; }
+.limpiar { margin-top: var(--espacio-3); padding: var(--espacio-2) var(--espacio-3); background: var(--color-superficie); border: 1px solid var(--color-borde-fuerte); color: var(--color-texto); font-size: var(--texto-sm); }
