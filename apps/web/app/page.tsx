@@ -4,6 +4,7 @@ import { cargarCatalogoServidor } from "../lib/catalogoServidor";
 import { apiCatalogo, interpretarHeroes } from "../lib/heroesCatalogo";
 import { interpretarMisiones, type MisionCampana } from "../lib/campana";
 import styles from "./campana.module.css";
+import { ReintentarCampana } from "../components/ReintentarCampana";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,7 @@ export default async function Campana() {
       <div className={styles.cinta}><span>UN UNIVERSO ORIGINAL</span><p>Distintos poderes. Un mismo propósito.</p><span>RETO 04 / FRONTEND</span></div>
       <section id="misiones" className={styles.seccion} aria-labelledby="titulo-misiones">
         <div className={styles.titulo}><div><p className="kicker">01 / EL OBJETIVO</p><h2 id="titulo-misiones">La ciudad no espera.</h2></div><p>Conoce el objetivo y sus condiciones.<br />Abre una misión antes de reunir a tu equipo.</p></div>
-        {error ? <div className="superficie" role="alert"><p>No se pudieron cargar las misiones: {error}</p><a className="boton-primario" href="/">Reintentar</a></div> : misiones.length === 0 ? <p role="status">No hay misiones disponibles.</p> :
+        {error ? <div className="superficie" role="alert"><p>No se pudieron cargar las misiones: {error}</p><ReintentarCampana /></div> : misiones.length === 0 ? <p role="status">No hay misiones disponibles.</p> :
           <div className={styles.misiones}>{misiones.map((mision, i) => (
             <Link key={mision.id} href={`/formacion/${mision.id}`} className={styles.mision} aria-label={`Ver misión ${mision.nombre} y sus requisitos`}>
               <div className={styles.escenario} style={{ backgroundPosition: `${(i % 3) * 50}% ${i % 2 ? "80%" : "25%"}` }}>
