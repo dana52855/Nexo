@@ -31,3 +31,7 @@ test("todas las referencias existen y no hay colores literales", () => {
   for (const [, nombre] of css.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(tokens.has(nombre), nombre);
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|\brgba?\(/i);
 });
+
+test("reset universal con selectores independientes", () => {
+  for (const selector of ["*", "*::before", "*::after"]) assert.equal(regla(selector)["box-sizing"], "border-box");
+});
