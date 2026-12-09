@@ -27,3 +27,5 @@ Signals conviene cuando valores derivados y consumidores independientes cambian 
 ## Evidencias y límites
 
 Se prepararon seis pruebas para saldo, inmutabilidad, subscribe, independencia, límites y potencia. El entorno devolvió EAI_AGAIN al consultar npm; no se ejecutaron las pruebas que requieren Signals ni el navegador, no se midieron commits reales y no se generó un lockfile. Referencias: https://github.com/preactjs/signals/tree/main/packages/core y https://github.com/preactjs/signals/tree/main/packages/react .
+
+Se verificaron realmente los cuatro estados del modelo puro (`modelo.ts`) con Node 22.16.0: saldo/potencia 100/0, 75/20, 45/50 y 70/30. TypeScript estricto del modelo puro aprobado con tsc 5.8.3; huellas Git verificadas. El módulo presupuesto.ts no se pudo importar (ERR_MODULE_NOT_FOUND de @preact/signals-core). No equivale a ejecutar las seis pruebas completas.
