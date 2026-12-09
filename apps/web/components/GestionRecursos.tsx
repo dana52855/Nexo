@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import styles from "./GestionRecursos.module.css";
 import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
 import { EditorEquipo, type DatosEquipo } from "./EditorEquipo";
@@ -213,9 +214,9 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
   const deshabilitado = cargando || ocupado;
 
   return (
-    <section aria-label={titulo} className="gestor-recursos">
+    <section aria-label={titulo} className={styles.gestor}>
       <h2>{titulo}</h2>
-      <div className="filtros-rendering">
+      <div className={styles.filtros}>
         <button type="button" disabled={deshabilitado} onClick={recargar}>
           {error ? "Reintentar consulta" : "Actualizar lista"}
         </button>
@@ -226,7 +227,7 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
       {error && <p role="alert">{error} Si hubo un fallo de red al guardar, consulta la lista antes de repetir el envío.</p>}
       {aviso && <p role="status">{aviso}</p>}
       {!cargando && !error && lista.length === 0 && <p>No hay {titulo.toLowerCase()}.</p>}
-      <ul className="lista-rendering">
+      <ul className={styles.lista}>
         {lista.map((item) => (
           <li key={item.id}>
             <strong>{typeof item.nombre === "string" ? item.nombre : (esEquipo ? "Equipo " : "Asignación ") + item.id}</strong>
