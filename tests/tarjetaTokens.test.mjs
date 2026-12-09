@@ -18,6 +18,7 @@ test("tarjeta usa superficie borde radio y transición por tokens", () => {
 });
 test("hover y selección conservan sus colores semánticos", () => {
   assert.equal(regla(".seleccionada")["border-color"], "var(--color-acento)");
+  assert.equal(regla(".seleccionada").background, "var(--color-superficie-activa)");
   assert.equal(regla(".tarjeta.seleccionada:hover")["border-color"], "var(--color-acento)");
   assert.match(css, /\.tarjeta:hover\s*\{\s*border-color: var\(--color-borde-fuerte\);\s*transform: translateY\(-3px\);\s*box-shadow: var\(--sombra-elevada\);/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.tarjeta:hover\s*\{\s*transform: none;/);
