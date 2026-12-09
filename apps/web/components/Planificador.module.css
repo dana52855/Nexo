@@ -25,3 +25,5 @@
 .ocupado { margin-bottom: var(--espacio-2); }
 .ocupado > div { width: min(100%,10rem); }
 @media (min-width: 68rem) { .unidades { padding-top: var(--espacio-9); padding-bottom: var(--espacio-7); } .puesto { min-height: 16rem; } }
+
+.resumenAccesible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
