@@ -53,6 +53,14 @@ Una fila por paso. Las celdas vacías del paso 28 son intencionales: no se encon
 - Prueba real: `node --test tests/base.test.mjs`, 4/4 aprobadas, huellas verificadas. Chromium con Playwright, documento HTML de prueba aislado cargando las cuatro hojas: a raíz 16px el cuerpo mide 16px y padding de superficie 24px; a 20px, cuerpo 20px y padding 30px. Botón lima rgb(201, 238, 133), botón dorado rgb(223, 196, 138), hover dorado rgb(243, 219, 159). Tab muestra foco de 2px y separación 4px/5px; con movimiento reducido, duración de transición 0s. La prueba aislada no sustituye ejecutar Vite con la API real.
 - Las propiedades adicionales de las tres clases reutilizables son decisiones de implementación porque el enunciado no fija todas las declaraciones exactas. Se consultó MDN sobre focus-visible; el enlace en español de prefers-reduced-motion no fue accesible.
 
+### Componentes UI modernos (paso 34): contraste de la paleta
+
+- `packages/estilos/contraste.ts` exporta luminancia, contraste y cumpleAA; acepta solo #rrggbb, convierte sRGB a canales lineales y calcula luminancia relativa. contraste redondea a dos decimales para informar, cumpleAA compara la razón sin redondear (4.5:1 texto normal y 3:1 texto grande).
+- `tests/contraste.test.ts` lee los primitivos y semánticos del CSS real, verifica siete pares de texto/acento en los temas lima y oro, entradas inválidas, simetría y umbrales. Ejecutar `npm test -- --run tests/contraste.test.ts`; la suite se incluye en CI. Aserciones independientes y TypeScript estricto del módulo comprobados localmente.
+- Texto principal/suave/tenue sobre superficie: 14.03, 9.98 y 7.51:1. Acento lima/oro sobre fondo: 13.82 y 10.68:1. Texto sobre acento lima/oro: 12.43 y 9.61:1. Todos superan AA para texto normal.
+- El borde decorativo #304243 sobre #0c181a da 1.71:1. Cuando el borde es necesario para reconocer un campo, WCAG 2.2 SC 1.4.11 exige al menos 3:1 contra colores adyacentes. Por eso los campos del laboratorio Vite usan --color-borde-fuerte (#6d897a): 4.74:1 sobre fondo, 4.21:1 sobre superficie y 3.78:1 sobre superficie elevada. Se conserva --color-borde para separadores y tarjetas decorativas. Los tests de pares no certifican conformidad de toda la interfaz.
+- Referencias: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; https://www.w3.org/TR/WCAG22/#dfn-relative-luminance ; https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+
 ## Decisiones técnicas y pendientes
 
 - npm y tres lockfiles reproducibles; Vite para laboratorio, Next.js para frontend final, API docente v2 sin backend propio. Context para equipo y sesión; Zod y type guards validan entradas y respuestas por separado. GraphQL usa variables y Bearer únicamente cuando corresponde. Signals y WASM se mantienen aislados. Caché solo pública. Más detalle en los documentos de cada tema en docs/.
