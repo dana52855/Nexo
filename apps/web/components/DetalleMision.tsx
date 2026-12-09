@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSesion } from "../context/sesion";
 import { consultarMision } from "../lib/consultas";
 import { interpretarMision, type MisionConsultada } from "../lib/respuestaMision";
 
@@ -10,7 +11,8 @@ type Estado =
   | { tipo: "error"; mensaje: string }
   | { tipo: "listo"; mision: MisionConsultada };
 
-export function DetalleMision({ misionId }: { misionId: number }) {
+export function DetalleMision({ misionId, token }: { misionId: number; token?: string }) {
+  const { gestionarErrorPrivado } = useSesion();
   const [estado, setEstado] = useState<Estado>({ tipo: "cargando" });
   const [intento, setIntento] = useState(0);
 
@@ -18,17 +20,18 @@ export function DetalleMision({ misionId }: { misionId: number }) {
     let vigente = true;
     async function cargar() {
       try {
-        const datos: unknown = await consultarMision(misionId);
+        const datos: unknown = await consultarMision(misionId, token);
         if (datos === null) throw new Error("Misión no encontrada.");
         const mision = interpretarMision(datos);
         if (vigente) setEstado({ tipo: "listo", mision });
       } catch (error) {
+        if (vigente && token) gestionarErrorPrivado(error, token);
         if (vigente) setEstado({ tipo: "error", mensaje: error instanceof Error ? error.message : "No se pudo consultar la misión." });
       }
     }
     void cargar();
     return () => { vigente = false; };
-  }, [misionId, intento]);
+  }, [misionId, intento, token, gestionarErrorPrivado]);
 
   return (
     <section aria-labelledby="briefing-mision">
