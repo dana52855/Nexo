@@ -20,9 +20,13 @@ export function TarjetaHeroe({ heroe, seleccionada = false, equipoCompleto = fal
         <span className={styles.expediente}>Ver expediente ↗</span>
       </Link>
       <div className={styles.cuerpo}>
-        <span className={styles.rol}>{heroe.rol}</span>
-        <h2 className={styles.nombre}><EnlaceHeroe heroe={heroe} /></h2>
-        <div className={styles.precio}><strong>{heroe.coste}</strong> créditos</div>
+        <div className={styles.identidad}>
+          <div>
+            <span className={styles.rol}>{heroe.rol}</span>
+            <h2 className={styles.nombre}><EnlaceHeroe heroe={heroe} /></h2>
+          </div>
+          <div className={styles.precio}><strong>{heroe.coste}</strong><span>créditos</span></div>
+        </div>
         <div className={styles.estadisticas}>
           {([["Fuerza",heroe.fuerza],["Intelecto",heroe.inteligencia],["Velocidad",heroe.velocidad]] as const).map(([nombre,valor]) =>
             <div key={nombre}><span>{nombre}<b>{valor}</b></span><meter min={0} max={100} value={Math.max(0,Math.min(100,valor))} aria-label={`${nombre} de ${heroe.nombre}`} /></div>
