@@ -26,12 +26,12 @@
   /* Radios */
   --radio-sm: 6px;
   --radio-md: 8px;
-  --radio-lg: 12px;
+  --radio-lg: 14px;
   --radio-pildora: 999px;
 
   /* Sombras */
   --sombra-elevada: 0 12px 28px #0004;
-  --sombra-dialogo: 0 24px 64px #0008;
+  --sombra-dialogo: 0 30px 100px #0008;
 
   /* Dimensiones */
   --ancho-maximo: 1440px;
