@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obtenerHeroe } from "../../../lib/servicios";
+import { heroeSchema } from "../../../../../packages/dominio/catalogo";
+import { RetratoHeroe } from "../../../components/RetratoHeroe";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -21,6 +23,7 @@ export default async function ExpedienteHeroe({ params }: Props) {
   if (typeof datos !== "object" || datos === null) throw new Error("Héroe inválido");
   const heroe = datos as Record<string, unknown>;
   if (heroe.id !== numero || typeof heroe.nombre !== "string") throw new Error("Héroe inválido");
+  const ficha = heroeSchema.safeParse(datos);
   const estadisticas = [
     ["Rol", heroe.rol],
     ["Coste", heroe.coste],
@@ -34,6 +37,7 @@ export default async function ExpedienteHeroe({ params }: Props) {
       <Link href="/catalogo">← Volver al catálogo</Link>
       <p className="kicker">Expediente {numero}</p>
       <h1>{heroe.nombre}</h1>
+      {ficha.success && <div className="retrato-expediente"><RetratoHeroe heroe={ficha.data} /></div>}
       <dl>
         {estadisticas.map(([etiqueta, valor]) =>
           typeof etiqueta === "string" && (typeof valor === "string" || typeof valor === "number")
