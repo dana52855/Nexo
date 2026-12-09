@@ -24,7 +24,7 @@ test("hover y selección conservan sus colores semánticos", () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.tarjeta:hover\s*\{\s*transform: none;/);
 });
 test("cuerpo rol y nombre usan escalas", () => {
-  assert.equal(regla(".cuerpo").padding, "var(--espacio-4)");
+  assert.equal(regla(".cuerpo").padding, "var(--espacio-5)");
   assert.equal(regla(".cuerpo").gap, "var(--espacio-2)");
   assert.equal(regla(".rol")["font-size"], "var(--texto-xs)");
   assert.equal(regla(".nombre")["font-family"], "var(--fuente-titulo)");
