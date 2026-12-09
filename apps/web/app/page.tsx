@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { imagenesNexo } from "../lib/arteNexo";
 import { cargarCatalogoServidor } from "../lib/catalogoServidor";
 import { apiCatalogo, interpretarHeroes } from "../lib/heroesCatalogo";
 import { interpretarMisiones, type MisionCampana } from "../lib/campana";
@@ -23,7 +24,7 @@ export default async function Campana() {
   return (
     <main className={styles.campana}>
       <section className={styles.portada} aria-labelledby="titulo-portada">
-        <Image src="/arte/ciudad-nexo.svg" alt="" fill priority sizes="(max-width: 1440px) 100vw, 1440px" className={styles.arte} />
+        <Image src={imagenesNexo.guardianes} alt="Guardianes de Ciudad Nexo" fill priority unoptimized sizes="(max-width: 1440px) 100vw, 1440px" className={styles.arte} />
         <div className={styles.portadaTexto}>
           <p className="kicker">CIUDAD NEXO / SECTOR 07</p>
           <h1 id="titulo-portada">El mañana<br />necesita<br /><em>un equipo.</em></h1>
