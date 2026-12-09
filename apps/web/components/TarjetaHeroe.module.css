@@ -67,3 +67,7 @@
 .estadisticas meter::-webkit-meter-optimum-value { background: var(--color-acento); }
 .estadisticas meter::-webkit-meter-bar { background: var(--color-borde); border: 0; }
 .estadisticas meter::-moz-meter-bar { background: var(--color-acento); }
+
+.visual { display: block; text-decoration: none; overflow: hidden; }
+.expediente { position: absolute; inset: auto var(--espacio-3) var(--espacio-3) auto; color: var(--color-texto); background: var(--color-fondo-profundo); padding: var(--espacio-1) var(--espacio-2); border-radius: var(--radio-sm); font-size: var(--texto-xs); }
+.visual:hover .expediente { color: var(--color-acento); }
