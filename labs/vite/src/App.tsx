@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./style.css";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
@@ -50,29 +51,29 @@ function Laboratorio() {
   return (
     <main>
       <header>
-        <p>RETO 04 / MI LABORATORIO</p>
+        <p className="kicker">RETO 04 / MI LABORATORIO</p>
         <h1>NEXO · Reclutamiento</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
 
-      <section className="equipo" aria-labelledby="titulo-guardado">
+      <section className="equipo superficie" aria-labelledby="titulo-guardado">
         <h2 id="titulo-guardado">Equipo guardado</h2>
         <p role="status">{ids.length} de {MAX_HEROES} integrantes seleccionados.</p>
         {guardado === true && <p role="status">Cambios guardados automáticamente en este navegador.</p>}
         {guardado === false && <Aviso tipo="error">No se pudo guardar el equipo. Los cambios se conservan solo durante esta sesión.</Aviso>}
-        <button type="button" disabled={ids.length === 0} onClick={() => dispatch({ tipo: "vaciar" })}>
+        <button className="boton-primario" type="button" disabled={ids.length === 0} onClick={() => dispatch({ tipo: "vaciar" })}>
           Vaciar equipo
         </button>
       </section>
 
-      <section className="equipo" aria-labelledby="titulo-mision">
+      <section className="equipo superficie tema-formacion" aria-labelledby="titulo-mision">
         <h2 id="titulo-mision">Misión actual</h2>
         <p>Configuración local de práctica; no modifica las misiones del servidor.</p>
         <dl className="resumen-equipo" aria-live="polite">
           <div><dt>Nombre</dt><dd>{nombreMision === "" ? <em>Nombre vacío (se conserva)</em> : nombreMision}</dd></div>
           <div><dt>Presupuesto</dt><dd>{presupuesto} créditos</dd></div>
         </dl>
-        <button
+        <button className="boton-primario"
           type="button"
           aria-controls="panel-editor-mision"
           aria-expanded={editor?.estado === "listo"}
@@ -91,7 +92,7 @@ function Laboratorio() {
         </div>
       </section>
 
-      <details className="equipo">
+      <details className="equipo superficie">
         <summary>Demostración de estados UI (datos de prueba)</summary>
         <label htmlFor="estado-demo">Estado del catálogo</label>
         <select id="estado-demo" value={ejemplo} onChange={evento => {
@@ -119,7 +120,7 @@ function Laboratorio() {
       <section aria-labelledby="titulo-catalogo">
         <h2 id="titulo-catalogo">Catálogo</h2>
         <p>Consulta serializada: <code className="consulta-filtros">{serializarFiltros(filtros.nombre, filtros.rol)}</code></p>
-        <button
+        <button className="boton-primario"
           type="button"
           aria-expanded={mostrarCatalogo}
           aria-controls="contenedor-catalogo"

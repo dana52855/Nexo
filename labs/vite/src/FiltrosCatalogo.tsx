@@ -53,8 +53,8 @@ export function FiltrosCatalogo({ filtros, rolesDisponibles, onFiltros }: {
               {rolesDisponibles.map(rol => <option key={rol} value={rol}>{rol}</option>)}
             </select>
             <div className="acciones-filtros">
-              <button type="submit">Aplicar filtros</button>
-              <button type="button" onClick={() => {
+              <button className="boton-primario" type="submit">Aplicar filtros</button>
+              <button className="boton-primario" type="button" onClick={() => {
                 onFiltros({ nombre: "", rol: "" });
                 setErrorFiltros("");
               }}>Limpiar filtros</button>

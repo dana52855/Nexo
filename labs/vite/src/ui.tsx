@@ -36,7 +36,7 @@ export function Dialogo({ abierto, titulo, onCerrar, children }: {
       onCerrar();
     }}>
       <h2 id={tituloId}>{titulo}</h2>
-      <button ref={cerrarRef} type="button" onClick={onCerrar}>Cerrar</button>
+      <button className="boton-primario" ref={cerrarRef} type="button" onClick={onCerrar}>Cerrar</button>
       {children}
     </dialog>
   );

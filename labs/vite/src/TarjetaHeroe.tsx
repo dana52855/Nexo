@@ -16,7 +16,7 @@ export function TarjetaHeroe({ heroe, onReclutar, reclutado = false, equipoCompl
   };
 
   return (
-    <article>
+    <article className="superficie">
       {arte && (
         <div
           className="retrato"
@@ -43,7 +43,7 @@ export function TarjetaHeroe({ heroe, onReclutar, reclutado = false, equipoCompl
             </div>
           ))}
         </dl>
-        <button
+        <button className="boton-primario"
           type="button"
           disabled={reclutado || equipoCompleto}
           onClick={() => onReclutar(heroe)}
