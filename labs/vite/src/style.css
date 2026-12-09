@@ -16,7 +16,7 @@ button, select, input:not([type=checkbox]) { min-height: calc(var(--espacio-6) +
 button { white-space: normal; }
 button.boton-primario:disabled { background: var(--color-borde); color: var(--color-texto-tenue); cursor: not-allowed; }
 .buscador { display: grid; gap: var(--espacio-2); max-width: 28rem; margin: var(--espacio-4) 0; }
-.buscador input, .editor-mision input, .filtros-catalogo select { width: 100%; padding: var(--espacio-3) var(--espacio-4); background: var(--color-superficie); color: var(--color-texto); border: 1px solid var(--color-borde); border-radius: var(--radio-md); font: inherit; }
+.buscador input, .editor-mision input, .filtros-catalogo select { width: 100%; padding: var(--espacio-3) var(--espacio-4); background: var(--color-superficie); color: var(--color-texto); border: 1px solid var(--color-borde-fuerte); border-radius: var(--radio-md); font: inherit; }
 .buscador input::placeholder, .editor-mision input::placeholder { color: var(--color-texto-tenue); }
 .equipo { margin: var(--espacio-6) 0; }
 .equipo h2 { margin-top: 0; }
@@ -36,7 +36,7 @@ button.boton-primario:disabled { background: var(--color-borde); color: var(--co
 .editor-mision button { justify-self: start; }
 .acciones-filtros { display: flex; flex-wrap: wrap; gap: var(--espacio-2); margin-top: var(--espacio-2); }
 .consulta-filtros { overflow-wrap: anywhere; color: var(--color-acento); }
-select { color: var(--color-texto); background: var(--color-fondo); border: 1px solid var(--color-borde); border-radius: var(--radio-md); padding: var(--espacio-1); font: inherit; }
+select { color: var(--color-texto); background: var(--color-fondo); border: 1px solid var(--color-borde-fuerte); border-radius: var(--radio-md); padding: var(--espacio-1); font: inherit; }
 .aviso { padding: var(--espacio-2); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); background: var(--color-superficie); }
 .aviso-error { border-color: var(--color-peligro); color: var(--color-texto-peligro); }
 .aviso-error p { margin-top: 0; }
