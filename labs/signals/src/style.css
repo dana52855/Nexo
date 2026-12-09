@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #eef5ec; background: #0c181a; }
+body { margin: 0; }
+main, .mediciones { max-width: 72rem; margin: auto; padding: 1.5rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }
+.kicker { color: #c9ee85; letter-spacing: .08em; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
+.paneles > section, .mediciones { border: 1px solid #829c91; border-radius: .8rem; background: #172c2e; padding: 1.25rem; }
+.mediciones { margin: 0 auto 1.5rem; }
+button { min-height: 44px; background: #c9ee85; color: #0c181a; font: inherit; border: 0; border-radius: .35rem; padding: .5rem .8rem; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+li { margin: .5rem 0; } li button { margin-left: .5rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }

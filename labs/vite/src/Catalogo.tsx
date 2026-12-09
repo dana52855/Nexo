@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { cargarMotorPotencia, mediaJS, puntuarConMedia, type MotorPotencia } from "./potenciaWasm";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -22,6 +23,21 @@ type CatalogoProps = {
 
 export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito }: CatalogoProps) {
   const [detalleId, setDetalleId] = useState<number | null>(null);
+  const [simularFalloWasm, setSimularFalloWasm] = useState(false);
+  const [motorPotencia, setMotorPotencia] = useState<MotorPotencia>({ tipo: "js", media: mediaJS });
+  const [cargandoMotor, setCargandoMotor] = useState(true);
+
+  useEffect(() => {
+    let vigente = true;
+    const ruta = import.meta.env.BASE_URL + (simularFalloWasm ? "potencia-inexistente.wasm" : "potencia.wasm");
+    void cargarMotorPotencia(ruta).then(motor => {
+      if (vigente) {
+        setMotorPotencia(motor);
+        setCargandoMotor(false);
+      }
+    });
+    return () => { vigente = false; };
+  }, [simularFalloWasm]);
   const { carga, heroes, reintentar, cancelarCarga } = useCatalogo(url);
   const { ids, dispatch } = useEquipo();
   const { equipo, faltantes } = resolverEquipo(ids, heroes);
@@ -30,6 +46,7 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
   const heroesFiltrados = filtrarHeroes(heroes, filtros.nombre)
     .filter(heroe => filtros.rol === "" || heroe.rol === filtros.rol);
   const resumen = resumirEquipo(equipo);
+  const potencia = puntuarConMedia(equipo, motorPotencia.media);
   const detalle = heroesFiltrados.find(heroe => heroe.id === detalleId);
   const rolesDisponibles = [...new Set(heroes.map(heroe => heroe.rol))];
   const cumpleRequisitos = rolesRequeridos.every(rol =>
@@ -62,9 +79,20 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
             {faltantes.length > 0 && <Aviso tipo="error">Algunos héroes guardados no están disponibles. Los totales solo incluyen los héroes encontrados; puedes retirar los IDs faltantes.</Aviso>}
             <dl className="resumen-equipo" aria-live="polite">
               <div><dt>{faltantes.length ? "Coste parcial" : "Coste total"}</dt><dd>{resumen.coste} créditos</dd></div>
-              <div><dt>{faltantes.length ? "Potencia parcial" : "Potencia"}</dt><dd>{resumen.potencia}</dd></div>
+              <div><dt>{faltantes.length ? "Potencia parcial" : "Potencia"}</dt><dd>{potencia}</dd></div>
               <div><dt>Roles</dt><dd>{resumen.roles.join(", ") || "Ninguno"}</dd></div>
             </dl>
+            <p role="status">
+              {cargandoMotor ? "Cargando WebAssembly; calculando con JavaScript…" :
+                motorPotencia.tipo === "wasm" ? "Motor de potencia: WebAssembly" :
+                "Motor de potencia: JavaScript (fallback)"}
+            </p>
+            {!cargandoMotor && motorPotencia.motivo && <p>Motivo: {motorPotencia.motivo}</p>}
+            <button type="button" disabled={cargandoMotor} onClick={() => {
+              setMotorPotencia({ tipo: "js", media: mediaJS });
+              setCargandoMotor(true);
+              setSimularFalloWasm(actual => !actual);
+            }}>{simularFalloWasm ? "Volver a cargar WASM" : "Simular fallo de carga WASM"}</button>
             {ids.length === 0 ? (
               <p>Aún no has reclutado héroes.</p>
             ) : (
