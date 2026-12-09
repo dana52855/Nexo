@@ -34,7 +34,10 @@ export function PanelEquipo({ misionId, mision, equipo, heroes }: { misionId: nu
       <a href="#briefing">Ver requisitos de esta misión ↗</a>
       {mision && <div className={styles.recordatorio}><span>2–4 héroes</span><span>Máx. {mision.presupuesto} cr.</span><span>Mín. {mision.objetivo} pts</span><p>Roles: <strong>{mision.rolesRequeridos.join(" + ") || "Sin requisitos de rol"}</strong></p></div>}
       <div className={styles.subtitulo}><h3>Tu formación</h3><span>{ids.length}/4</span><button type="button" disabled={!ids.length} onClick={() => despachar({ tipo: "vaciar" })}>Vaciar</button></div>
-      <ul className={styles.puestos}>{Array.from({length:4},(_,i) => <li key={i}>{equipo.find(h => h.id === ids[i]) ? <div className={styles.miniatura}><RetratoHeroe heroe={equipo.find(h => h.id === ids[i])!} /></div> : <span aria-hidden="true">+</span>}{ids[i] === undefined ? "Recluta un agente" : equipo.find(h => h.id === ids[i])?.nombre ?? `ID ${ids[i]} no disponible`}</li>)}</ul>
+      <ul className={styles.puestos}>{Array.from({length:4},(_,i) => {
+        const agente = equipo.find(h => h.id === ids[i]);
+        return <li key={i}>{agente ? <div className={styles.miniatura}><RetratoHeroe heroe={agente} /></div> : <span aria-hidden="true">+</span>}{ids[i] === undefined ? "Recluta un agente" : agente?.nombre ?? `ID ${ids[i]} no disponible`}</li>;
+      })}</ul>
       <div className={styles.indicador}><div><span>Presupuesto</span><strong>{coste}{mision && <small> / {mision.presupuesto} cr.</small>}</strong></div>{mision && <progress value={Math.min(mision.presupuesto, Math.max(0,coste))} max={mision.presupuesto} aria-label="Presupuesto utilizado" className={coste > mision.presupuesto ? styles.excedido : ""} />}</div>
       <div className={styles.indicador}><div><span>Potencia del equipo</span><strong>{potencia}{mision && <small> / {mision.objetivo}</small>}</strong></div>{mision && <progress value={Math.min(mision.objetivo, Math.max(0,potencia))} max={mision.objetivo} aria-label="Potencia requerida alcanzada" />}</div>
       <ul className={styles.comprobaciones} aria-label="Requisitos de la misión">
