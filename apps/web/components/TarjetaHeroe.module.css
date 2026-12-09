@@ -71,3 +71,9 @@
 .visual { display: block; text-decoration: none; overflow: hidden; }
 .expediente { position: absolute; inset: auto var(--espacio-3) var(--espacio-3) auto; color: var(--color-texto); background: var(--color-fondo-profundo); padding: var(--espacio-1) var(--espacio-2); border-radius: var(--radio-sm); font-size: var(--texto-xs); }
 .visual:hover .expediente { color: var(--color-acento); }
+
+.identidad { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: var(--espacio-2); }
+.precio { display: flex; flex-direction: column; align-items: end; line-height: var(--altura-linea-titulo); }
+.precio span { color: var(--color-texto-tenue); font-size: var(--texto-xs); }
+.tarjeta { display: flex; flex-direction: column; }
+.cuerpo { flex: 1; grid-template-rows: auto 1fr auto; }
