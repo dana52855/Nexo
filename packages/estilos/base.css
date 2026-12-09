@@ -57,7 +57,7 @@ h2 {
   border-radius: var(--radio-md);
   padding: var(--espacio-4) var(--espacio-5);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: background var(--duracion-rapida) var(--curva-nexo);
 }
