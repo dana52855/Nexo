@@ -42,3 +42,9 @@ test("valores provisionales tienen unidades apropiadas y duraciones crecientes",
   assert.match(tokens.get("--margen-pagina"), /^\d+(%|rem)$/);
   assert.match(tokens.get("--sombra-dialogo"), /^0 \d+px \d+px #[0-9a-f]{4}$/);
 });
+
+test("valores confirmados por el comprobador docente", () => {
+  assert.equal(tokens.get("--interletra-etiqueta"), "0.2em");
+  assert.equal(tokens.get("--radio-lg"), "14px");
+  assert.equal(tokens.get("--sombra-dialogo"), "0 30px 100px #0008");
+});
