@@ -35,9 +35,10 @@ function validarSesion(valor: Sesion) {
 export function SesionProveedor({ children }: { children: ReactNode }) {
   const [sesion, setSesion] = useState<Sesion | null>(null);
   const [intento, setIntento] = useState(0);
-  const [comprobando, setComprobando] = useState(false);
-  const [errorSesion, setErrorSesion] = useState("");
+  const [verificacion, setVerificacion] = useState<{ token: string; intento: number; error: string } | null>(null);
   const token = sesion?.token;
+  const comprobando = !!token && (verificacion?.token !== token || verificacion?.intento !== intento);
+  const errorSesion = token && !comprobando ? verificacion?.error ?? "" : "";
 
   const limpiarSesion = useCallback((esperado?: string) => {
     setSesion(actual => esperado === undefined || actual?.token === esperado ? null : actual);
@@ -51,31 +52,27 @@ export function SesionProveedor({ children }: { children: ReactNode }) {
 
   function guardarSesion(nueva: Sesion) {
     validarSesion(nueva);
-    setErrorSesion("");
+    setVerificacion(null);
     setSesion(nueva);
   }
 
   useEffect(() => {
-    if (!token) {
-      setComprobando(false);
-      setErrorSesion("");
-      return;
-    }
+    if (!token) return;
+    const tokenConsultado = token;
     let vigente = true;
-    setComprobando(true);
-    setErrorSesion("");
     async function comprobar() {
       try {
-        const usuario = await obtenerUsuarioActual(token!);
+        const usuario = await obtenerUsuarioActual(tokenConsultado);
         if (!esUsuario(usuario)) throw new Error("Usuario inválido.");
-        if (vigente) setSesion(actual => actual && actual.token === token ? { ...actual, usuario } : actual);
+        if (vigente) {
+          setSesion(actual => actual && actual.token === tokenConsultado ? { ...actual, usuario } : actual);
+          setVerificacion({ token: tokenConsultado, intento, error: "" });
+        }
       } catch (error) {
         if (vigente) {
-          gestionarErrorPrivado(error, token!);
-          setErrorSesion(error instanceof Error ? error.message : "No se pudo verificar la sesión.");
+          gestionarErrorPrivado(error, tokenConsultado);
+          setVerificacion({ token: tokenConsultado, intento, error: error instanceof Error ? error.message : "No se pudo verificar la sesión." });
         }
-      } finally {
-        if (vigente) setComprobando(false);
       }
     }
     void comprobar();

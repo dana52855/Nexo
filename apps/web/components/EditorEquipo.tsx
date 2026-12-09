@@ -64,7 +64,7 @@ export function EditorEquipo({ inicial, integrantesExternos, onGuardar, onCancel
   const deshabilitado = ocupado || isSubmitting;
 
   return (
-    <form className="form-rest" onSubmit={handleSubmit(enviar)} noValidate>
+    <form className="form-rest" onSubmit={evento => { void handleSubmit(enviar)(evento); }} noValidate>
       <label htmlFor={uid + "-nombre"}>Nombre del equipo</label>
       <input id={uid + "-nombre"} {...register("nombre")} disabled={deshabilitado}
         aria-invalid={!!errors.nombre} aria-describedby={errors.nombre ? uid + "-error-nombre" : undefined} />

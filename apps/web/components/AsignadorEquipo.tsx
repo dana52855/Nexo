@@ -16,7 +16,8 @@ function AsignadorPrivado({ token, misionId, revisionEquipos }: { token: string;
   const [asignaciones, setAsignaciones] = useState<Asignacion[]>([]);
   const [equipoId, setEquipoId] = useState("");
   const [intento, setIntento] = useState(0);
-  const [cargando, setCargando] = useState(true);
+  const [cargaTerminada, setCargaTerminada] = useState<{ intento: number; revision: number } | null>(null);
+  const cargando = cargaTerminada?.intento !== intento || cargaTerminada?.revision !== revisionEquipos;
   const [asignando, setAsignando] = useState(false);
   const [errorCarga, setErrorCarga] = useState("");
   const [errorAsignar, setErrorAsignar] = useState("");
@@ -25,7 +26,6 @@ function AsignadorPrivado({ token, misionId, revisionEquipos }: { token: string;
 
   useEffect(() => {
     let vigente = true;
-    setCargando(true);
     async function cargar() {
       try {
         const [listaEquipos, listaAsignaciones] = await Promise.all([
@@ -43,7 +43,7 @@ function AsignadorPrivado({ token, misionId, revisionEquipos }: { token: string;
           setErrorCarga(error instanceof Error ? error.message : "No se pudieron cargar los recursos.");
         }
       } finally {
-        if (vigente) setCargando(false);
+        if (vigente) setCargaTerminada({ intento, revision: revisionEquipos });
       }
     }
     void cargar();
@@ -51,7 +51,6 @@ function AsignadorPrivado({ token, misionId, revisionEquipos }: { token: string;
   }, [token, misionId, intento, revisionEquipos, gestionarErrorPrivado]);
 
   function recargar() {
-    setCargando(true);
     setErrorCarga("");
     setIntento(n => n + 1);
   }

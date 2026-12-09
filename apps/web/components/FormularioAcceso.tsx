@@ -56,7 +56,7 @@ export function FormularioAcceso() {
         setRegistro(actual => !actual);
         reset({ usuario: getValues("usuario"), clave: "" });
       }}>{registro ? "Volver a ingresar" : "Crear una cuenta"}</button>
-      <form className="form-rest" onSubmit={handleSubmit(enviar)} noValidate>
+      <form className="form-rest" onSubmit={evento => { void handleSubmit(enviar)(evento); }} noValidate>
         <h2>{registro ? "Registro" : "Inicio de sesión"}</h2>
         <label htmlFor={uid + "-usuario"}>Alias</label>
         <input id={uid + "-usuario"} {...register("usuario")} autoComplete="username" disabled={isSubmitting}

@@ -48,7 +48,7 @@ export function FormularioMision({ roles }: { roles: string[] }) {
   }
 
   return (
-    <form className="form-rest" onSubmit={handleSubmit(enviar)} noValidate>
+    <form className="form-rest" onSubmit={evento => { void handleSubmit(enviar)(evento); }} noValidate>
       {(["nombre", "lugar", "presupuesto", "objetivo"] as const).map(campo => {
         const numerico = campo === "presupuesto" || campo === "objetivo";
         const id = uid + "-" + campo;
