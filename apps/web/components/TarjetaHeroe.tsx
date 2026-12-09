@@ -1,4 +1,5 @@
 import type { Heroe } from "../../../packages/dominio/tipos";
+import Link from "next/link";
 import { EnlaceHeroe } from "./EnlaceHeroe";
 import { RetratoHeroe } from "./RetratoHeroe";
 import styles from "./TarjetaHeroe.module.css";
@@ -13,10 +14,11 @@ type Props = {
 export function TarjetaHeroe({ heroe, seleccionada = false, equipoCompleto = false, onReclutar }: Props) {
   return (
     <li className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}>
-      <div className={styles.visual}>
+      <Link href={`/heroes/${heroe.id}`} className={styles.visual} aria-label={`Ver expediente de ${heroe.nombre}`}>
         <RetratoHeroe heroe={heroe} />
         <span className={styles.badge}>{heroe.rol}</span>
-      </div>
+        <span className={styles.expediente}>Ver expediente ↗</span>
+      </Link>
       <div className={styles.cuerpo}>
         <span className={styles.rol}>{heroe.rol}</span>
         <h2 className={styles.nombre}><EnlaceHeroe heroe={heroe} /></h2>
