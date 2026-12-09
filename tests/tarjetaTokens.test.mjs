@@ -30,6 +30,7 @@ test("cuerpo rol y nombre usan escalas", () => {
   assert.equal(regla(".rol").color, "var(--color-texto-suave)");
   assert.equal(regla(".nombre")["font-family"], "var(--fuente-titulo)");
   assert.equal(regla(".nombre")["font-size"], "var(--texto-lg)");
+  assert.equal(regla(".nombre").margin, "var(--espacio-1) 0 var(--espacio-4)");
 });
 test("los seis módulos consumen tokens existentes y ningún color literal", async () => {
   const fuentes = await Promise.all(["primitivos", "escalas", "semanticos"].map(n => leer("packages/estilos/" + n + ".css")));
