@@ -10,12 +10,13 @@ import styles from "./CatalogoCliente.module.css";
 
 type Props = {
   heroes: Heroe[];
+  encabezado?: boolean;
   ids?: number[];
   presupuestoDisponible?: number;
   onReclutar?: (id: number) => void;
 };
 
-export function CatalogoCliente({ heroes, ids = [], presupuestoDisponible, onReclutar }: Props) {
+export function CatalogoCliente({ heroes, ids = [], presupuestoDisponible, onReclutar, encabezado = false }: Props) {
   const ruta = usePathname();
   const parametros = useSearchParams();
   const nombre = parametros.get("nombre") ?? parametros.get("q") ?? "";
@@ -41,9 +42,18 @@ export function CatalogoCliente({ heroes, ids = [], presupuestoDisponible, onRec
 
   return (
     <section aria-label="Héroes disponibles">
+      <div className={styles.titulo}>
+        {encabezado && <div><p className="kicker">02 / EL ESCUADRÓN</p><h2 id="titulo-planificador">Arsenal de héroes</h2></div>}
+        <p role="status" className={styles.conteo}>{filtrados.length} / {heroes.length} agentes</p>
+      </div>
       <form className={styles.filtros} onSubmit={(evento) => evento.preventDefault()}>
         <label>Buscar agente
           <input placeholder="Buscar por nombre…" type="search" value={nombre} onChange={(evento) => cambiar(evento.target.value, rol)} />
+        </label>
+        <label>Ordenar por
+          <select value={orden} onChange={evento => setOrden(evento.target.value)}>
+            <option value="nombre">Nombre A–Z</option><option value="potencia">Mayor potencia</option><option value="coste">Menor coste</option>
+          </select>
         </label>
         <label>Especialidad
           <select value={rol} onChange={(evento) => cambiar(nombre, evento.target.value)}>
@@ -52,12 +62,6 @@ export function CatalogoCliente({ heroes, ids = [], presupuestoDisponible, onRec
             {roles.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
         </label>
-        <label>Ordenar por
-          <select value={orden} onChange={evento => setOrden(evento.target.value)}>
-            <option value="nombre">Nombre A–Z</option><option value="potencia">Mayor potencia</option><option value="coste">Menor coste</option>
-          </select>
-        </label>
-        <button type="button" onClick={() => { cambiar("", ""); setDentro(false); setOrden("nombre"); }}>Limpiar filtros</button>
       </form>
       <div className={styles.barra}>
         <div className={styles.roles} aria-label="Filtrar especialidad">
@@ -65,7 +69,7 @@ export function CatalogoCliente({ heroes, ids = [], presupuestoDisponible, onRec
         </div>
         {presupuestoDisponible !== undefined && <label><input type="checkbox" checked={dentro} onChange={evento => setDentro(evento.target.checked)} /> Dentro del presupuesto</label>}
       </div>
-      <p role="status" className={styles.conteo}>{filtrados.length} / {heroes.length} agentes</p>
+      {(nombre || rol || dentro || orden !== "nombre") && <button type="button" className={styles.limpiar} onClick={() => { cambiar("", ""); setDentro(false); setOrden("nombre"); }}>Limpiar filtros</button>}
       {filtrados.length === 0 ? <p>Sin héroes</p> : (
         <ul className={styles.lista}>
           {filtrados.map((heroe) => (
