@@ -5,6 +5,7 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
 import { EnlaceHeroe } from "./EnlaceHeroe";
+import { RetratoHeroe } from "./RetratoHeroe";
 
 type Props = {
   heroes: Heroe[];
@@ -53,6 +54,7 @@ export function CatalogoCliente({ heroes, ids = [], onReclutar }: Props) {
         <ul className="lista-rendering">
           {filtrados.map((heroe) => (
             <li key={heroe.id}>
+              <RetratoHeroe heroe={heroe} />
               <h2><EnlaceHeroe heroe={heroe} /></h2>
               <p>{heroe.rol} · {heroe.coste} créditos</p>
               {onReclutar && (
