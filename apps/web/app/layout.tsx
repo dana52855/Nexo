@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Cabecera />
           {children}
         </Proveedores>
-        <footer className="pie-app">NEXO · Reto 04 · Frontend Universidad de Caldas</footer>
+        <footer className="pie-app"><strong>NEXO</strong><p>Reto 04 · Frontend Universidad de Caldas</p><a href="https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2/" target="_blank" rel="noreferrer">Explorar API ↗</a></footer>
       </body>
     </html>
   );
