@@ -8,16 +8,19 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import type { MisionCampana } from "../lib/campana";
 import dynamic from "next/dynamic";
 import styles from "./PanelEquipo.module.css";
+import { proponerEquipo } from "../lib/proponerEquipo";
 
 const AsignadorEquipo = dynamic(() => import("./AsignadorEquipo").then(m => m.AsignadorEquipo), {
   ssr: false,
   loading: () => <p role="status">Cargando asignaciones…</p>,
 });
 
-export function PanelEquipo({ misionId, mision, equipo }: { misionId: number; mision?: MisionCampana; equipo: Heroe[] }) {
+export function PanelEquipo({ misionId, mision, equipo, heroes }: { misionId: number; mision?: MisionCampana; equipo: Heroe[]; heroes: Heroe[] }) {
   const { ids, despachar } = useEquipo();
   const [revision, setRevision] = useState(0);
   const [mostrarAsignaciones, setMostrarAsignaciones] = useState(false);
+  const [propuesta, setPropuesta] = useState<{ origen: string; ids: number[] | null } | null>(null);
+  const propuestaActual = propuesta?.origen === ids.join(",") ? propuesta : null;
   const { coste, potencia, roles } = resumirEquipo(equipo);
   const completo = ids.length === equipo.length;
   const plazas = ids.length >= 2 && ids.length <= 4 && completo;
@@ -40,9 +43,23 @@ export function PanelEquipo({ misionId, mision, equipo }: { misionId: number; mi
       {!mision && <p role="status">No hay datos de presupuesto y requisitos disponibles. Consulta el briefing.</p>}
       {!completo && <p role="alert">Hay integrantes no disponibles; los totales son parciales.</p>}
       <div className={styles.estado}><p className="kicker">{listo ? "REQUISITOS CUMPLIDOS" : "PREPARANDO EL DESPLIEGUE"}</p><p>{listo ? "Tu equipo cumple los requisitos locales. Puedes guardarlo y asignarlo." : "Revisa los requisitos y ajusta tu equipo antes de la operación."}</p></div>
+      {mision && <div className={styles.ajustes}>
+        <button type="button" className="boton-primario" onClick={() => setPropuesta({ origen: ids.join(","), ids: proponerEquipo(heroes, ids, mision) })}>Buscar ajustes para mi equipo ↗</button>
+        {propuestaActual && (propuestaActual.ids ? <div role="status">
+          <p>Propuesta: {propuestaActual.ids.map(id => heroes.find(h => h.id === id)?.nombre).join(" · ")}</p>
+          <button type="button" onClick={() => {
+            despachar({ tipo: "vaciar" });
+            for (const id of propuestaActual.ids ?? []) despachar({ tipo: "añadir", id });
+            setPropuesta(null);
+          }}>Aplicar propuesta</button>
+          {" "}<button type="button" onClick={() => setPropuesta(null)}>Cancelar</button>
+        </div> : <p role="status">No hay una formación que cumpla todos los requisitos con los agentes disponibles.</p>)}
+      </div>}
+      <div className={styles.guardado}>
       <FormularioEquipo onGuardado={() => setRevision(n => n + 1)} />
       <button className="boton-primario" type="button" aria-expanded={mostrarAsignaciones} aria-controls="panel-asignaciones" onClick={() => setMostrarAsignaciones(actual => !actual)}>{mostrarAsignaciones ? "Ocultar asignaciones" : "Asignar equipo"}</button>
       <div id="panel-asignaciones">{mostrarAsignaciones && <AsignadorEquipo misionId={misionId} revisionEquipos={revision} />}</div>
+      </div>
       <small className={styles.nota}>La selección permanece en esta sesión. El guardado y la asignación usan la API docente.</small>
     </aside>
   );
