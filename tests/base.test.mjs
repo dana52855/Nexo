@@ -18,6 +18,7 @@ test("foco visible y botón respetan los tokens semánticos", () => {
   assert.deepEqual(regla(":focus-visible"), { outline: "2px solid var(--color-foco)", "outline-offset": "var(--espacio-1)" });
   assert.equal(regla(".boton-primario").background, "var(--color-acento)");
   assert.equal(regla(".boton-primario").color, "var(--color-sobre-acento)");
+  assert.equal(regla(".boton-primario").padding, "var(--espacio-4) var(--espacio-5)");
   assert.equal(regla(".boton-primario:hover").background, "var(--color-acento-hover)");
 });
 test("kicker, superficie y movimiento reducido", () => {
