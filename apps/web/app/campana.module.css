@@ -17,7 +17,7 @@
 .misiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--espacio-5); }
 .mision { display: flex; flex-direction: column; min-width: 0; color: var(--color-texto); text-decoration: none; border-radius: var(--radio-lg); border: 1px solid var(--color-borde); overflow: hidden; background: var(--color-superficie); transition: transform var(--duracion-media) var(--curva-nexo), border-color var(--duracion-media) var(--curva-nexo), box-shadow var(--duracion-media) var(--curva-nexo); }
 .mision:hover { border-color: var(--color-borde-fuerte); transform: translateY(-3px); box-shadow: var(--sombra-elevada); }
-.escenario { min-height: 9rem; background-image: linear-gradient(0deg, var(--color-fondo-profundo), transparent), url("/arte/ciudad-nexo.svg"); background-size: cover, 150%; display: flex; align-items: flex-start; justify-content: space-between; padding: var(--espacio-4); gap: var(--espacio-2); }
+.escenario { min-height: 9rem; background-image: linear-gradient(0deg, var(--color-fondo-profundo), transparent), url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/guardianes.png"); background-size: cover, 150%; display: flex; align-items: flex-start; justify-content: space-between; padding: var(--espacio-4); gap: var(--espacio-2); }
 .escenario span, .escenario small { padding: var(--espacio-2) var(--espacio-3); background: var(--color-fondo-profundo); color: var(--color-texto-suave); border-radius: var(--radio-sm); font-size: var(--texto-xs); }
 .resumen { flex: 1; display: flex; flex-direction: column; gap: var(--espacio-3); padding: var(--espacio-5); }
 .resumen h3 { margin: 0; font-size: var(--texto-lg); }
