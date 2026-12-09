@@ -1,34 +1,26 @@
 import Image from "next/image";
 import styles from "./RetratoHeroe.module.css";
 import type { Heroe } from "../../../packages/dominio/tipos";
+import { resolverArte } from "../lib/arteNexo";
 
-export function RetratoHeroe({ heroe }: { heroe: Heroe }) {
-  const arte = heroe.arte;
-  if (!arte) return null;
-  const { retrato, columna, fila, columnas, filas } = arte;
-  if (![columna, fila, columnas, filas].every(Number.isInteger) ||
-      columnas < 1 || filas < 1 || columna < 0 || fila < 0 ||
-      columna >= columnas || fila >= filas) return null;
-
-  let url: URL;
-  try {
-    url = new URL(retrato, "https://frontend-ucaldas-yanethm.fly.dev");
-  } catch {
-    return null;
-  }
-  // Solo el origen público docente; no permitir URLs arbitrarias en el optimizador.
-  if (url.origin !== "https://frontend-ucaldas-yanethm.fly.dev") return null;
+export function RetratoHeroe({ heroe, formato = "retrato" }: {
+  heroe: Pick<Heroe, "nombre" | "arte">;
+  formato?: "retrato" | "cuerpo";
+}) {
+  const arte = resolverArte(heroe, formato);
+  if (!arte) return <div className={styles.retrato} aria-label={`Imagen no disponible de ${heroe.nombre}`}><span className={styles.inicial}>{heroe.nombre.slice(0, 1)}</span></div>;
+  const { src, columna, fila, columnas, filas } = arte;
 
   return (
-    <div className={styles.retrato}>
+    <div className={`${styles.retrato} ${arte.formato === "cuerpo" ? styles.cuerpo : ""}`}>
       <div className={styles.lamina} style={{
         width: `${columnas * 100}%`,
         height: `${filas * 100}%`,
         left: `${-columna * 100}%`,
         top: `${-fila * 100}%`,
       }}>
-        <Image src={url.href} alt="" fill loading="lazy"
-          sizes={`(max-width: 600px) ${columnas * 100}vw, ${columnas * 320}px`} />
+        <Image src={src} alt="" fill unoptimized loading="lazy"
+          sizes="(max-width: 600px) 100vw, 320px" />
       </div>
     </div>
   );

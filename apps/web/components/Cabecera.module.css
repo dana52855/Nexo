@@ -42,3 +42,10 @@
 .cabecera a:global(.boton-primario) {
   color: var(--color-sobre-acento);
 }
+
+.submarca { display: block; font-family: var(--fuente-texto); font-size: var(--texto-xs); letter-spacing: var(--interletra-etiqueta); color: var(--color-texto-tenue); font-weight: 500; }
+.contador { display: inline-block; border-radius: var(--radio-pildora); background: var(--color-superficie-activa); color: var(--color-acento); padding: 0 var(--espacio-2); }
+.central { font-size: var(--texto-xs); letter-spacing: var(--interletra-etiqueta); color: var(--color-acento); }
+.cabecera { border-bottom: 1px solid var(--color-borde); margin-bottom: var(--espacio-4); }
+.cabecera nav { align-items: center; gap: var(--espacio-4); }
+@media (max-width: 55rem) { .central { display: none; } .cabecera nav { order: 3; flex-basis: 100%; } }
