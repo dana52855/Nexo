@@ -47,6 +47,12 @@ Una fila por paso. Las celdas vacías del paso 28 son intencionales: no se encon
 - Prueba reproducible: `node --test tests/primitivos.test.mjs tests/semanticos.test.mjs`. Comprueba nombres, valores, referencias existentes y las tres sustituciones exactas. La migración del CSS de los componentes y la aplicación del tema a la ruta quedan para la integración posterior; esta prueba no certifica el aspecto en navegador.
 - Referencia: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties
 
+### Componentes UI modernos (paso 33): base global
+
+- Ruta: `packages/estilos/base.css`; símbolos: `:focus-visible`, `.kicker`, `.boton-primario`, `.superficie` y `@media (prefers-reduced-motion: reduce)`. Los cuatro CSS compartidos se importan en `labs/vite/src/main.tsx` en orden: primitivos, escalas, semánticos y base. App importa únicamente el CSS específico de disposición; el laboratorio usa las clases compartidas, con tema dorado en Misión actual. No se modifica Next.js en este paso.
+- Prueba real: `node --test tests/base.test.mjs`, 4/4 aprobadas, huellas verificadas. Chromium con Playwright, documento HTML de prueba aislado cargando las cuatro hojas: a raíz 16px el cuerpo mide 16px y padding de superficie 24px; a 20px, cuerpo 20px y padding 30px. Botón lima rgb(201, 238, 133), botón dorado rgb(223, 196, 138), hover dorado rgb(243, 219, 159). Tab muestra foco de 2px y separación 4px/5px; con movimiento reducido, duración de transición 0s. La prueba aislada no sustituye ejecutar Vite con la API real.
+- Las propiedades adicionales de las tres clases reutilizables son decisiones de implementación porque el enunciado no fija todas las declaraciones exactas. Se consultó MDN sobre focus-visible; el enlace en español de prefers-reduced-motion no fue accesible.
+
 ## Decisiones técnicas y pendientes
 
 - npm y tres lockfiles reproducibles; Vite para laboratorio, Next.js para frontend final, API docente v2 sin backend propio. Context para equipo y sesión; Zod y type guards validan entradas y respuestas por separado. GraphQL usa variables y Bearer únicamente cuando corresponde. Signals y WASM se mantienen aislados. Caché solo pública. Más detalle en los documentos de cada tema en docs/.
