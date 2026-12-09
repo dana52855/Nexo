@@ -17,6 +17,7 @@
 
 .seleccionada {
   border-color: var(--color-acento);
+  background: var(--color-superficie-activa);
 }
 
 .tarjeta.seleccionada:hover {
