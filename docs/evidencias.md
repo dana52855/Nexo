@@ -69,6 +69,13 @@ Una fila por paso. Las celdas vacías del paso 28 son intencionales: no se encon
 - Prueba reproducible: `node --test tests/tokensNext.test.mjs`; el CI existente la ejecuta a través de Vitest y verifica `npm run build --prefix apps/web`. next/font/google necesita acceso a Google Fonts durante la compilación; los archivos se sirven desde la aplicación después de compilar. La comparación visual con la referencia docente queda pendiente.
 - Referencias: https://nextjs.org/docs/app/getting-started/fonts y https://nextjs.org/docs/app/getting-started/css.
 
+### Componentes UI modernos (paso 36): componentes con tokens
+
+- `apps/web/components/TarjetaHeroe.module.css` usa los tokens de superficie, borde, radio, tipografía, espacio, sombra y duración. El desplazamiento de 3px y el borde de 1px son los valores explícitos del enunciado. `TarjetaHeroe.tsx` recibe el héroe real, su selección y el callback de reclutamiento; el botón usa boton-primario. Catálogo, retrato, cabecera, avisos Pendiente y gestión de recursos tienen módulos propios; los estilos de formularios compartidos y disposición de páginas permanecen reutilizables, sin colores duplicados.
+- La selección mantiene el acento durante hover y el nombre enlazado hereda su color. El tema de formación cambia a oro sin redefinir la tarjeta. El bloque de movimiento reducido elimina su desplazamiento.
+- Prueba: `node --test tests/tarjetaTokens.test.mjs`, integrada en CI. Chromium real, HTML aislado con CSS de Git verificado por huellas: nueve aserciones aprobadas (borde y botón lima rgb(201,238,133), oro rgb(223,196,138), hover borde fuerte rgb(109,137,122) y traslación -3px, selección conservada durante hover, movimiento reducido sin transformación ni transición). Se capturó el resultado aislado con datos ficticios; no se pudo contrastar con una captura de la referencia docente ni ejecutar el catálogo completo con la API. La captura comparativa de la app real junto a la referencia sigue pendiente.
+- Referencia: https://nextjs.org/docs/app/getting-started/css#css-modules
+
 ## Decisiones técnicas y pendientes
 
 - npm y tres lockfiles reproducibles; Vite para laboratorio, Next.js para frontend final, API docente v2 sin backend propio. Context para equipo y sesión; Zod y type guards validan entradas y respuestas por separado. GraphQL usa variables y Bearer únicamente cuando corresponde. Signals y WASM se mantienen aislados. Caché solo pública. Más detalle en los documentos de cada tema en docs/.
