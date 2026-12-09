@@ -4,8 +4,8 @@ import { usePathname, useSearchParams } from "next/navigation";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
-import { EnlaceHeroe } from "./EnlaceHeroe";
-import { RetratoHeroe } from "./RetratoHeroe";
+import { TarjetaHeroe } from "./TarjetaHeroe";
+import styles from "./CatalogoCliente.module.css";
 
 type Props = {
   heroes: Heroe[];
@@ -36,7 +36,7 @@ export function CatalogoCliente({ heroes, ids = [], onReclutar }: Props) {
 
   return (
     <section aria-label="Héroes disponibles">
-      <form className="filtros-rendering" onSubmit={(evento) => evento.preventDefault()}>
+      <form className={styles.filtros} onSubmit={(evento) => evento.preventDefault()}>
         <label>Buscar por nombre
           <input type="search" value={nombre} onChange={(evento) => cambiar(evento.target.value, rol)} />
         </label>
@@ -51,19 +51,12 @@ export function CatalogoCliente({ heroes, ids = [], onReclutar }: Props) {
       </form>
       <p role="status">{filtrados.length} de {heroes.length} héroes</p>
       {filtrados.length === 0 ? <p>Sin héroes</p> : (
-        <ul className="lista-rendering">
+        <ul className={styles.lista}>
           {filtrados.map((heroe) => (
-            <li key={heroe.id}>
-              <RetratoHeroe heroe={heroe} />
-              <h2><EnlaceHeroe heroe={heroe} /></h2>
-              <p>{heroe.rol} · {heroe.coste} créditos</p>
-              {onReclutar && (
-                <button type="button" disabled={ids.includes(heroe.id) || ids.length >= 4}
-                  onClick={() => onReclutar(heroe.id)}>
-                  {ids.includes(heroe.id) ? "Reclutado" : ids.length >= 4 ? "Equipo completo" : "Reclutar"}
-                </button>
-              )}
-            </li>
+            <TarjetaHeroe key={heroe.id} heroe={heroe}
+              seleccionada={ids.includes(heroe.id)}
+              equipoCompleto={ids.length >= 4}
+              onReclutar={onReclutar} />
           ))}
         </ul>
       )}

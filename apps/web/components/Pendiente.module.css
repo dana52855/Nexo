@@ -1,0 +1,19 @@
+.pendiente {
+  margin: var(--espacio-4) 0;
+  padding: var(--espacio-5);
+  border: 1px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+}
+
+.pendiente strong {
+  display: block;
+  font-size: var(--texto-sm);
+  letter-spacing: var(--interletra-etiqueta);
+  color: var(--color-acento);
+}
+
+.pendiente p {
+  margin: var(--espacio-2) 0 0;
+  line-height: var(--altura-linea);
+  max-width: 70ch;
+}

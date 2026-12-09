@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import styles from "./Cabecera.module.css";
 import { usePathname, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { cerrarSesion } from "../lib/autenticacion";
@@ -46,8 +47,8 @@ export function Cabecera() {
   const actual = (href: string) => (ruta === href ? "page" : undefined);
 
   return (
-    <header className="cabecera-app">
-      <Link href="/" className="marca">
+    <header className={styles.cabecera}>
+      <Link href="/" className={styles.marca}>
         NEXO
       </Link>
       <nav aria-label="Principal">
@@ -63,7 +64,7 @@ export function Cabecera() {
         )}
       </nav>
       {sesion ? (
-        <div className="sesion-app">
+        <div className={styles.sesion}>
           <span>{sesion.usuario.usuario}</span>
           <button type="button" className="boton-primario" disabled={saliendo} onClick={salir}>
             {saliendo ? "Saliendo…" : "Salir"}

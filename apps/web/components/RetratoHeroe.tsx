@@ -1,4 +1,5 @@
 import Image from "next/image";
+import styles from "./RetratoHeroe.module.css";
 import type { Heroe } from "../../../packages/dominio/tipos";
 
 export function RetratoHeroe({ heroe }: { heroe: Heroe }) {
@@ -19,8 +20,8 @@ export function RetratoHeroe({ heroe }: { heroe: Heroe }) {
   if (url.origin !== "https://frontend-ucaldas-yanethm.fly.dev") return null;
 
   return (
-    <div className="retrato-optimizado">
-      <div className="retrato-lamina" style={{
+    <div className={styles.retrato}>
+      <div className={styles.lamina} style={{
         width: `${columnas * 100}%`,
         height: `${filas * 100}%`,
         left: `${-columna * 100}%`,

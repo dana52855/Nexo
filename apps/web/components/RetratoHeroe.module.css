@@ -1,0 +1,16 @@
+.retrato {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-bottom: var(--espacio-3);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-elevada);
+}
+
+.lamina {
+  position: absolute;
+}
+
+.lamina img {
+  object-fit: fill;
+}
