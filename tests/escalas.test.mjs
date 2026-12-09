@@ -47,4 +47,5 @@ test("valores confirmados por el comprobador docente", () => {
   assert.equal(tokens.get("--interletra-etiqueta"), "0.2em");
   assert.equal(tokens.get("--radio-lg"), "14px");
   assert.equal(tokens.get("--sombra-dialogo"), "0 30px 100px #0008");
+  assert.equal(tokens.get("--duracion-rapida"), "180ms");
 });
