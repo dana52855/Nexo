@@ -19,7 +19,7 @@ export function useMisiones(publicas: MisionCampana[]) {
       try {
         const api = process.env.NEXT_PUBLIC_NEXO_API;
         if (!api) throw new Error("Falta configurar NEXT_PUBLIC_NEXO_API.");
-        const respuesta = await fetch(api.replace(/\\/+$/, "") + "/catalogo", {
+        const respuesta = await fetch(api.replace(new RegExp("/+$"), "") + "/catalogo", {
           headers: { Authorization: `Bearer ${tokenConsultado}` },
           cache: "no-store",
           signal: controlador.signal,
