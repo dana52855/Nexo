@@ -31,7 +31,7 @@
 }
 
 .rol {
-  color: var(--color-acento);
+  color: var(--color-texto-suave);
   font-family: var(--fuente-texto);
   font-size: var(--texto-xs);
   letter-spacing: var(--interletra-etiqueta);
