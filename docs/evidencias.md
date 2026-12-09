@@ -61,6 +61,14 @@ Una fila por paso. Las celdas vacías del paso 28 son intencionales: no se encon
 - El borde decorativo #304243 sobre #0c181a da 1.71:1. Cuando el borde es necesario para reconocer un campo, WCAG 2.2 SC 1.4.11 exige al menos 3:1 contra colores adyacentes. Por eso los campos del laboratorio Vite usan --color-borde-fuerte (#6d897a): 4.74:1 sobre fondo, 4.21:1 sobre superficie y 3.78:1 sobre superficie elevada. Se conserva --color-borde para separadores y tarjetas decorativas. Los tests de pares no certifican conformidad de toda la interfaz.
 - Referencias: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; https://www.w3.org/TR/WCAG22/#dfn-relative-luminance ; https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
 
+### Componentes UI modernos (paso 35): tokens en Next.js
+
+- `apps/web/app/globals.css` importa primitivos, escalas, semanticos y base en ese orden; redefine exclusivamente las dos familias con las variables creadas por next/font y sus respaldos.
+- `apps/web/app/layout.tsx` carga DM Sans y Space Grotesk con next/font/google, subconjunto latino y display swap, y aplica ambas variables a html. `next.config.ts` ya establece la raíz de Turbopack en el monorepo. No existe page.module.css en la aplicación.
+- Los estilos específicos existentes se mantienen en componentes.css y esqueleto.css, sin duplicar los colores de la paleta. Los botones y campos consumen los tokens; la ruta de formación ya tiene tema-formacion. El paso no sustituye la portada pendiente ni modifica el comportamiento de la API.
+- Prueba reproducible: `node --test tests/tokensNext.test.mjs`; el CI existente la ejecuta a través de Vitest y verifica `npm run build --prefix apps/web`. next/font/google necesita acceso a Google Fonts durante la compilación; los archivos se sirven desde la aplicación después de compilar. La comparación visual con la referencia docente queda pendiente.
+- Referencias: https://nextjs.org/docs/app/getting-started/fonts y https://nextjs.org/docs/app/getting-started/css.
+
 ## Decisiones técnicas y pendientes
 
 - npm y tres lockfiles reproducibles; Vite para laboratorio, Next.js para frontend final, API docente v2 sin backend propio. Context para equipo y sesión; Zod y type guards validan entradas y respuestas por separado. GraphQL usa variables y Bearer únicamente cuando corresponde. Signals y WASM se mantienen aislados. Caché solo pública. Más detalle en los documentos de cada tema en docs/.
