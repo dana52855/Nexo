@@ -20,7 +20,8 @@
     "test:ui": "node --test tests/estadoCatalogo.test.mjs",
     "wasm:build": "wat2wasm wasm/potencia.wat -o labs/vite/public/potencia.wasm",
     "test:wasm": "node --experimental-strip-types --test tests/potenciaWasm.test.mjs",
-    "wasm:medir": "node --experimental-strip-types wasm/medir.mjs"
+    "wasm:medir": "node --experimental-strip-types wasm/medir.mjs",
+    "test:ia": "node --experimental-strip-types --test tests/normalizarIds.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
