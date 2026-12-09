@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { cerrarSesion } from "../lib/autenticacion";
 import { useSesion } from "../context/sesion";
+import { useEquipo } from "../context/equipo";
 
 const enlaces = [
   { href: "/", texto: "Campaña" },
@@ -16,6 +17,8 @@ const enlaces = [
 
 export function Cabecera() {
   const ruta = usePathname();
+  const { ids } = useEquipo();
+  const sala = ruta.startsWith("/formacion/") ? ruta : "/formacion/1";
   const { sesion, limpiarSesion, gestionarErrorPrivado, comprobando, errorSesion, reintentarSesion } = useSesion();
   const router = useRouter();
   const [saliendo, setSaliendo] = useState(false);
@@ -49,9 +52,10 @@ export function Cabecera() {
   return (
     <header className={styles.cabecera}>
       <Link href="/" className={styles.marca}>
-        NEXO
+        NEXO<span className={styles.submarca}>OPERATIONS NETWORK</span>
       </Link>
       <nav aria-label="Principal">
+        <Link href={sala} aria-current={ruta.startsWith("/formacion/") ? "page" : undefined}>Sala de mando <b className={styles.contador}>{ids.length}</b></Link>
         {enlaces.map((enlace) => (
           <Link key={enlace.href} href={enlace.href} aria-current={actual(enlace.href)}>
             {enlace.texto}
@@ -63,6 +67,7 @@ export function Cabecera() {
           </Link>
         )}
       </nav>
+      <span className={styles.central}>CENTRAL DE OPERACIONES</span>
       {sesion ? (
         <div className={styles.sesion}>
           <span>{sesion.usuario.usuario}</span>
