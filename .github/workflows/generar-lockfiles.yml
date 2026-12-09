@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Usar npm 11 para resolver el fallo de Arborist de npm 10
+        run: npm install -g npm@11.21.2
       - name: Regenerar lockfile raíz
         run: |
           rm package-lock.json
