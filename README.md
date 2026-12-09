@@ -2,16 +2,60 @@
 
 Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend Next.js y consumes la API docente. La docente proporciona el backend, la autenticación del servidor y la base de datos; no debes implementarlos. Consulta /guias/nexo-api-estudiante.md para usar la API v2.
 
-## Inicio
+## Inicio desde cero
 
-Usa Node 22.12 o superior. Abre esta carpeta en VS Code y ejecuta en su terminal:
+Requisitos: Git y Node.js 22.12 o superior (CI usa Node 22), acceso a npm y a la API docente. No se necesita backend ni base de datos local.
 
 ```sh
-npm install
-npm run dev
+git clone https://github.com/dana52855/Nexo.git
+cd Nexo
+npm ci
+npm ci --prefix apps/web
+npm ci --prefix labs/signals
 ```
 
-Abre la URL que indica Vite. Debes ver 18 héroes o un error con reintento. Guarda package-lock.json y usa npm ci en las siguientes instalaciones.
+Copia .env.example a .env y apps/web/.env.example a apps/web/.env.local. En PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item apps/web/.env.example apps/web/.env.local
+```
+
+En bash:
+
+```sh
+cp .env.example .env
+cp apps/web/.env.example apps/web/.env.local
+```
+
+Ejecuta cada proyecto en una terminal distinta:
+
+```sh
+npm run dev
+npm run dev --prefix apps/web
+npm run dev --prefix labs/signals
+```
+
+Usa las URLs indicadas en cada terminal (Next.js normalmente localhost:3000). No regeneres apps/web ni labs/signals: ya existen.
+
+Verificación desde raíz:
+
+```sh
+npm run lint
+npm run typecheck
+npm test -- --run
+npm run build
+npm run lint --prefix apps/web
+npm run typecheck --prefix apps/web
+npm test --prefix apps/web
+npm run build --prefix apps/web
+npm test --prefix labs/signals
+npm run build --prefix labs/signals
+npm run test:entrega
+npm run revisar:entrega
+```
+
+La última orden informa huecos de evidencia y puede terminar con código 1; consulta [el índice](docs/evidencias.md). No equivale a una prueba fallida de la aplicación. Usa solo cuentas propias de prueba y no subas credenciales. El despliegue en producción debe verificarse por separado.
 
 ## Cada paso
 
@@ -38,7 +82,7 @@ nexo-taller/
   docs/              Evidencias y decisiones
 ```
 
-No crees apps/web ni labs/signals con plantillas antes de ejecutar sus generadores. Después copia los archivos del paso. Los ZIP de avance incluyen un archivo actual y ejercicios aprobados; no sustituyen el repositorio local ni respaldan modificaciones hechas en VS Code.
+Las carpetas apps/web y labs/signals ya están implementadas en este repositorio. No ejecutes generadores encima de ellas. Los ZIP de avance incluyen un archivo actual y ejercicios aprobados; no sustituyen el repositorio local ni respaldan modificaciones hechas en VS Code.
 
 ## API v1 y v2
 
