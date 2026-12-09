@@ -33,6 +33,7 @@ export function PanelEquipo({ misionId, mision, equipo, heroes }: { misionId: nu
       {mision?.descripcion && <p>{mision.descripcion}</p>}
       <a href="#briefing">Ver requisitos de esta misión ↗</a>
       {mision && <div className={styles.recordatorio}><span>2–4 héroes</span><span>Máx. {mision.presupuesto} cr.</span><span>Mín. {mision.objetivo} pts</span><p>Roles: <strong>{mision.rolesRequeridos.join(" + ") || "Sin requisitos de rol"}</strong></p></div>}
+      {mision && <div className={styles.nivel}>{mision.riesgo && <span>Riesgo <b>{mision.riesgo}</b></span>}<span>Objetivo <b>{mision.objetivo} pts</b></span></div>}
       <div className={styles.subtitulo}><h3>Tu formación</h3><span>{ids.length}/4</span><button type="button" disabled={!ids.length} onClick={() => despachar({ tipo: "vaciar" })}>Vaciar</button></div>
       <ul className={styles.puestos}>{Array.from({length:4},(_,i) => {
         const agente = equipo.find(h => h.id === ids[i]);
