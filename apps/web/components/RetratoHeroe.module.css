@@ -14,3 +14,6 @@
 .lamina img {
   object-fit: fill;
 }
+
+.cuerpo { aspect-ratio: 3 / 4; }
+.inicial { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--fuente-titulo); font-size: var(--texto-display); color: var(--color-texto-tenue); }
