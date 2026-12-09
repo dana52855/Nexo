@@ -6,9 +6,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { cerrarSesion } from "../lib/autenticacion";
 import { useSesion } from "../context/sesion";
+import { useEquipo } from "../context/equipo";
 
 const enlaces = [
   { href: "/", texto: "Campaña" },
+  { href: "/formacion/1", texto: "Sala de mando" },
   { href: "/catalogo", texto: "Catálogo" },
   { href: "/informacion", texto: "Información" },
   { href: "/equipos", texto: "Mis equipos" },
@@ -16,6 +18,7 @@ const enlaces = [
 
 export function Cabecera() {
   const ruta = usePathname();
+  const { ids } = useEquipo();
   const { sesion, limpiarSesion, gestionarErrorPrivado, comprobando, errorSesion, reintentarSesion } = useSesion();
   const router = useRouter();
   const [saliendo, setSaliendo] = useState(false);
@@ -49,14 +52,15 @@ export function Cabecera() {
   return (
     <header className={styles.cabecera}>
       <Link href="/" className={styles.marca}>
-        NEXO
+        NEXO<span className={styles.submarca}>OPERATIONS NETWORK</span>
       </Link>
       <nav aria-label="Principal">
         {enlaces.map((enlace) => (
-          <Link key={enlace.href} href={enlace.href} aria-current={actual(enlace.href)}>
-            {enlace.texto}
+          <Link key={enlace.href} href={enlace.href} aria-current={enlace.href === "/formacion/1" && ruta.startsWith("/formacion/") ? "page" : actual(enlace.href)}>
+            {enlace.texto}{enlace.href === "/formacion/1" && <span className={styles.contador}> {ids.length}</span>}
           </Link>
         ))}
+        <a href="https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo">El reto ↗</a>
         {sesion?.usuario.rol === "coordinador" && (
           <Link href="/coordinacion" aria-current={actual("/coordinacion")}>
             Coordinación
