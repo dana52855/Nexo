@@ -15,7 +15,7 @@ export function TarjetaHeroe({ heroe, seleccionada = false, equipoCompleto = fal
   return (
     <li className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}>
       <Link href={`/heroes/${heroe.id}`} className={styles.visual} aria-label={`Ver expediente de ${heroe.nombre}`}>
-        <RetratoHeroe heroe={heroe} />
+        <RetratoHeroe heroe={heroe} formato="cuerpo" />
         <span className={styles.badge}>{heroe.rol}</span>
         <span className={styles.expediente}>Ver expediente ↗</span>
       </Link>
