@@ -66,13 +66,13 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
       {carga.estado === "cargando" ? (
         <div>
           <EstadoCatalogo estado="cargando" heroes={[]} onReintentar={reintentar} onSeleccionar={setDetalleId} />
-          <button type="button" onClick={cancelarCarga}>Cancelar carga</button>
+          <button className="boton-primario" type="button" onClick={cancelarCarga}>Cancelar carga</button>
         </div>
       ) : carga.estado === "error" ? (
         <EstadoCatalogo estado="error" heroes={[]} error={carga.mensaje} onReintentar={reintentar} onSeleccionar={setDetalleId} />
       ) : (
         <>
-          <section className="equipo" aria-labelledby="titulo-equipo">
+          <section className="equipo superficie" aria-labelledby="titulo-equipo">
             <h2 id="titulo-equipo">Mi equipo</h2>
             <p role="status">{ids.length} de {MAX_HEROES} integrantes{ids.length >= MAX_HEROES ? " · Equipo completo. Retira un héroe para reclutar otro." : ""}</p>
             <p role="status">{heroeSeleccionado ? `Héroe seleccionado: ${heroeSeleccionado.nombre}` : ultimoId === undefined ? "Ningún héroe seleccionado" : `Héroe seleccionado (ID ${ultimoId}) no disponible en el catálogo`}</p>
@@ -88,7 +88,7 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
                 "Motor de potencia: JavaScript (fallback)"}
             </p>
             {!cargandoMotor && motorPotencia.motivo && <p>Motivo: {motorPotencia.motivo}</p>}
-            <button type="button" disabled={cargandoMotor} onClick={() => {
+            <button className="boton-primario" type="button" disabled={cargandoMotor} onClick={() => {
               setMotorPotencia({ tipo: "js", media: mediaJS });
               setCargandoMotor(true);
               setSimularFalloWasm(actual => !actual);
@@ -100,7 +100,7 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
                 {equipo.map(heroe => (
                   <li key={heroe.id}>
                     <span>{heroe.nombre} · {heroe.rol}</span>
-                    <button type="button" onClick={() => retirar(heroe.id)} aria-label={`Retirar a ${heroe.nombre}`}>
+                    <button className="boton-primario" type="button" onClick={() => retirar(heroe.id)} aria-label={`Retirar a ${heroe.nombre}`}>
                       Retirar
                     </button>
                   </li>
@@ -108,7 +108,7 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
                 {faltantes.map(id => (
                   <li key={id}>
                     <span>Héroe no disponible (ID {id})</span>
-                    <button type="button" onClick={() => retirar(id)} aria-label={`Retirar ID ${id}`}>Retirar</button>
+                    <button className="boton-primario" type="button" onClick={() => retirar(id)} aria-label={`Retirar ID ${id}`}>Retirar</button>
                   </li>
                 ))}
               </ul>
@@ -140,7 +140,7 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
           </section>
 
           <h2>{carga.datos.length} héroes disponibles</h2>
-          <button type="button" onClick={reintentar}>Recargar catálogo</button>
+          <button className="boton-primario" type="button" onClick={reintentar}>Recargar catálogo</button>
           <FiltrosCatalogo filtros={filtros} rolesDisponibles={rolesDisponibles} onFiltros={onFiltros} />
           <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes</p>
           <h3>Seleccionar héroe</h3>
