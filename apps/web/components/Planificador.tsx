@@ -36,16 +36,16 @@ export default function Planificador({ heroes, misionId, mision }: { heroes: Her
         <p className={styles.instruccion}>Tu escuadrón comienza aquí. Recluta héroes en el arsenal inferior.</p>
       </section>
       <div className={styles.operaciones}>
-        <section id="heroes" className={styles.arsenal} aria-labelledby="titulo-planificador">
+        <section id="heroes" className={styles.arsenal} tabIndex={-1} aria-labelledby="titulo-planificador">
           <p className="kicker">02 / EL ESCUADRÓN</p>
           <h2 id="titulo-planificador">Arsenal de héroes</h2>
           <p role="status">{ids.length} de 4 integrantes · {resumen.coste} créditos · Potencia {resumen.potencia}</p>
           {!completo && <p role="alert">Hay IDs no disponibles; los totales son parciales.</p>}
           <CatalogoCliente heroes={heroes} ids={ids} presupuestoDisponible={mision && completo ? mision.presupuesto - resumen.coste : undefined}
             onReclutar={id => despachar({ tipo: "añadir", id })} />
-          <details className="superficie"><summary>Importar selección de héroes (JSON)</summary><ImportarSeleccion disponibles={heroes.map(heroe => heroe.id)} /></details>
+          <div className="superficie"><ImportarSeleccion disponibles={heroes.map(heroe => heroe.id)} /></div>
         </section>
-        <PanelEquipo misionId={misionId} mision={mision} equipo={equipo} />
+        <PanelEquipo misionId={misionId} mision={mision} equipo={equipo} heroes={heroes} />
       </div>
     </>
   );
