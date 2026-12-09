@@ -13,15 +13,23 @@ type Props = {
 export function TarjetaHeroe({ heroe, seleccionada = false, equipoCompleto = false, onReclutar }: Props) {
   return (
     <li className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}>
-      <RetratoHeroe heroe={heroe} />
+      <div className={styles.visual}>
+        <RetratoHeroe heroe={heroe} />
+        <span className={styles.badge}>{heroe.rol}</span>
+      </div>
       <div className={styles.cuerpo}>
         <span className={styles.rol}>{heroe.rol}</span>
         <h2 className={styles.nombre}><EnlaceHeroe heroe={heroe} /></h2>
-        <span>{heroe.coste} créditos</span>
+        <div className={styles.precio}><strong>{heroe.coste}</strong> créditos</div>
+        <div className={styles.estadisticas}>
+          {([["Fuerza",heroe.fuerza],["Intelecto",heroe.inteligencia],["Velocidad",heroe.velocidad]] as const).map(([nombre,valor]) =>
+            <div key={nombre}><span>{nombre}<b>{valor}</b></span><meter min={0} max={100} value={Math.max(0,Math.min(100,valor))} aria-label={`${nombre} de ${heroe.nombre}`} /></div>
+          )}
+        </div>
         {onReclutar && (
           <button type="button" className="boton-primario" disabled={seleccionada || equipoCompleto}
-            onClick={() => onReclutar(heroe.id)}>
-            {seleccionada ? "Reclutado" : equipoCompleto ? "Equipo completo" : "Reclutar"}
+            aria-pressed={seleccionada} onClick={() => onReclutar(heroe.id)}>
+            {seleccionada ? "Reclutado" : equipoCompleto ? "Equipo completo" : "+ Reclutar agente"}
           </button>
         )}
       </div>
