@@ -15,7 +15,7 @@ export function EstadoCatalogo(props: EstadoCatalogoProps) {
     return (
       <div className="aviso aviso-error">
         <p role="alert">{props.error}</p>
-        <button type="button" onClick={() => props.onReintentar()}>
+        <button className="boton-primario" type="button" onClick={() => props.onReintentar()}>
           Reintentar
         </button>
       </div>
@@ -30,7 +30,7 @@ export function EstadoCatalogo(props: EstadoCatalogoProps) {
     <ul className="lista-seleccion">
       {props.heroes.map(heroe => (
         <li key={heroe.id}>
-          <button type="button" onClick={() => props.onSeleccionar(heroe.id)}>
+          <button className="boton-primario" type="button" onClick={() => props.onSeleccionar(heroe.id)}>
             {heroe.nombre}
           </button>
         </li>
