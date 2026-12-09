@@ -4,6 +4,7 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { useEquipo } from "../context/equipo";
 import { CatalogoCliente } from "./CatalogoCliente";
+import { ImportarSeleccion } from "./ImportarSeleccion";
 
 export default function Planificador({ heroes }: { heroes: Heroe[] }) {
   const { ids, despachar } = useEquipo();
@@ -28,6 +29,7 @@ export default function Planificador({ heroes }: { heroes: Heroe[] }) {
         ))}
       </ul>
       <button type="button" disabled={!ids.length} onClick={() => despachar({ tipo: "vaciar" })}>Vaciar equipo</button>
+      <ImportarSeleccion disponibles={heroes.map(heroe => heroe.id)} />
       <CatalogoCliente heroes={heroes} ids={ids} onReclutar={(id) => despachar({ tipo: "añadir", id })} />
     </section>
   );
