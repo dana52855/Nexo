@@ -25,7 +25,7 @@
 }
 
 .cuerpo {
-  padding: var(--espacio-4);
+  padding: var(--espacio-5);
   display: grid;
   gap: var(--espacio-2);
 }
