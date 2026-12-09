@@ -1,0 +1,7 @@
+.gestor { margin-block: var(--espacio-6); min-width: 0; }
+.gestor dialog { max-width: calc(100% - var(--espacio-6)); background: var(--color-superficie-elevada); color: var(--color-texto); border: 1px solid var(--color-borde-fuerte); border-radius: var(--radio-lg); box-shadow: var(--sombra-dialogo); }
+.gestor dialog::backdrop { background: var(--color-fondo-profundo); opacity: .75; }
+.filtros { display: flex; flex-wrap: wrap; align-items: end; gap: var(--espacio-4); }
+.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--espacio-4); padding: 0; list-style: none; }
+.lista li { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); padding: var(--espacio-4); }
+.lista h2 { margin: 0; font-size: var(--texto-lg); }
