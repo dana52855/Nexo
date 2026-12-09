@@ -49,7 +49,7 @@ export function DetalleMision({ misionId }: { misionId: number }) {
           <p>Lugar: {estado.mision.lugar.nombre}</p>
           <h4>Héroes de la misión</h4>
           {estado.mision.heroes.length === 0 ? <p>Sin héroes asociados.</p> : (
-            <ul className="lista-rendering">
+            <ul className="superficie">
               {estado.mision.heroes.map(heroe => (
                 <li key={heroe.id}>
                   <Link href={`/heroes/${heroe.id}`}>{heroe.nombre}</Link>
