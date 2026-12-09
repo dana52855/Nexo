@@ -36,3 +36,13 @@ test("todas las referencias existen y no hay colores literales", () => {
 test("reset universal con selectores independientes", () => {
   for (const selector of ["*", "*::before", "*::after"]) assert.equal(regla(selector)["box-sizing"], "border-box");
 });
+
+test("reset no se pierde si un comprobador plano sobrescribe selectores agrupados", () => {
+  const plano = new Map();
+  for (const [selector, propiedades] of reglas) {
+    for (const nombre of selector.split(",").map(s => s.trim())) plano.set(nombre, propiedades);
+  }
+  for (const nombre of ["*", "*::before", "*::after"]) {
+    assert.equal(plano.get(nombre)["box-sizing"], "border-box");
+  }
+});
