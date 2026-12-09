@@ -39,13 +39,14 @@ async function solicitarGraphQL(
   const json = await respuesta.json();
 
   if (Array.isArray(json.errors) && json.errors.length > 0) {
-    throw new Error(json.errors[0].message);
+    const error = json.errors[0];
+    throw Object.assign(new Error(error.message), { status: error.extensions?.status, code: error.extensions?.code });
   }
 
   return json.data;
 }
 
-export async function consultarMision(id: number) {
+export async function consultarMision(id: number, token?: string) {
   const query = `
     query Mision($id: Int!) {
       mision(id: $id) {
@@ -62,7 +63,7 @@ export async function consultarMision(id: number) {
     }
   `;
 
-  const data = await solicitarGraphQL(query, { id });
+  const data = await solicitarGraphQL(query, { id }, token);
 
   return data.mision;
 }
