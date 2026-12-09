@@ -40,6 +40,13 @@ Una fila por paso. Las celdas vacías del paso 28 son intencionales: no se encon
 | 28 | Despliegue en producción |  |  |  |
 | 29 | Profesionalización frontend | packages/dominio/revisarEntrega.ts | revisarEntrega | tests/revisarEntrega.test.mjs — 8/8 en Node 22.16.0; tsc estricto aprobado |
 
+### Componentes UI modernos (pasos 30 y 31): paleta y tema
+
+- `packages/estilos/primitivos.css` declara los 18 colores y dos familias de la referencia; `packages/estilos/semanticos.css` relaciona los usos con los primitivos mediante `var()`.
+- Los componentes deben consumir `--color-acento`, `--color-foco` y otros nombres semánticos, no los nombres de colores de la paleta. La clase `.tema-formacion` redefine únicamente acento, hover y foco con los primitivos oro-300 y oro-200. Las propiedades personalizadas se heredan por cascada, por lo que el mismo CSS de un botón puede mostrar el tema lima o dorado según su contenedor, sin duplicar reglas ni cambiar el componente.
+- Prueba reproducible: `node --test tests/primitivos.test.mjs tests/semanticos.test.mjs`. Comprueba nombres, valores, referencias existentes y las tres sustituciones exactas. La migración del CSS de los componentes y la aplicación del tema a la ruta quedan para la integración posterior; esta prueba no certifica el aspecto en navegador.
+- Referencia: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties
+
 ## Decisiones técnicas y pendientes
 
 - npm y tres lockfiles reproducibles; Vite para laboratorio, Next.js para frontend final, API docente v2 sin backend propio. Context para equipo y sesión; Zod y type guards validan entradas y respuestas por separado. GraphQL usa variables y Bearer únicamente cuando corresponde. Signals y WASM se mantienen aislados. Caché solo pública. Más detalle en los documentos de cada tema en docs/.
