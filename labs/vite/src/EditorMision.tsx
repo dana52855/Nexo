@@ -36,7 +36,7 @@ export default function EditorMision({ mision, onCambiar }: EditorMisionProps) {
           }
         }}
       />
-      <button type="button" onClick={() => onCambiar(undefined)}>
+      <button className="boton-primario" type="button" onClick={() => onCambiar(undefined)}>
         Restablecer misión
       </button>
     </fieldset>
