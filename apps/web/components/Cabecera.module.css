@@ -42,3 +42,6 @@
 .cabecera a:global(.boton-primario) {
   color: var(--color-sobre-acento);
 }
+
+.submarca { display: block; font-family: var(--fuente-texto); font-size: var(--texto-xs); color: var(--color-texto-suave); letter-spacing: var(--interletra-etiqueta); font-weight: 400; }
+.contador { color: var(--color-acento); font-weight: 700; }
