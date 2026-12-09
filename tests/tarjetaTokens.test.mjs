@@ -27,6 +27,7 @@ test("cuerpo rol y nombre usan escalas", () => {
   assert.equal(regla(".cuerpo").padding, "var(--espacio-5)");
   assert.equal(regla(".cuerpo").gap, "var(--espacio-2)");
   assert.equal(regla(".rol")["font-size"], "var(--texto-xs)");
+  assert.equal(regla(".rol").color, "var(--color-texto-suave)");
   assert.equal(regla(".nombre")["font-family"], "var(--fuente-titulo)");
   assert.equal(regla(".nombre")["font-size"], "var(--texto-lg)");
 });
