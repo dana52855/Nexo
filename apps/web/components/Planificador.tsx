@@ -29,7 +29,7 @@ export default function Planificador({ heroes, misionId, mision }: { heroes: Her
             const heroe = heroes.find(item => item.id === id);
             return <div key={i} className={styles.puesto}>
               {id === undefined ? <a href="#heroes" className={styles.vacio}><span aria-hidden="true">+</span><strong>Reclutar unidad</strong><small>Plaza {i + 1}</small></a> :
-                <div className={styles.ocupado}>{heroe && <RetratoHeroe heroe={heroe} />}<strong>{heroe?.nombre ?? `ID ${id} no disponible`}</strong><small>{heroe?.rol}</small><button type="button" onClick={() => despachar({ tipo: "retirar", id })}>Retirar</button></div>}
+                <div className={styles.ocupado}>{heroe && <RetratoHeroe heroe={heroe} formato="cuerpo" />}<strong>{heroe?.nombre ?? `ID ${id} no disponible`}</strong><small>{heroe?.rol}</small><button type="button" onClick={() => despachar({ tipo: "retirar", id })}>Retirar</button></div>}
             </div>;
           })}
         </div>
