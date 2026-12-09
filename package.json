@@ -25,7 +25,9 @@
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:entrega": "node --experimental-strip-types --test tests/revisarEntrega.test.mjs",
+    "revisar:entrega": "node --experimental-strip-types scripts/revisar-entrega.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

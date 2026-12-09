@@ -1,206 +1,84 @@
-# Evidencias de NEXO
+# Evidencias de NEXO — pasos 1 a 29
 
-Cada tema necesita implementación y prueba. Este archivo no es una calificación.
+## Alcance y versión comprobada
 
-## Módulo 3 · Gestores de paquetes
+Base revisada: [ed56c2d](https://github.com/dana52855/Nexo/commit/ed56c2d8a321b00ec195ab4e4cdffa74ae80d249). [CI real de main 48406790908](https://github.com/dana52855/Nexo/actions/runs/48406790908) terminó correctamente: raíz, apps/web y labs/signals. El puente tests/vitest/legado.test.mjs ejecuta los archivos tests/*.test.mjs con Node; Signals tiene su propia suite. El paso 29 añade código y pruebas sobre esa base. Para identificar el commit exacto entregado ejecutar git rev-parse HEAD y conservar su ejecución CI. Los checks anteriores no certifican navegación real, API docente, publicación ni evaluación.
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Índice verificable
 
-## Módulo 4 · Primer proyecto React y Vite
+Una fila por paso. Las celdas vacías del paso 28 son intencionales: no se encontró el archivo ni una publicación confirmada en la revisión. No sustituir una evidencia real por un texto "pendiente" en los campos obligatorios.
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+| Paso | Tema | Ruta | Símbolo | Prueba real |
+| --- | --- | --- | --- | --- |
+| 1 | Gestores de paquetes | package.json | scripts, dependencies | npm ci — CI main 48406790908 |
+| 2 | Primer proyecto React y Vite | labs/vite/src/TarjetaHeroe.tsx | TarjetaHeroe | npm run build — CI raíz 48406790908 |
+| 3 | TypeScript profundizado | packages/dominio/catalogo.ts | validarCatalogo | tests/catalogo.test.mjs — CI raíz |
+| 4 | Funciones flecha y anónimas | packages/dominio/filtrar.ts | filtrarHeroes | tests/filtrar.test.mjs — CI raíz |
+| 5 | Recorrer arrays y objetos | packages/dominio/resumir.ts | resumirEquipo | tests/resumir.test.mjs — CI raíz |
+| 6 | Spread y rest | packages/dominio/reclutar.ts | reclutar, sumarCreditos | tests/reclutar.test.mjs — CI raíz |
+| 7 | JavaScript moderno | packages/dominio/etiqueta.ts | etiquetaMision | tests/etiqueta.test.mjs — CI raíz |
+| 8 | Funciones síncronas y asíncronas | packages/dominio/cargar.ts | cargarJSON | tests/cargar.test.mjs — CI raíz |
+| 9 | Hooks desde cero | labs/vite/src/useCatalogo.ts | useCatalogo | tests/iniciarCarga.test.mjs — CI raíz (lógica de carga) |
+| 10 | Gestión de estado global | packages/dominio/equipoReducer.ts | equipoReducer | tests/equipoReducer.test.mjs y tests/estadoGlobal.test.mjs — CI raíz |
+| 11 | Formatos de intercambio | packages/dominio/filtros.ts | serializarFiltros | tests/filtros.test.mjs y tests/formatos.test.mjs — CI raíz |
+| 12 | Componentes UI modernos | labs/vite/src/EstadoCatalogo.tsx | EstadoCatalogo | tests/estadoCatalogo.test.mjs — CI raíz |
+| 13 | Tooling y flujo de desarrollo | eslint.config.js | configuración ESLint | npm run lint y npm run typecheck — CI raíz |
+| 14 | Testing frontend | tests/equipo.contrato.ts | probarReducer | tests/equipoContrato.test.mjs y Vitest — CI raíz |
+| 15 | Meta-frameworks | apps/web/components/EnlaceHeroe.tsx | rutaHeroe | npm run typecheck y npm run build --prefix apps/web — CI web (compilación, no navegación) |
+| 16 | Arquitecturas de rendering | apps/web/lib/catalogoServidor.ts | cargarCatalogoServidor | tests/catalogoServidor.test.mjs — CI raíz y web |
+| 17 | Servicios web | apps/web/lib/servicios.ts | obtenerHeroes, obtenerHeroe, crearEquipo | tests/servicios.test.mjs — CI raíz y web |
+| 18 | REST API | apps/web/lib/operaciones.ts | listarEquipos, crearEquipo, actualizarEquipo, eliminarEquipo | tests/operaciones.test.mjs — CI raíz y web |
+| 19 | Autenticación y autorización | apps/web/lib/autenticacion.ts | iniciarSesion, obtenerUsuarioActual, cerrarSesion | tests/autenticacion.test.mjs — CI raíz y web; fetch simulado |
+| 20 | Formularios complejos | apps/web/lib/formulario.ts | equipoSchema, leerFormulario | tests/formulario.test.mjs — CI raíz y web |
+| 21 | APIs type-safe | apps/web/lib/respuestaEquipo.ts | esEquipo, interpretarEquipo | tests/respuestaEquipo.test.mjs y tests/clienteEquipos.test.mjs — CI raíz y web |
+| 22 | GraphQL | apps/web/lib/consultas.ts | consultarMision, asignarEquipo | tests/consultas.test.mjs — CI raíz y web; fetch simulado |
+| 23 | Reactividad y signals | labs/signals/src/presupuesto.ts | crearPresupuesto | labs/signals/tests/presupuesto.test.mjs — CI Signals |
+| 24 | WebAssembly | wasm/potencia.wat | media | tests/potenciaWasm.test.mjs — CI raíz; binario real, WABT pendiente |
+| 25 | Performance web | apps/web/lib/cacheCatalogo.ts | crearCacheCatalogo | tests/cacheCatalogo.test.mjs — CI raíz y web; mediciones HTTP en docs/performance-web.md |
+| 26 | Desarrollo asistido por IA | packages/dominio/normalizarIds.ts | normalizarIds | tests/normalizarIds.test.mjs — CI raíz y web; docs/ia.md |
+| 27 | CI/CD y DevOps | .github/workflows/ci.yml | verificar, verificar_web, verificar_signals | Roja 48406354252; verde 48406549446 y 48406790908 |
+| 28 | Despliegue en producción |  |  |  |
+| 29 | Profesionalización frontend | packages/dominio/revisarEntrega.ts | revisarEntrega | tests/revisarEntrega.test.mjs — 8/8 en Node 22.16.0; tsc estricto aprobado |
 
-## Módulo 3 · TypeScript profundizado
+## Decisiones técnicas y pendientes
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+- npm y tres lockfiles reproducibles; Vite para laboratorio, Next.js para frontend final, API docente v2 sin backend propio. Context para equipo y sesión; Zod y type guards validan entradas y respuestas por separado. GraphQL usa variables y Bearer únicamente cuando corresponde. Signals y WASM se mantienen aislados. Caché solo pública. Más detalle en los documentos de cada tema en docs/.
+- PR revisado y fusionado: [#27](https://github.com/dana52855/Nexo/pull/27); [test negativo real](https://github.com/dana52855/Nexo/actions/runs/48406354252). Historial: [commits](https://github.com/dana52855/Nexo/commits/main/). No declarar revisión humana de este PR sin confirmación de un revisor.
+- Pendiente 28: script, URL HTTPS verificable, GET /catalogo y /salud, login/CRUD con cuenta propia, rutas directas y ensayo de rollback. No publicar credenciales.
+- También quedan pendientes las pruebas E2E reales, el comprobador docente, la medición de commits de Signals en navegador, WABT y Lighthouse. Las pruebas controladas y el build no sustituyen estas evidencias.
+- Recursos: catálogo y arte original de la API docente NEXO, uso educativo según README; no se comprobó licencia de redistribución. No atribuirles una licencia libre ni redistribuirlos fuera del reto sin permiso. Dependencias de terceros: conservar sus licencias y consultar npm metadata/archivos LICENSE de las versiones instaladas. No se añade una licencia al código del proyecto sin autorización.
 
-## Módulo 3 · Funciones flecha y anónimas
+## Incidencias, revisión y mejora
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+| Incidencia | Evidencia y resolución |
+| --- | --- |
+| Error HTTP sin status | Revisión anterior del comprobador: esperado 400, recibido undefined. Corregido en catalogoServidor.ts y probado en tests/catalogoServidor.test.mjs. |
+| Mensaje anidado perdido | Revisión anterior: conservar error.mensaje. Corregido en servicios.ts y pruebas de errores. |
+| npm ci / edgesOut | PR #27: regeneración real de lockfiles con npm 11 y pipeline verde, sin ignorar errores. |
+| README desactualizado | La revisión actual encontró instrucciones de instalación con npm install y texto de esqueleto previo, pese a que ya existen lockfiles y apps/web. Mejora realizada: README con instalación desde cero mediante npm ci, configuración de entorno y comandos separados para los tres proyectos. |
 
-## Módulo 3 · Recorrer arrays y objetos
+### Feedback de una persona — pendiente de recibir
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Solicita a una compañera que clone el repositorio en una carpeta nueva, siga únicamente README.md, ejecute la aplicación y compruebe catálogo, selección y rutas directas. Pídele que registre sistema operativo, versión de Node, comandos, resultado, error encontrado y una mejora concreta. No compartir cuentas ni claves. Añadir aquí su feedback real y el commit de la mejora posterior. La mejora documental anterior deriva de una revisión técnica, no de un ensayo humano nuevo.
 
-## Módulo 3 · Spread y rest
+## Revisar el índice
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Desde la raíz, Node 22.12 o superior:
 
-## Módulo 3 · JavaScript moderno
+```sh
+npm run test:entrega
+npm run revisar:entrega
+```
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+El segundo comando lee esta tabla y devuelve lista:false, faltantes:[28] con el índice actual; termina con código 1 si hay huecos. Solo comprueba estructura, no existencia de archivos ni ejecución de las pruebas. No se integra como gate de CI mientras la publicación esté pendiente; sí se ejecutan las pruebas unitarias de revisarEntrega a través de Vitest.
 
-## Módulo 3 · Funciones síncronas y asíncronas
+## Ensayo de defensa (5 minutos)
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+- 0:00–0:45: explicar objetivo, Vite, Next.js, dominio y API externa.
+- 0:45–1:45: demostrar catálogo, carga/error, filtro y reclutar; explicar estado derivado y límites.
+- 1:45–2:45: demostrar login y CRUD solo con cuenta propia, validación Zod y respuestas type-safe; explicar token en memoria.
+- 2:45–3:30: consultar misión GraphQL y explicar variables y errors incluso HTTP 200.
+- 3:30–4:15: comparar Signals/Context, WASM/JS y caché con sus mediciones y límites.
+- 4:15–5:00: mostrar rojo/verde, índice, incidencia corregida y estado real del despliegue. Si no está publicado, decirlo. Practicar con cronómetro y anotar feedback; este guion no acredita ensayo realizado.
 
-## Módulo 4 · Hooks desde cero
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · Gestión de estado global
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · Formatos de intercambio
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 4 · Componentes UI modernos
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 3 · Tooling y flujo de desarrollo
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 3 · Testing frontend
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 4 · Meta-frameworks
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 4 · Arquitecturas de rendering
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · Servicios web
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · REST API
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · Autenticación y autorización
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · Formularios complejos
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · APIs type-safe
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 5 · GraphQL
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 4 · Reactividad y signals
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 6 · WebAssembly
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 6 · Performance web
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 6 · Desarrollo asistido por IA
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 6 · CI/CD y DevOps
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 6 · Despliegue en producción
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
-
-## Módulo 6 · Profesionalización frontend
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Referencias: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Map ; https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/filter ; https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/every .
