@@ -75,12 +75,8 @@ export function Cabecera() {
           {comprobando && <p role="status">Verificando sesión…</p>}
           {errorSesion && <div><p role="alert">{errorSesion}</p><button type="button" onClick={reintentarSesion}>Reintentar verificación</button></div>}
         </div>
-      ) : vistaOperaciones ? (
-        <span className={styles.central}>Central en línea</span>
       ) : (
-        <Link href="/ingresar" className="boton-primario">
-          Ingresar
-        </Link>
+        <span className={styles.central}>Central en línea</span>
       )}
     </header>
   );
