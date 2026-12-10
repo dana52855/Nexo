@@ -11,11 +11,13 @@ import styles from "./CatalogoCliente.module.css";
 type Props = {
   heroes: Heroe[];
   ids?: number[];
+  presupuestoDisponible?: number;
   onReclutar?: (id: number) => void;
 };
 
-export function CatalogoCliente({ heroes, ids = [], onReclutar }: Props) {
+export function CatalogoCliente({ heroes, ids = [], onReclutar, presupuestoDisponible }: Props) {
   const [aviso, setAviso] = useState("");
+  const [dentroPresupuesto, setDentroPresupuesto] = useState(false);
   const ruta = usePathname();
   const parametros = useSearchParams();
   const nombre = parametros.get("nombre") ?? parametros.get("q") ?? "";
@@ -23,7 +25,7 @@ export function CatalogoCliente({ heroes, ids = [], onReclutar }: Props) {
   const orden = parametros.get("orden") ?? "nombre";
   const roles = [...new Set(heroes.map((heroe) => heroe.rol))].sort((a, b) => ["Vanguardia", "Control", "Soporte"].indexOf(a) - ["Vanguardia", "Control", "Soporte"].indexOf(b));
   const consultaNombre = nombre.trim().toLocaleLowerCase();
-  const filtrados = heroes.filter(heroe => (rol === "" || heroe.rol === rol) &&
+  const filtrados = heroes.filter(heroe => (!dentroPresupuesto || presupuestoDisponible === undefined || ids.includes(heroe.id) || heroe.coste <= presupuestoDisponible) && (rol === "" || heroe.rol === rol) &&
     [heroe.nombre, heroe.poder, typeof heroe.faccion === "string" ? heroe.faccion : heroe.faccion?.nombre].some(texto => texto?.toLocaleLowerCase().includes(consultaNombre))
   ).sort((a, b) => orden === "potencia" ? puntuarEquipo([b]) - puntuarEquipo([a]) : orden === "coste" ? a.coste - b.coste : a.nombre.localeCompare(b.nombre, "es"));
 
@@ -60,10 +62,10 @@ export function CatalogoCliente({ heroes, ids = [], onReclutar }: Props) {
         </div>
         <div className={styles.conteo}>
           <span role="status">{filtrados.length} / {heroes.length} agentes</span>
-          <button type="button" onClick={async () => {
+          {presupuestoDisponible !== undefined ? <label className={styles.presupuesto}><input type="checkbox" checked={dentroPresupuesto} onChange={e => setDentroPresupuesto(e.target.checked)} /> Dentro del presupuesto</label> : <button type="button" onClick={async () => {
             try { await navigator.clipboard.writeText(window.location.href); setAviso("Enlace copiado."); }
             catch { setAviso("Copia la dirección del navegador."); }
-          }}>Compartir filtros</button>
+          }}>Compartir filtros</button>}
         </div>
       </div>
       {aviso && <p role="status">{aviso}</p>}
