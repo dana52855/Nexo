@@ -16,12 +16,11 @@ export default function Planificador({ heroes, mision }: { heroes: Heroe[]; misi
     return heroe ? [heroe] : [];
   });
   const resumen = resumirEquipo(equipo);
-  const lugar = typeof mision?.lugar === "string" ? mision.lugar : mision?.lugar?.nombre;
 
   return (
     <section aria-labelledby="titulo-planificador">
       <div className="cuartel-nexo">
-        <div className="leyenda-cuartel"><h2 id="titulo-planificador">Cuartel de operaciones{lugar && " · " + lugar}</h2><span>{ids.length}/4 unidades{mision?.riesgo && " · Riesgo " + mision.riesgo}</span></div>
+        <div className="leyenda-cuartel"><h2 id="titulo-planificador">Cuartel de operaciones</h2><span>{ids.length}/4 unidades{mision?.riesgo && " · " + mision.riesgo}</span></div>
         <div className="plazas-nexo">
           {Array.from({ length: 4 }, (_, indice) => {
             const id = ids[indice];
@@ -49,7 +48,7 @@ export default function Planificador({ heroes, mision }: { heroes: Heroe[]; misi
       <div id="heroes" className="arsenal-nexo" tabIndex={-1}>
         <p className="kicker">02 / El escuadrón</p><h2>Arsenal de héroes</h2>
         <CatalogoCliente heroes={heroes} ids={ids} presupuestoDisponible={mision ? mision.presupuesto - resumen.coste : undefined} onReclutar={(id) => despachar({ tipo: "añadir", id })} />
-        <ImportarSeleccion disponibles={heroes.map(heroe => heroe.id)} />
+        <details className="opciones-seleccion"><summary>Importar selección</summary><ImportarSeleccion disponibles={heroes.map(heroe => heroe.id)} /></details>
       </div>
     </section>
   );
