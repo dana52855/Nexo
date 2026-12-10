@@ -32,7 +32,7 @@ export function PanelEquipo({ misionId, mision, heroes }: { misionId: number; mi
   const porcentaje = (valor: number, max: number) => Math.max(0, Math.min(100, max > 0 ? valor / max * 100 : valor > 0 ? 100 : 0));
   return (
     <aside className="panel-equipo panel-operaciones" aria-label="Planificador de misión">
-      <div className="panel-encabezado"><span>Planificador de misión</span><span className="estado-mision">{listo ? "Listo para validar" : "En preparación"}</span></div>
+      <div className="panel-encabezado"><span>Planificador de misión</span><span className="estado-mision" data-listo={listo}>{listo ? "Listo para validar" : "En preparación"}</span></div>
       <h2>{mision.nombre}</h2>
       {mision.descripcion && <p>{mision.descripcion}</p>}
       <BriefingMision mision={mision} texto="Ver requisitos de esta misión ↗" />
@@ -44,19 +44,20 @@ export function PanelEquipo({ misionId, mision, heroes }: { misionId: number; mi
           const id = ids[indice];
           const heroe = equipo.find(h => h.id === id);
           return <li key={indice}>{id === undefined ? <a href="#heroes"><span className="icono-plaza">+</span>Recluta un agente</a> : <>
-            {heroe ? <Link href={`/heroes/${id}`}><span className="mini-retrato"><RetratoHeroe heroe={heroe} /></span><span>{heroe.nombre}<small>{heroe.rol}</small></span></Link> : <span>Agente {id} no disponible</span>}
+            {heroe ? <Link href={`/heroes/${id}`}><span className="mini-retrato"><RetratoHeroe heroe={heroe} /></span><span><strong>{heroe.nombre}</strong><small>{heroe.rol} · {heroe.coste} cr.</small></span></Link> : <span>Agente {id} no disponible</span>}
             <button type="button" aria-label={`Retirar ${heroe?.nombre ?? id}`} onClick={() => despachar({ tipo: "retirar", id })}>×</button>
           </>}</li>;
         })}
       </ol>
-      <div className="panel-metrica"><div><span>Presupuesto</span><strong>{coste}<small> / {mision.presupuesto} cr.</small></strong></div><div className="panel-pista"><span style={{width: `${porcentaje(coste,mision.presupuesto)}%`}} /></div></div>
+      <div className="panel-metrica"><div><span>Presupuesto</span><strong>{coste}<small> / {mision.presupuesto} cr.</small></strong></div><div className="panel-pista" data-exceso={!presupuestoValido}><span style={{width: `${porcentaje(coste,mision.presupuesto)}%`}} /></div></div>
       <div className="panel-metrica"><div><span>Potencia del equipo</span><strong>{potencia}<small> / {mision.objetivo}</small></strong></div><div className="panel-pista"><span style={{width: `${porcentaje(potencia,mision.objetivo)}%`}} /></div></div>
       <ul className="panel-requisitos" aria-label="Validación local de condiciones">
-        <li>{cantidadValida ? "✓" : "○"} · {ids.length} de {maximo} plazas · mínimo {minimo}</li>
-        <li>{presupuestoValido ? "✓" : "○"} · {presupuestoValido ? `${mision.presupuesto - coste} créditos disponibles` : `Exceso de ${coste - mision.presupuesto} créditos`}</li>
-        <li>{potenciaValida ? "✓" : "○"} · {potenciaValida ? "Potencia suficiente" : `Faltan ${mision.objetivo - potencia} puntos de potencia`}</li>
-        {mision.rolesRequeridos.map(rol => <li key={rol}>{roles.includes(rol) ? "✓" : "○"} · {rol}</li>)}
+        <li data-cumple={cantidadValida}><span aria-hidden="true">{cantidadValida ? "✓" : "◦"}</span>{ids.length} de {maximo} plazas · mínimo {minimo}<span className="panel-estado-texto">{cantidadValida ? "Cumplido" : "Pendiente"}</span></li>
+        <li data-cumple={presupuestoValido}><span aria-hidden="true">{presupuestoValido ? "✓" : "◦"}</span>{presupuestoValido ? `${mision.presupuesto - coste} créditos disponibles` : `Exceso de ${coste - mision.presupuesto} créditos`}<span className="panel-estado-texto">{presupuestoValido ? "Cumplido" : "Pendiente"}</span></li>
+        <li data-cumple={potenciaValida}><span aria-hidden="true">{potenciaValida ? "✓" : "◦"}</span>{potenciaValida ? "Potencia suficiente" : `Faltan ${mision.objetivo - potencia} puntos de potencia`}<span className="panel-estado-texto">{potenciaValida ? "Cumplido" : "Pendiente"}</span></li>
+        {mision.rolesRequeridos.map(rol => <li key={rol} data-cumple={roles.includes(rol)}><span aria-hidden="true">{roles.includes(rol) ? "✓" : "◦"}</span>{rol}<span className="panel-estado-texto">{roles.includes(rol) ? "Cumplido" : "Pendiente"}</span></li>)}
       </ul>
+      <p className="kicker panel-despliegue">{listo ? "Preparado para el despliegue" : "Preparando el despliegue"}</p>
       <p role="status">{listo ? "Cumples las condiciones locales. La API confirma la asignación." : "Completa los requisitos para preparar la operación."}</p>
       <FormularioEquipo onGuardado={() => setRevision(n => n + 1)} />
       <button type="button" aria-expanded={mostrarAsignaciones} aria-controls="panel-asignaciones" onClick={() => setMostrarAsignaciones(actual => !actual)}>{mostrarAsignaciones ? "Ocultar asignaciones" : "Asignar equipo"}</button>

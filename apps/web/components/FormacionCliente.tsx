@@ -23,19 +23,18 @@ export function FormacionCliente({ misionId, publicas, heroes }: { misionId: num
     </main>
   );
 
-  const lugar = typeof mision.lugar === "string" ? mision.lugar : mision.lugar?.nombre;
   return (
     <main className="pagina tema-formacion vista-formacion">
       <Link className="volver-campana" href="/">← Volver a la campaña</Link>
       <div className="titulo-nexo cabecera-formacion-nexo">
-        <div><p className="kicker">Preparación del escuadrón{lugar && " · " + lugar}</p><h1>{mision.nombre}</h1><p>Recluta tus unidades. Equilibra los roles. Prepara y guarda tu operación.</p></div>
+        <div><p className="kicker">Preparación del escuadrón</p><h1>{mision.nombre}</h1><p>Recluta tus unidades. Equilibra los roles. Prepara la operación.</p></div>
         <BriefingMision mision={mision} texto="Objetivo y condiciones ↗" />
       </div>
-      <DetalleMision key={`${misionId}:${sesion?.usuario.id ?? "publica"}`} misionId={misionId} token={sesion?.token} />
       <div className="dos-columnas">
         <PlanificadorCSR heroes={heroes} mision={mision} />
         <div className="lateral-nexo">
           <PanelEquipo misionId={misionId} mision={mision} heroes={heroes} />
+          <details className="sugeridos-opcionales"><summary>Agentes sugeridos</summary><DetalleMision key={`${misionId}:${sesion?.usuario.id ?? "publica"}`} misionId={misionId} token={sesion?.token} /></details>
         </div>
       </div>
     </main>

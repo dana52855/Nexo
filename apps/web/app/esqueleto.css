@@ -218,3 +218,48 @@ body > header { border-bottom: 2px solid var(--color-borde); }
 .vista-formacion .plaza-ocupada > strong { line-height: 1.25; }
 .vista-formacion .plaza-ocupada > small { line-height: 1.3; }
 .vista-formacion .cabecera-formacion-nexo > button { align-self: center; }
+
+/* Ajustes de la referencia final: sin acciones duplicadas. */
+.vista-campana .acciones-mision { grid-template-columns: minmax(0,1fr); }
+.vista-campana .acciones-mision > button { width: 100%; justify-content: space-between; }
+.vista-campana .cinta-nexo { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); white-space: normal; }
+.vista-campana .portada-nexo .boton-primario { border-radius: 0; }
+.vista-formacion .cabecera-formacion-nexo > button { text-decoration: underline; text-underline-offset: var(--espacio-1); }
+.vista-formacion .plaza-nexo .retirar-unidad { opacity: 0; }
+.vista-formacion .plaza-nexo:hover .retirar-unidad,.vista-formacion .plaza-nexo:focus-within .retirar-unidad { opacity: 1; }
+.vista-formacion .arsenal-nexo { position: relative; min-width: 0; }
+.sugeridos-opcionales,.opciones-seleccion { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.sugeridos-opcionales summary,.opciones-seleccion summary { cursor: pointer; }
+@media(hover:none) { .vista-formacion .plaza-nexo .retirar-unidad { opacity: 1; } }
+@media(max-width:600px) { .vista-campana .cinta-nexo { display: flex; } }
+
+/* Planificador lateral: retratos, créditos y estado de despliegue. */
+.vista-formacion .panel-operaciones { padding: var(--espacio-4) var(--espacio-4) var(--espacio-5); background: color-mix(in srgb,var(--color-superficie-elevada) 68%,var(--color-fondo)); border-radius: var(--radio-md); scrollbar-color: var(--color-borde-fuerte) transparent; }
+.panel-operaciones .panel-encabezado { font-size: .62rem; }
+.panel-operaciones .estado-mision { white-space: nowrap; padding: var(--espacio-2) var(--espacio-3); font-size: .65rem; }
+.panel-operaciones h2 { font-size: clamp(1.25rem,1.7vw,1.55rem); line-height: 1.15; margin: var(--espacio-5) 0 var(--espacio-3); }
+.panel-operaciones > p:not(.kicker) { margin: var(--espacio-2) 0 var(--espacio-3); }
+.panel-operaciones > button:first-of-type { text-decoration: underline; text-underline-offset: var(--espacio-1); font-size: var(--texto-xs); }
+.panel-operaciones .condiciones-resumen { margin-top: var(--espacio-2); font-size: .7rem; padding: var(--espacio-3); }
+.panel-operaciones .riesgo-objetivo { margin: var(--espacio-4) 0 var(--espacio-4); padding-bottom: var(--espacio-4); }
+.panel-operaciones .riesgo-objetivo dd { font-size: var(--texto-sm); }
+.panel-operaciones .panel-formacion-titulo h3 { font-size: var(--texto-sm); }
+.panel-operaciones .panel-formacion-titulo button { font-size: var(--texto-xs); font-weight: 400; }
+.panel-operaciones .panel-plazas li { min-height: 3.4rem; }
+.panel-operaciones .panel-plazas a { flex: 1; min-width: 0; gap: var(--espacio-3); }
+.panel-operaciones .panel-plazas a strong { color: var(--color-texto); display: block; font-size: var(--texto-sm); }
+.panel-operaciones .panel-plazas small { color: var(--color-texto-suave); font-size: .68rem; }
+.panel-operaciones .mini-retrato { border: 0; display: block; width: 2.5rem; height: 2.5rem; }
+.panel-operaciones .mini-retrato > div { width: 100%; height: 100%; margin: 0; aspect-ratio: 1; }
+.panel-operaciones .panel-plazas button { width: 1.75rem; height: 1.75rem; text-decoration: none; font-size: var(--texto-base); }
+.panel-operaciones .panel-metrica { padding: var(--espacio-3) 0; }
+.panel-operaciones .panel-metrica strong { font-size: var(--texto-lg); white-space: nowrap; }
+.panel-operaciones .panel-metrica small { font-size: .7rem; }
+.panel-operaciones .panel-pista { height: .3rem; background: color-mix(in srgb,var(--color-borde-fuerte) 40%,transparent); }
+.panel-operaciones .panel-pista[data-exceso="true"] > span { background: var(--color-peligro); }
+.panel-operaciones .panel-requisitos { margin-top: var(--espacio-2); padding: var(--espacio-4) 0; border-bottom: 1px solid var(--color-borde); }
+.panel-operaciones .panel-requisitos li { display: flex; align-items: baseline; gap: var(--espacio-3); color: var(--color-texto-suave); margin: var(--espacio-2) 0; }
+.panel-operaciones .panel-requisitos li > span:first-child { width: .7rem; flex-shrink: 0; }
+.panel-operaciones .panel-requisitos li[data-cumple="true"] { color: var(--color-acento); }
+.panel-operaciones .panel-estado-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panel-operaciones .panel-despliegue { margin: var(--espacio-4) 0 var(--espacio-2); font-size: .62rem; }

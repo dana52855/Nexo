@@ -10,13 +10,12 @@ import { useEquipo } from "../context/equipo";
 
 const enlaces = [
   { href: "/", texto: "Campaña" },
-  { href: "/catalogo", texto: "Catálogo" },
   { href: "/formacion/1", texto: "Sala de mando" },
-  { href: "/equipos", texto: "Mis equipos" },
 ];
 
 export function Cabecera() {
   const ruta = usePathname();
+  const vistaOperaciones = ruta === "/" || ruta.startsWith("/formacion/");
   const { ids } = useEquipo();
   const { sesion, limpiarSesion, gestionarErrorPrivado, comprobando, errorSesion, reintentarSesion } = useSesion();
   const router = useRouter();
@@ -49,7 +48,7 @@ export function Cabecera() {
   const actual = (href: string) => (ruta === href ? "page" : undefined);
 
   return (
-    <header className={styles.cabecera}>
+    <header className={`${styles.cabecera} ${vistaOperaciones ? styles.operaciones : ""} ${ruta.startsWith("/formacion/") ? "tema-formacion" : ""}`}>
       <Link href="/" className={styles.marca}>
         NEXO<span className={styles.submarca}>OPERATIONS NETWORK</span>
       </Link>
@@ -59,7 +58,6 @@ export function Cabecera() {
             {enlace.texto}{enlace.href === "/formacion/1" && <span className={styles.contador}> {ids.length}</span>}
           </Link>
         ))}
-        <a href="https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo">El reto ↗</a>
         {sesion?.usuario.rol === "coordinador" && (
           <Link href="/coordinacion" aria-current={actual("/coordinacion")}>
             Coordinación
@@ -78,9 +76,7 @@ export function Cabecera() {
           {errorSesion && <div><p role="alert">{errorSesion}</p><button type="button" onClick={reintentarSesion}>Reintentar verificación</button></div>}
         </div>
       ) : (
-        <Link href="/ingresar" className="boton-primario">
-          Ingresar
-        </Link>
+        <span className={styles.central}>Central en línea</span>
       )}
     </header>
   );

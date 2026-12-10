@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DM_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Cabecera />
           {children}
         </Proveedores>
-        <footer className="pie-app"><strong>NEXO</strong><span>Referencia visual del Reto 4 · Personajes originales</span><div><Link href="/informacion">Información</Link>{" · "}<a href="https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2/catalogo">Explorar API ↗</a></div></footer>
+        <footer className="pie-app"><strong>NEXO</strong><span>Referencia visual del Reto 4 · Personajes originales</span><a href="https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2/catalogo">Explorar API ↗</a></footer>
       </body>
     </html>
   );
