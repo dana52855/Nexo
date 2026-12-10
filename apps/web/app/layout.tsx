@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Cabecera />
           {children}
         </Proveedores>
-        <footer className="pie-app">NEXO · Reto 04 · Frontend Universidad de Caldas {" · "}<Link href="/informacion">Información</Link>{" · "}<a href="https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo">El reto ↗</a></footer>
+        <footer className="pie-app"><strong>NEXO</strong><span>Referencia visual del Reto 4 · Personajes originales</span><div><Link href="/informacion">Información</Link>{" · "}<a href="https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2/catalogo">Explorar API ↗</a></div></footer>
       </body>
     </html>
   );
