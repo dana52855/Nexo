@@ -1,0 +1,26 @@
+.enlace { min-height: 0; background: transparent; color: var(--color-acento); padding: var(--espacio-2) 0; border-radius: 0; text-align: left; font-size: var(--texto-sm); font-weight: 600; }
+.enlace:hover { background: transparent; text-decoration: underline; }
+.dialogo { width: min(94vw, 53rem); max-height: 94dvh; padding: 0; border: 1px solid var(--color-borde-fuerte); border-radius: var(--radio-lg); background: var(--color-superficie); color: var(--color-texto); overflow: auto; }
+.dialogo::backdrop { background: color-mix(in srgb, var(--color-fondo-profundo) 86%, transparent); backdrop-filter: blur(4px); }
+.portada { position: relative; padding: 8rem var(--espacio-6) var(--espacio-4); background: linear-gradient(0deg,var(--color-superficie),transparent 85%),url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad-misiones.png") center 45% / cover; }
+.portada h2 { margin: var(--espacio-2) 0; font-size: clamp(2rem,4vw,2.65rem); }
+.portada p { margin: 0; font-size: var(--texto-sm); }
+.cerrar { position: absolute; right: var(--espacio-4); top: var(--espacio-4); background: var(--color-fondo-profundo); color: var(--color-texto); border: 1px solid var(--color-borde-fuerte); border-radius: var(--radio-pildora); min-height: 0; padding: var(--espacio-2) var(--espacio-4); }
+.cerrar:hover { background: var(--color-superficie-activa); }
+.cuerpo { padding: 0 var(--espacio-6) var(--espacio-5); }
+.objetivo { display: grid; grid-template-columns: 1fr 4fr; gap: var(--espacio-4); padding: var(--espacio-4) 0 var(--espacio-5); border-bottom: 1px solid var(--color-borde); }
+.objetivo strong { color: var(--color-acento); font-size: var(--texto-sm); }
+.objetivo h3 { margin: 0; font-size: var(--texto-lg); }
+.objetivo p, .roles p, .calculo p { color: var(--color-texto-suave); font-size: var(--texto-sm); }
+.cifras { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--espacio-3); }
+.cifras dt { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.cifras dd { color: var(--color-acento); font-family: var(--fuente-titulo); font-size: clamp(1.5rem,4vw,2.4rem); margin: var(--espacio-2) 0; }
+.cifras small { color: var(--color-texto-suave); font-size: var(--texto-xs); }
+.roles { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espacio-3); background: var(--color-superficie-activa); border-radius: var(--radio-md); padding: var(--espacio-4); font-size: var(--texto-sm); }
+.roles p { margin-bottom: 0; }
+.roles span { display: inline-block; background: var(--color-acento); color: var(--color-sobre-acento); padding: var(--espacio-2); border-radius: var(--radio-sm); margin-left: var(--espacio-1); }
+.calculo { margin: var(--espacio-5) 0; font-size: var(--texto-sm); }
+.calculo summary { cursor: pointer; text-decoration: underline; }
+.pasos, .pie { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--espacio-3); border-top: 1px solid var(--color-borde); padding-top: var(--espacio-4); font-size: var(--texto-xs); }
+.pie { background: var(--color-superficie-elevada); padding: var(--espacio-4) var(--espacio-6); }
+@media(max-width: 560px) { .objetivo { grid-template-columns: 1fr; } .cuerpo,.portada,.pie { padding-inline: var(--espacio-4); } .cifras { grid-template-columns: 1fr; } }
