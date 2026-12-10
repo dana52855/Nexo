@@ -60,5 +60,76 @@
 @media (max-width: 1120px) { .cabecera { padding-inline: var(--margen-pagina); } }
 
 .operaciones { min-height: 4.3rem; max-width: 64rem; }
-.operaciones nav a[aria-current="page"] { border-bottom-color: transparent; }
-.central { color: var(--nexo-lima-300); text-transform: uppercase; letter-spacing: var(--interletra-etiqueta); font-size: var(--texto-xs); }
+
+
+/* Barra principal: navegación, identificador y acceso a la sesión. */
+.cabecera, .operaciones {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  max-width: 88rem;
+  min-height: 5.25rem;
+  padding: var(--espacio-2) var(--margen-pagina);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.cabecera nav {
+  justify-content: flex-start;
+  gap: clamp(.65rem, 1.4vw, 1.25rem);
+  font-size: var(--texto-base);
+}
+.cabecera nav a {
+  padding-block: var(--espacio-3);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.cabecera nav a[aria-current="page"] {
+  color: var(--color-acento);
+  border-bottom-color: var(--color-acento);
+  text-decoration: none;
+}
+.central {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--espacio-2);
+  white-space: nowrap;
+  color: var(--color-acento);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+.indicador {
+  width: .625rem;
+  height: .625rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cabecera a.ingresar {
+  min-width: 7.75rem;
+  min-height: 4.125rem;
+  padding: var(--espacio-4) var(--espacio-5);
+  border-radius: var(--radio-lg);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-size: var(--texto-base);
+  font-weight: 700;
+}
+.cabecera a.ingresar:hover {
+  background: var(--color-acento-hover);
+}
+@media (max-width: 1100px) {
+  .cabecera, .operaciones {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .cabecera nav { grid-column: 1 / -1; grid-row: 2; }
+  .central { justify-self: center; }
+}
+@media (max-width: 540px) {
+  .cabecera, .operaciones { gap: var(--espacio-2); }
+  .central { font-size: var(--texto-xs); letter-spacing: .08em; }
+  .cabecera a.ingresar { min-width: 0; min-height: 2.75rem; padding: var(--espacio-2) var(--espacio-3); font-size: var(--texto-sm); }
+  .cabecera nav { font-size: var(--texto-sm); gap: var(--espacio-2) var(--espacio-3); }
+  .cabecera .sesion { flex-wrap: wrap; min-width: 0; }
+}
