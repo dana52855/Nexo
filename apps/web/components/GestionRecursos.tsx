@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import styles from "./GestionRecursos.module.css";
-import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
 import { EditorEquipo, type DatosEquipo } from "./EditorEquipo";
 import type { Equipo } from "../lib/respuestaEquipo";
@@ -283,11 +282,12 @@ function Gestor({ token, esEquipo, acciones }: { token: string; esEquipo: boolea
 
 export function GestionRecursos() {
   const { sesion } = useSesion();
-  const router = useRouter();
-  useEffect(() => {
-    if (!sesion) router.replace("/ingresar");
-  }, [sesion, router]);
-  if (!sesion) return <p>Para consultar tus recursos, <Link href="/ingresar">ingresa con tu cuenta</Link>.</p>;
+  if (!sesion) return (
+    <section className={styles.acceso} aria-label="Acceso a mis equipos">
+      <p>Inicia sesión para consultar, editar o eliminar tus equipos y asignaciones guardadas en la API de NEXO.</p>
+      <Link href="/ingresar" className="boton-primario">Ir a iniciar sesión</Link>
+    </section>
+  );
   return (
     <div key={sesion.token}>
       <Gestor token={sesion.token} esEquipo acciones={equipos} />
