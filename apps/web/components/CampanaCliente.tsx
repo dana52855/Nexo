@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { BriefingMision } from "./BriefingMision";
 import type { MisionCampana } from "../lib/misionesCatalogo";
 import { useMisiones } from "../hooks/useMisiones";
@@ -45,7 +44,6 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
             {misiones.map((mision) => {
               const lugar = typeof mision.lugar === "string" ? mision.lugar : mision.lugar?.nombre;
               const imagen = imagenDocente(mision.imagen);
-              const href = `/formacion/${mision.id}`;
               return (
                 <article key={mision.id} className="mision-nexo">
                   <div className="mini-escenario">
@@ -65,7 +63,6 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
                     <div className="roles-mision"><span>Necesitas</span>{mision.rolesRequeridos.map((rol) => <strong key={rol}>{rol}</strong>)}</div>
                     <div className="acciones-mision">
                       <BriefingMision mision={mision} />
-                      <Link href={href}>Formar equipo →</Link>
                     </div>
                   </div>
                 </article>
