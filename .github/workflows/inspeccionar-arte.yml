@@ -1,0 +1,33 @@
+name: Inspeccionar arte NEXO
+on:
+  push:
+    branches: [feature/arte-original-api]
+permissions:
+  contents: read
+jobs:
+  inspeccionar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Consultar metadatos públicos
+        run: |
+          node --input-type=module <<'NODE'
+          const base = 'https://frontend-ucaldas-yanethm.fly.dev';
+          for (const path of ['/api/nexo/v2/catalogo', '/api/nexo/v2/lugares/1', '/api/nexo/v2/heroes/1', '/api/nexo/v2/misiones/1', '/ejemplos/nexo/nexo.css']) {
+            try {
+              const r = await fetch(base + path, {signal: AbortSignal.timeout(15000)});
+              console.log(path, r.status);
+              if (!r.ok) continue;
+              if (path.endsWith('.css')) {
+                const css = await r.text();
+                console.log(css.match(/url\([^)]*\)/g));
+                continue;
+              }
+              const data = await r.json();
+              if (path.endsWith('/catalogo')) {
+                console.log('keys', Object.keys(data));
+                for (const [key,value] of Object.entries(data)) console.log(key, JSON.stringify(Array.isArray(value) ? value[0] : value)?.slice(0,6000));
+              } else console.log(JSON.stringify(data).slice(0,6000));
+            } catch (e) { console.log(String(e), String(e.cause ?? '')); }
+          }
+          NODE
