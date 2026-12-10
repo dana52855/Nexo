@@ -37,7 +37,7 @@ export function TarjetaHeroe({ heroe, seleccionada = false, equipoCompleto = fal
         {onReclutar && (
           <button type="button" className="boton-primario" disabled={seleccionada || equipoCompleto}
             onClick={() => onReclutar(heroe.id)}>
-            {seleccionada ? "Reclutado" : equipoCompleto ? "Equipo completo" : "Reclutar"}
+            {seleccionada ? "Reclutado" : equipoCompleto ? "Equipo completo" : "+ Reclutar agente"}
           </button>
         )}
       </div>
