@@ -14,3 +14,5 @@
 .lamina img {
   object-fit: fill;
 }
+
+.cuerpoCompleto { position: relative; aspect-ratio: 2 / 3; overflow: hidden; width: auto; height: 100%; max-width: 100%; margin: 0 auto; }
