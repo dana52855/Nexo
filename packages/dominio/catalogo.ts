@@ -5,6 +5,7 @@ import type { Heroe } from "./tipos.ts";
 
 const arteSchema = z.object({
   retrato: z.string(),
+  cuerpoCompleto: z.string().optional(),
   columna: z.number().int().nonnegative(),
   fila: z.number().int().nonnegative(),
   columnas: z.number().int().positive(),
@@ -15,6 +16,8 @@ export const heroeSchema = z.object({
   id: z.number().int(),
   nombre: z.string(),
   rol: z.string(),
+  poder: z.string().optional(),
+  faccion: z.union([z.string(), z.object({ nombre: z.string() })]).optional(),
   coste: z.number().finite(),
   fuerza: z.number().finite(),
   inteligencia: z.number().finite(),
