@@ -17,6 +17,7 @@ const enlaces = [
 
 export function Cabecera() {
   const ruta = usePathname();
+  const vistaOperaciones = ruta === "/" || ruta.startsWith("/formacion/");
   const { ids } = useEquipo();
   const { sesion, limpiarSesion, gestionarErrorPrivado, comprobando, errorSesion, reintentarSesion } = useSesion();
   const router = useRouter();
@@ -49,12 +50,12 @@ export function Cabecera() {
   const actual = (href: string) => (ruta === href ? "page" : undefined);
 
   return (
-    <header className={styles.cabecera}>
+    <header className={`${styles.cabecera} ${vistaOperaciones ? styles.operaciones : ""} ${ruta.startsWith("/formacion/") ? "tema-formacion" : ""}`}>
       <Link href="/" className={styles.marca}>
         NEXO<span className={styles.submarca}>OPERATIONS NETWORK</span>
       </Link>
       <nav aria-label="Principal">
-        {enlaces.map((enlace) => (
+        {enlaces.filter(enlace => !vistaOperaciones || sesion || enlace.href === "/" || enlace.href === "/formacion/1").map((enlace) => (
           <Link key={enlace.href} href={enlace.href} aria-current={enlace.href === "/formacion/1" && ruta.startsWith("/formacion/") ? "page" : actual(enlace.href)}>
             {enlace.texto}{enlace.href === "/formacion/1" && <span className={styles.contador}> {ids.length}</span>}
           </Link>
@@ -77,6 +78,8 @@ export function Cabecera() {
           {comprobando && <p role="status">Verificando sesión…</p>}
           {errorSesion && <div><p role="alert">{errorSesion}</p><button type="button" onClick={reintentarSesion}>Reintentar verificación</button></div>}
         </div>
+      ) : vistaOperaciones ? (
+        <span className={styles.central}>Central en línea</span>
       ) : (
         <Link href="/ingresar" className="boton-primario">
           Ingresar
