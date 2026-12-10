@@ -58,3 +58,7 @@
 .cabecera nav a { padding-block: var(--espacio-2); border-bottom: 2px solid transparent; }
 .cabecera nav a[aria-current="page"] { text-decoration: none; border-color: var(--color-acento); }
 @media (max-width: 1120px) { .cabecera { padding-inline: var(--margen-pagina); } }
+
+.operaciones { min-height: 4.3rem; max-width: 64rem; }
+.operaciones nav a[aria-current="page"] { border-bottom-color: transparent; }
+.central { color: var(--nexo-lima-300); text-transform: uppercase; letter-spacing: var(--interletra-etiqueta); font-size: var(--texto-xs); }
