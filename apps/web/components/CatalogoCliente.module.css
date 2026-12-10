@@ -16,3 +16,6 @@
 :global(.vista-formacion) .filtros label { text-transform: none; letter-spacing: normal; }
 :global(.vista-formacion) .filtros input,:global(.vista-formacion) .filtros select { border-width: 1px; border-color: var(--color-borde); }
 :global(.vista-formacion) .roles button { border-width: 0; }
+
+:global(.vista-formacion) .conteo > span { position: absolute; top: var(--espacio-6); right: var(--espacio-4); }
+@media(max-width:600px) { :global(.vista-formacion) .conteo > span { position: static; } }
