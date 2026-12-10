@@ -218,3 +218,17 @@ body > header { border-bottom: 2px solid var(--color-borde); }
 .vista-formacion .plaza-ocupada > strong { line-height: 1.25; }
 .vista-formacion .plaza-ocupada > small { line-height: 1.3; }
 .vista-formacion .cabecera-formacion-nexo > button { align-self: center; }
+
+/* Ajustes de la referencia final: sin acciones duplicadas. */
+.vista-campana .acciones-mision { grid-template-columns: minmax(0,1fr); }
+.vista-campana .acciones-mision > button { width: 100%; justify-content: space-between; }
+.vista-campana .cinta-nexo { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); white-space: normal; }
+.vista-campana .portada-nexo .boton-primario { border-radius: 0; }
+.vista-formacion .cabecera-formacion-nexo > button { text-decoration: underline; text-underline-offset: var(--espacio-1); }
+.vista-formacion .plaza-nexo .retirar-unidad { opacity: 0; }
+.vista-formacion .plaza-nexo:hover .retirar-unidad,.vista-formacion .plaza-nexo:focus-within .retirar-unidad { opacity: 1; }
+.vista-formacion .arsenal-nexo { position: relative; min-width: 0; }
+.sugeridos-opcionales,.opciones-seleccion { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.sugeridos-opcionales summary,.opciones-seleccion summary { cursor: pointer; }
+@media(hover:none) { .vista-formacion .plaza-nexo .retirar-unidad { opacity: 1; } }
+@media(max-width:600px) { .vista-campana .cinta-nexo { display: flex; } }
