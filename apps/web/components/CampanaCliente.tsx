@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { BriefingMision } from "./BriefingMision";
 import type { MisionCampana } from "../lib/misionesCatalogo";
 import { useMisiones } from "../hooks/useMisiones";
 
@@ -18,7 +19,6 @@ function imagenDocente(ruta?: string) {
 
 export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCampana[]; totalHeroes: number }) {
   const { misiones, cargando, error, reintentar } = useMisiones(publicas);
-  const primera = misiones[0];
 
   return (
     <main className="pagina vista-campana">
@@ -28,17 +28,16 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
         <div className="portada-texto">
           <p className="kicker">Ciudad Nexo / Sector 07</p>
           <h1 id="titulo-portada">El mañana<br />necesita<br /><em>un equipo.</em></h1>
-          <p>Elige a quienes harán la diferencia. Forma tu escuadrón, equilibra sus roles y protege la ciudad.</p>
+          <p>Elige a quienes harán la diferencia.<br />Forma tu escuadrón. Protege la ciudad.</p>
           <div className="acciones-portada">
-            <a href="#misiones" className="boton-primario">Elegir una misión ↘</a>
-            {primera && <Link href={`/formacion/${primera.id}`}>Ir directo a la primera misión →</Link>}
+            <a href="#misiones" className="boton-primario">Elegir una misión ↗</a>
           </div>
         </div>
         <div className="pie-portada"><span>01 / PROTOCOLO AMANECER</span><span>{totalHeroes} AGENTES · {misiones.length} MISIONES</span></div>
       </section>
       <div className="cinta-nexo"><span>UN UNIVERSO ORIGINAL</span><p>Distintos poderes. Un mismo propósito.</p><span>RETO 04 / FRONTEND</span></div>
       <section id="misiones" className="seccion-misiones" aria-labelledby="titulo-misiones">
-        <div className="titulo-nexo"><div><p className="kicker">01 / El objetivo</p><h2 id="titulo-misiones">La ciudad no espera.</h2></div><p>Conoce el objetivo y sus condiciones. Abre una misión para revisar el briefing y empezar a reclutar tu escuadrón.</p></div>
+        <div className="titulo-nexo"><div><p className="kicker">01 / El objetivo</p><h2 id="titulo-misiones">La ciudad no espera.</h2></div><p>Conoce el objetivo y sus condiciones.<br />Abre una misión antes de reunir a tu equipo.</p></div>
         {cargando && <p role="status">Consultando tus misiones…</p>}
         {error && <p role="alert">{error} <button type="button" onClick={reintentar}>Reintentar</button></p>}
         {misiones.length === 0 ? <p>No hay misiones disponibles.</p> : (
@@ -65,7 +64,7 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
                     </dl>
                     <div className="roles-mision"><span>Necesitas</span>{mision.rolesRequeridos.map((rol) => <strong key={rol}>{rol}</strong>)}</div>
                     <div className="acciones-mision">
-                      <Link href={href + "#briefing"}>Ver briefing y requisitos ↗</Link>
+                      <BriefingMision mision={mision} />
                       <Link href={href}>Formar equipo →</Link>
                     </div>
                   </div>
