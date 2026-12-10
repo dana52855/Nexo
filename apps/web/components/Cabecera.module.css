@@ -42,3 +42,19 @@
 .cabecera a:global(.boton-primario) {
   color: var(--color-sobre-acento);
 }
+
+.submarca { display: block; font-family: var(--fuente-texto); font-size: var(--texto-xs); color: var(--color-texto-suave); letter-spacing: var(--interletra-etiqueta); font-weight: 400; }
+.contador { color: var(--color-acento); font-weight: 700; }
+
+.cabecera { max-width: 56rem; padding: var(--espacio-3) 0; gap: var(--espacio-3); }
+.cabecera nav { gap: var(--espacio-5); align-items: center; font-size: var(--texto-sm); }
+.marca { font-size: var(--texto-lg); line-height: 1; }
+.submarca { margin-top: var(--espacio-1); font-size: .55rem; letter-spacing: .18em; }
+.contador { display: inline-grid; place-items: center; background: var(--color-acento); color: var(--color-sobre-acento); width: 1.3rem; height: 1.3rem; border-radius: var(--radio-pildora); margin-left: var(--espacio-1); }
+.cabecera a:global(.boton-primario) { padding: var(--espacio-3) var(--espacio-5); font-size: var(--texto-sm); }
+@media (max-width: 960px) { .cabecera { padding-inline: var(--margen-pagina); } }
+
+.cabecera { max-width: 64rem; margin-inline: auto; min-height: 5rem; padding: var(--espacio-3) 0; }
+.cabecera nav a { padding-block: var(--espacio-2); border-bottom: 2px solid transparent; }
+.cabecera nav a[aria-current="page"] { text-decoration: none; border-color: var(--color-acento); }
+@media (max-width: 1120px) { .cabecera { padding-inline: var(--margen-pagina); } }

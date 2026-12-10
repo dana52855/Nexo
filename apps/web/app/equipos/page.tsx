@@ -2,7 +2,7 @@ import { GestionRecursos } from "../../components/GestionRecursos";
 
 export default function MisEquipos() {
   return (
-    <main className="pagina">
+    <main className="pagina vista-equipos">
       <p className="kicker">Operaciones guardadas</p>
       <h1>Mis equipos</h1>
       <GestionRecursos />

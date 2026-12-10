@@ -1,32 +1,18 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PanelEquipo } from "../../../components/PanelEquipo";
-import { DetalleMision } from "../../../components/DetalleMision";
-import { PlanificadorCSR } from "../../../components/PlanificadorCSR";
-import { obtenerCatalogoValidado } from "../../../lib/heroesCatalogo";
+import { apiCatalogo, interpretarHeroes } from "../../../lib/heroesCatalogo";
+import { cargarCatalogoServidor } from "../../../lib/catalogoServidor";
+import { esquemaMisiones } from "../../../lib/misionesCatalogo";
+import { FormacionCliente } from "../../../components/FormacionCliente";
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
-
+type Props = { params: Promise<{ id: string }> };
 export const dynamic = "force-dynamic";
 
 export default async function Formacion({ params }: Props) {
   const { id } = await params;
   const misionId = Number(id);
   if (!/^[1-9][0-9]*$/.test(id) || !Number.isSafeInteger(misionId)) notFound();
-  const heroes = await obtenerCatalogoValidado();
-
-  return (
-    <main className="pagina tema-formacion">
-      <Link href="/">← Volver a la campaña</Link>
-      <p className="kicker">Cuartel de operaciones</p>
-      <h1>Formación · misión {id}</h1>
-      <DetalleMision key={misionId} misionId={misionId} />
-      <div className="dos-columnas">
-        <PlanificadorCSR heroes={heroes} />
-        <PanelEquipo misionId={misionId} />
-      </div>
-    </main>
-  );
+  const datos = await cargarCatalogoServidor(apiCatalogo());
+  const heroes = interpretarHeroes(datos);
+  const { misiones } = esquemaMisiones.parse(datos);
+  return <FormacionCliente misionId={misionId} publicas={misiones} heroes={heroes} />;
 }

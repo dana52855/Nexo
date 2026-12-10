@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { MisionCampana } from "../lib/misionesCatalogo";
 import type { Heroe } from "../../../packages/dominio/tipos";
 
 const Planificador = dynamic(() => import("./Planificador"), {
@@ -8,6 +9,6 @@ const Planificador = dynamic(() => import("./Planificador"), {
   loading: () => <p role="status">Cargando planificador en el navegador…</p>,
 });
 
-export function PlanificadorCSR({ heroes }: { heroes: Heroe[] }) {
-  return <Planificador heroes={heroes} />;
+export function PlanificadorCSR({ heroes, mision }: { heroes: Heroe[]; mision?: MisionCampana }) {
+  return <Planificador heroes={heroes} mision={mision} />;
 }

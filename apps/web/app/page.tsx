@@ -1,30 +1,13 @@
-import Link from "next/link";
-import { Pendiente } from "../components/Pendiente";
+import { cargarCatalogoServidor } from "../lib/catalogoServidor";
+import { apiCatalogo, interpretarHeroes } from "../lib/heroesCatalogo";
+import { esquemaMisiones } from "../lib/misionesCatalogo";
+import { CampanaCliente } from "../components/CampanaCliente";
 
-// Campaña: portada y misiones. Es un componente de servidor.
-export default function Campana() {
-  return (
-    <main className="pagina">
-      <section aria-labelledby="titulo-portada">
-        <p className="kicker">Ciudad Nexo / Sector 07</p>
-        <h1 id="titulo-portada">Forma tu escuadrón. Protege la ciudad.</h1>
-        <Pendiente pasos={[16, 25, 33]} titulo="Portada">
-          Agrega la imagen de Ciudad Nexo con next/image (prioridad y tamaños declarados), el texto
-          de presentación y un botón con la clase boton-primario hacia la primera misión.
-        </Pendiente>
-      </section>
+export const dynamic = "force-dynamic";
 
-      <section aria-labelledby="titulo-misiones">
-        <h2 id="titulo-misiones">Misiones</h2>
-        <Pendiente pasos={[16, 7, 5]} titulo="Tarjetas de misión">
-          Carga las misiones en el servidor con cargarCatalogoServidor(API_NEXO) (paso 16) y muestra
-          una tarjeta por misión: nombre, presupuesto, objetivo y roles requeridos (pasos 5 y 7).
-          Cada tarjeta enlaza a /formacion/[id]. Agrega app/loading.tsx y app/error.tsx con reintento.
-        </Pendiente>
-        <p>
-          Mientras tanto puedes navegar a la <Link href="/formacion/1">formación de la misión 1</Link>.
-        </p>
-      </section>
-    </main>
-  );
+export default async function Campana() {
+  const datos = await cargarCatalogoServidor(apiCatalogo());
+  const heroes = interpretarHeroes(datos);
+  const { misiones } = esquemaMisiones.parse(datos);
+  return <CampanaCliente publicas={misiones} totalHeroes={heroes.length} />;
 }

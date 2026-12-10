@@ -1,12 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { actualizarCatalogo } from "../app/catalogo/acciones";
+import { actualizarCatalogoCompleto } from "../app/catalogo/acciones";
 import type { PaginaCatalogo } from "../lib/catalogoPublico";
 import { CatalogoCliente } from "./CatalogoCliente";
-import { PaginacionCatalogo } from "./PaginacionCatalogo";
 
-export function CatalogoPagina({ pagina, inicial }: { pagina: number; inicial: PaginaCatalogo }) {
+export function CatalogoPagina({ inicial }: { inicial: PaginaCatalogo }) {
   const [renovada, setRenovada] = useState<PaginaCatalogo | null>(null);
   const [cargando, setCargando] = useState(false);
   const [mensaje, setMensaje] = useState("");
@@ -21,7 +20,7 @@ export function CatalogoPagina({ pagina, inicial }: { pagina: number; inicial: P
     setError("");
     setMensaje("");
     try {
-      const resultado = await actualizarCatalogo(pagina);
+      const resultado = await actualizarCatalogoCompleto();
       if (!resultado.ok) throw new Error(resultado.error);
       setRenovada(resultado.datos);
       setMensaje("Catálogo actualizado.");
@@ -35,15 +34,12 @@ export function CatalogoPagina({ pagina, inicial }: { pagina: number; inicial: P
 
   return (
     <>
+      <CatalogoCliente heroes={datos.results} />
       <button type="button" disabled={cargando} onClick={actualizar}>
         {cargando ? "Actualizando…" : error ? "Reintentar actualización" : "Actualizar"}
       </button>
       {mensaje && <p role="status">{mensaje}</p>}
       {error && <p role="alert">{error} Se conservan los datos anteriores.</p>}
-      <p role="status">Página {pagina} · {datos.count} héroes en total</p>
-      <p>Los filtros se aplican a los héroes de la página actual.</p>
-      <CatalogoCliente heroes={datos.results} />
-      <PaginacionCatalogo pagina={pagina} anterior={datos.previous !== null} siguiente={datos.next !== null} />
     </>
   );
 }

@@ -40,3 +40,17 @@ export function renovarPaginaPublica(pagina: number): Promise<PaginaCatalogo> {
   cache.invalidar();
   return cache.obtener();
 }
+
+export async function obtenerCatalogoCompleto(renovar = false) {
+  const resultados: PaginaCatalogo["results"] = [];
+  const consultar = renovar ? renovarPaginaPublica : obtenerPaginaPublica;
+  let pagina = 1;
+  let datos = await consultar(pagina);
+  resultados.push(...datos.results);
+  while (datos.next !== null) {
+    if (pagina >= 100 || resultados.length >= datos.count) throw new Error("Paginación inconsistente.");
+    datos = await consultar(++pagina);
+    resultados.push(...datos.results);
+  }
+  return { count: datos.count, next: null, previous: null, results: resultados };
+}
