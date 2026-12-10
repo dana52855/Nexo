@@ -104,3 +104,4 @@ Registra dos cuentas propias. Escribe a la docente desde tu correo institucional
 Catálogo y arte original: https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1/catalogo
 Uso educativo en el reto NEXO.
 Guía: https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo#taller
+# nova-ecommerce-2
