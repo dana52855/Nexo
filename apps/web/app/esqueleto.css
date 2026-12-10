@@ -213,3 +213,8 @@ body > header { border-bottom: 2px solid var(--color-borde); }
 .pie-app a { color: inherit; text-decoration: none; }
 @media(max-width:900px) { .vista-formacion .dos-columnas { grid-template-columns: 1fr; } .vista-formacion .lateral-nexo { position: static; margin-right: 0; } .vista-formacion .panel-operaciones { max-height: none; } .vista-campana .portada-nexo { aspect-ratio: auto; } }
 @media(max-width:600px) { .vista-formacion .plazas-nexo { grid-template-columns: repeat(2,minmax(0,1fr)); } .vista-campana .cinta-nexo { padding-inline: 0; } .vista-campana .portada-nexo::after { background: linear-gradient(0deg,var(--color-fondo-profundo),transparent); } .vista-formacion .arsenal-nexo { padding-inline: 0; } }
+
+.vista-formacion .plaza-vacia { padding-bottom: 2.5rem; }
+.vista-formacion .plaza-ocupada > strong { line-height: 1.25; }
+.vista-formacion .plaza-ocupada > small { line-height: 1.3; }
+.vista-formacion .cabecera-formacion-nexo > button { align-self: center; }
