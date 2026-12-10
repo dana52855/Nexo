@@ -1,8 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { z } from "zod";
 import { obtenerHeroe } from "../../../lib/servicios";
+import { heroeSchema } from "../../../../../packages/dominio/catalogo";
+import { ExpedienteCliente } from "../../../components/ExpedienteCliente";
 
 type Props = { params: Promise<{ id: string }> };
+const expedienteSchema = heroeSchema.extend({ descripcion: z.string().optional() });
 
 export const dynamic = "force-dynamic";
 
@@ -18,29 +21,8 @@ export default async function ExpedienteHeroe({ params }: Props) {
     if (error instanceof Error && "status" in error && error.status === 404) notFound();
     throw error;
   }
-  if (typeof datos !== "object" || datos === null) throw new Error("Héroe inválido");
-  const heroe = datos as Record<string, unknown>;
-  if (heroe.id !== numero || typeof heroe.nombre !== "string") throw new Error("Héroe inválido");
-  const estadisticas = [
-    ["Rol", heroe.rol],
-    ["Coste", heroe.coste],
-    ["Fuerza", heroe.fuerza],
-    ["Inteligencia", heroe.inteligencia],
-    ["Velocidad", heroe.velocidad],
-  ];
 
-  return (
-    <main className="pagina">
-      <Link href="/catalogo">← Volver al catálogo</Link>
-      <p className="kicker">Expediente {numero}</p>
-      <h1>{heroe.nombre}</h1>
-      <dl>
-        {estadisticas.map(([etiqueta, valor]) =>
-          typeof etiqueta === "string" && (typeof valor === "string" || typeof valor === "number")
-            ? <div key={etiqueta}><dt>{etiqueta}</dt><dd>{valor}</dd></div>
-            : null
-        )}
-      </dl>
-    </main>
-  );
+  const heroe = expedienteSchema.parse(datos);
+  if (heroe.id !== numero) throw new Error("Héroe inválido");
+  return <ExpedienteCliente heroe={heroe} />;
 }
