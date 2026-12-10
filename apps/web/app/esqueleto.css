@@ -151,3 +151,70 @@ body > header { border-bottom: 2px solid var(--color-borde); }
   .vista-formacion .plazas-nexo { min-height: 0; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .vista-equipos > h1 { margin-block: var(--espacio-6); }
 }
+
+/* Composición panorámica del reto: campaña y sala táctica. */
+.vista-campana { width: min(94%, 75rem); padding-inline: 0; margin-inline: auto; }
+.vista-campana .portada-nexo { border-radius: 0; border: 0; aspect-ratio: 2.32 / 1; padding: clamp(1.5rem,5vw,3.75rem); }
+.vista-campana .portada-texto h1 { font-size: clamp(3rem,5vw,4.5rem); line-height: 1; }
+.vista-campana .portada-nexo::after { background: linear-gradient(90deg,color-mix(in srgb,var(--color-fondo-profundo) 75%,transparent),transparent 68%); }
+.vista-campana .arte-portada { object-position: center 42%; }
+.vista-campana .cinta-nexo { padding: var(--espacio-5) max(0rem,calc((100% - 64rem) / 2)); }
+.vista-campana .seccion-misiones { max-width: 64rem; }
+.vista-campana .acciones-mision { grid-template-columns: 1fr auto; }
+.vista-formacion { width: min(94%,75rem); background: radial-gradient(ellipse at 50% 15%,var(--color-superficie-elevada),transparent 75%); }
+.vista-formacion .volver-campana,.vista-formacion .cabecera-formacion-nexo,.vista-formacion .sugeridos-nexo { max-width: 64rem; margin-inline: auto; }
+.vista-formacion .volver-campana { display: block; }
+.vista-formacion .cabecera-formacion-nexo { margin-top: var(--espacio-5); margin-bottom: var(--espacio-5); }
+.vista-formacion .cabecera-formacion-nexo h1 { font-size: clamp(2.25rem,4.5vw,3rem); }
+.vista-formacion .dos-columnas { grid-template-columns: minmax(0,1fr) minmax(16rem,19rem); gap: var(--espacio-5); }
+.vista-formacion .cuartel-nexo { min-height: 23rem; padding: var(--espacio-4) var(--espacio-5); border: 0; border-block: 1px solid var(--color-borde); border-radius: 0; background-image: linear-gradient(0deg,var(--color-fondo-profundo),color-mix(in srgb,var(--color-fondo-profundo) 20%,transparent) 45%,color-mix(in srgb,var(--color-fondo-profundo) 10%,transparent)),url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad-misiones.png"); background-position: center 50%; }
+.vista-formacion .plazas-nexo { width: min(100%,55rem); margin: var(--espacio-4) auto; gap: var(--espacio-4); min-height: 16rem; align-items: end; }
+.vista-formacion .plaza-nexo { border: 0; padding: 0; min-height: 0; position: relative; }
+.vista-formacion .plaza-vacia { padding: 0; text-align: center; }
+.vista-formacion .plaza-vacia > span { border-style: solid; background: color-mix(in srgb,var(--color-fondo-profundo) 35%,transparent); width: 3rem; height: 3rem; }
+.vista-formacion .plaza-vacia strong { font-size: var(--texto-sm); }
+.vista-formacion .plaza-vacia small,.vista-formacion .plaza-nexo > small { font-size: var(--texto-xs); }
+.plataforma-unidad { width: 100%; aspect-ratio: 4.6 / 1; display: block; border-radius: 50%; border: 1px solid color-mix(in srgb,var(--color-acento) 60%,transparent); background: radial-gradient(ellipse,var(--color-superficie-activa),transparent); box-shadow: inset 0 0 1.2rem color-mix(in srgb,var(--color-acento) 15%,transparent); }
+.vista-formacion .arte-unidad { height: clamp(10rem,20vw,15rem); position: relative; z-index: 1; margin-bottom: -1.25rem; }
+.vista-formacion .plaza-ocupada > strong { margin-top: var(--espacio-1); }
+.vista-formacion .retirar-unidad { position: absolute; top: 0; right: 0; width: 1.8rem; height: 1.8rem; min-height: 0; padding: 0; border-radius: var(--radio-pildora); background: var(--color-fondo-profundo); color: var(--color-texto); border: 1px solid var(--color-borde); z-index: 2; }
+.vista-formacion .resumen-cuartel { text-align: center; color: var(--color-texto-suave); font-size: var(--texto-xs); margin: var(--espacio-3) 0; }
+.vista-formacion .arsenal-nexo { padding-inline: var(--espacio-4); }
+.vista-formacion .lateral-nexo { min-width: 0; align-self: start; position: sticky; top: var(--espacio-3); margin-right: var(--espacio-4); }
+.vista-formacion .panel-operaciones { max-height: 88dvh; overflow: auto; scrollbar-width: thin; padding: var(--espacio-4); background: var(--color-superficie-elevada); font-size: var(--texto-xs); border: 1px solid var(--color-borde-fuerte); }
+.panel-encabezado,.panel-formacion-titulo,.panel-metrica > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: var(--espacio-2); }
+.panel-encabezado { text-transform: uppercase; color: var(--color-texto-suave); font-size: var(--texto-xs); }
+.estado-mision { background: color-mix(in srgb,var(--color-acento) 16%,transparent); color: var(--color-acento); text-transform: none; border-radius: var(--radio-pildora); padding: var(--espacio-1) var(--espacio-2); }
+.panel-operaciones h2 { font-size: var(--texto-lg); margin: var(--espacio-5) 0 var(--espacio-2); }
+.panel-operaciones > p { color: var(--color-texto-suave); line-height: 1.6; }
+.condiciones-resumen { padding: var(--espacio-3); background: var(--color-superficie-activa); border-radius: var(--radio-sm); }
+.condiciones-resumen p { margin-bottom: 0; }
+.riesgo-objetivo { display: flex; gap: var(--espacio-5); padding-bottom: var(--espacio-4); border-bottom: 1px solid var(--color-borde); }
+.riesgo-objetivo dt { color: var(--color-texto-suave); }
+.riesgo-objetivo dd { margin: 0; font-weight: 700; }
+.panel-formacion-titulo h3 { margin: 0; font-size: var(--texto-base); }
+.panel-formacion-titulo h3 span { color: var(--color-acento); font-size: var(--texto-sm); }
+.panel-formacion-titulo button,.panel-plazas button { min-height: 0; padding: var(--espacio-1); background: transparent; color: var(--color-texto-suave); text-decoration: underline; }
+.panel-plazas { list-style: none; padding: 0; margin: var(--espacio-3) 0; }
+.panel-plazas li { display: flex; justify-content: space-between; align-items: center; gap: var(--espacio-2); border-bottom: 1px solid var(--color-borde); padding: var(--espacio-2) 0; }
+.panel-plazas a { display: flex; align-items: center; gap: var(--espacio-2); color: var(--color-texto-suave); text-decoration: none; }
+.panel-plazas small { display: block; }
+.icono-plaza,.mini-retrato { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border: 1px dashed var(--color-borde-fuerte); border-radius: var(--radio-sm); display: grid; place-items: center; font-size: var(--texto-lg); overflow: hidden; }
+.mini-retrato > div { width: 100%; margin: 0; }
+.panel-metrica { padding: var(--espacio-3) 0; }
+.panel-metrica strong { font-family: var(--fuente-titulo); font-size: var(--texto-lg); }
+.panel-metrica small { font-size: var(--texto-xs); font-weight: 400; }
+.panel-pista { height: .35rem; background: var(--color-borde); border-radius: var(--radio-pildora); overflow: hidden; margin-top: var(--espacio-2); }
+.panel-pista > span { height: 100%; display: block; background: var(--color-acento); }
+.panel-requisitos { list-style: none; padding: var(--espacio-3) 0; margin: 0; border-top: 1px solid var(--color-borde); }
+.panel-requisitos li { margin: var(--espacio-2) 0; }
+.pie-app { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--espacio-4); border-top: 1px solid var(--color-borde); padding: var(--espacio-5) max(var(--margen-pagina),calc((100% - 75rem) / 2)); color: var(--color-texto-suave); font-size: var(--texto-xs); }
+.pie-app strong { font-family: var(--fuente-titulo); font-size: var(--texto-lg); }
+.pie-app a { color: inherit; text-decoration: none; }
+@media(max-width:900px) { .vista-formacion .dos-columnas { grid-template-columns: 1fr; } .vista-formacion .lateral-nexo { position: static; margin-right: 0; } .vista-formacion .panel-operaciones { max-height: none; } .vista-campana .portada-nexo { aspect-ratio: auto; } }
+@media(max-width:600px) { .vista-formacion .plazas-nexo { grid-template-columns: repeat(2,minmax(0,1fr)); } .vista-campana .cinta-nexo { padding-inline: 0; } .vista-campana .portada-nexo::after { background: linear-gradient(0deg,var(--color-fondo-profundo),transparent); } .vista-formacion .arsenal-nexo { padding-inline: 0; } }
+
+.vista-formacion .plaza-vacia { padding-bottom: 2.5rem; }
+.vista-formacion .plaza-ocupada > strong { line-height: 1.25; }
+.vista-formacion .plaza-ocupada > small { line-height: 1.3; }
+.vista-formacion .cabecera-formacion-nexo > button { align-self: center; }
