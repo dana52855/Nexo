@@ -60,7 +60,7 @@ function mensajeError(error: unknown, equipo: boolean) {
     case 401: return "Sesión no autorizada. Vuelve a ingresar. " + mensaje;
     case 403: return "No tienes permisos. " + mensaje;
     case 404: return "Recurso no encontrado. " + mensaje;
-    case 409: return equipo ? "Conflicto: revisa las asignaciones del equipo. " + mensaje : "Conflicto. " + mensaje;
+    case 409: return equipo ? "No se pudo completar la operación con el equipo. Si intentas eliminarlo, elimina primero sus asignaciones a misiones y vuelve a intentarlo. " + mensaje : "Conflicto. " + mensaje;
     default: return mensaje;
   }
 }
