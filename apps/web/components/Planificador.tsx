@@ -1,6 +1,7 @@
 "use client";
 
 import type { MisionCampana } from "../lib/misionesCatalogo";
+import Link from "next/link";
 import { RetratoHeroe } from "./RetratoHeroe";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -26,28 +27,28 @@ export default function Planificador({ heroes, mision }: { heroes: Heroe[]; misi
             const id = ids[indice];
             const heroe = heroes.find((item) => item.id === id);
             return (
-              <div className="plaza-nexo" key={indice}>
+              <div className={`plaza-nexo ${id !== undefined ? "plaza-ocupada" : ""}`} key={indice}>
                 {id === undefined ? (
-                  <a href="#heroes" className="plaza-vacia"><span>+</span><strong>Reclutar unidad</strong><small>Plaza {indice + 1}</small></a>
+                  <a href="#heroes" className="plaza-vacia"><span>+</span><strong>Reclutar unidad</strong><small>Plaza {indice + 1}</small><i className="plataforma-unidad" aria-hidden="true" /></a>
                 ) : (
                   <>
-                    {heroe && <div className="arte-unidad"><RetratoHeroe heroe={heroe} cuerpoCompleto /></div>}
+                    {heroe && <Link className="arte-unidad" href={`/heroes/${heroe.id}`} aria-label={`Ver expediente de ${heroe.nombre}`}><RetratoHeroe heroe={heroe} cuerpoCompleto /></Link>}
+                    <i className="plataforma-unidad" aria-hidden="true" />
                     <strong>{heroe?.nombre ?? `ID ${id} no disponible`}</strong>
                     <small>{heroe?.rol}</small>
-                    <button type="button" onClick={() => despachar({ tipo: "retirar", id })}>Retirar</button>
+                    <button type="button" className="retirar-unidad" aria-label={`Retirar ${heroe?.nombre ?? id}`} onClick={() => despachar({ tipo: "retirar", id })}>×</button>
                   </>
                 )}
               </div>
             );
           })}
         </div>
-        <p className="resumen-cuartel" role="status">{ids.length} de 4 integrantes · {resumen.coste} créditos · Potencia {resumen.potencia}</p>
+        <p className="resumen-cuartel" role="status">{ids.length ? "Selecciona un héroe para consultar su expediente." : "Tu escuadrón comienza aquí. Recluta héroes en el arsenal inferior."}</p>
         {equipo.length !== ids.length && <p role="alert">Hay IDs no disponibles; los totales son parciales.</p>}
-        <button type="button" disabled={!ids.length} onClick={() => despachar({ tipo: "vaciar" })}>Vaciar equipo</button>
       </div>
       <div id="heroes" className="arsenal-nexo" tabIndex={-1}>
         <p className="kicker">02 / El escuadrón</p><h2>Arsenal de héroes</h2>
-        <CatalogoCliente heroes={heroes} ids={ids} onReclutar={(id) => despachar({ tipo: "añadir", id })} />
+        <CatalogoCliente heroes={heroes} ids={ids} presupuestoDisponible={mision ? mision.presupuesto - resumen.coste : undefined} onReclutar={(id) => despachar({ tipo: "añadir", id })} />
         <ImportarSeleccion disponibles={heroes.map(heroe => heroe.id)} />
       </div>
     </section>
