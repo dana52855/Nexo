@@ -15,15 +15,16 @@ function urlDocente(ruta: string) {
 }
 
 export function RetratoHeroe({ heroe, cuerpoCompleto = false }: { heroe: Heroe; cuerpoCompleto?: boolean }) {
-  const [fallo, setFallo] = useState(false);
+  const [fallo, setFallo] = useState<string>();
   const arte = heroe.arte;
   if (!arte) return null;
   const { retrato, columna, fila, columnas, filas } = arte;
   if (![columna, fila, columnas, filas].every(Number.isInteger) ||
       columnas < 1 || filas < 1 || columna < 0 || fila < 0 ||
       columna >= columnas || fila >= filas) return null;
-  const completo = cuerpoCompleto && !fallo;
-  const url = urlDocente(completo ? arte.cuerpoCompleto ?? "/imagenes/nexo/cuerpos-completos.png" : retrato);
+  const original = arte.cuerpoCompleto ? urlDocente(arte.cuerpoCompleto) : undefined;
+  const completo = cuerpoCompleto && !!original && fallo !== original;
+  const url = completo ? original : urlDocente(retrato);
   if (!url) return null;
 
   return (
@@ -35,7 +36,7 @@ export function RetratoHeroe({ heroe, cuerpoCompleto = false }: { heroe: Heroe; 
         top: `${-fila * 100}%`,
       }}>
         <Image key={url} src={url} alt="" fill loading="lazy" unoptimized
-          sizes="100vw" onError={completo ? () => setFallo(true) : undefined} />
+          sizes="100vw" onError={completo ? () => setFallo(url) : undefined} />
       </div>
     </div>
   );
