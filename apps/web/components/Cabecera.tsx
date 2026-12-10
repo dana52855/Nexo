@@ -11,6 +11,9 @@ import { useEquipo } from "../context/equipo";
 const enlaces = [
   { href: "/", texto: "Campaña" },
   { href: "/formacion/1", texto: "Sala de mando" },
+  { href: "/catalogo", texto: "Catálogo" },
+  { href: "/informacion", texto: "Información" },
+  { href: "/equipos", texto: "Mis equipos" },
 ];
 
 export function Cabecera() {
@@ -64,6 +67,7 @@ export function Cabecera() {
           </Link>
         )}
       </nav>
+      <span className={styles.central}><span className={styles.indicador} aria-hidden="true" />Central Nexo</span>
       {sesion ? (
         <div className={styles.sesion}>
           <span>{sesion.usuario.usuario}</span>
@@ -76,7 +80,7 @@ export function Cabecera() {
           {errorSesion && <div><p role="alert">{errorSesion}</p><button type="button" onClick={reintentarSesion}>Reintentar verificación</button></div>}
         </div>
       ) : (
-        <span className={styles.central}>Central en línea</span>
+        <Link href="/ingresar" className={`boton-primario ${styles.ingresar}`} aria-current={actual("/ingresar")}>Ingresar</Link>
       )}
     </header>
   );
