@@ -10,9 +10,7 @@ import { useEquipo } from "../context/equipo";
 
 const enlaces = [
   { href: "/", texto: "Campaña" },
-  { href: "/catalogo", texto: "Catálogo" },
   { href: "/formacion/1", texto: "Sala de mando" },
-  { href: "/equipos", texto: "Mis equipos" },
 ];
 
 export function Cabecera() {
@@ -55,12 +53,11 @@ export function Cabecera() {
         NEXO<span className={styles.submarca}>OPERATIONS NETWORK</span>
       </Link>
       <nav aria-label="Principal">
-        {enlaces.filter(enlace => !vistaOperaciones || sesion || enlace.href === "/" || enlace.href === "/formacion/1").map((enlace) => (
+        {enlaces.map((enlace) => (
           <Link key={enlace.href} href={enlace.href} aria-current={enlace.href === "/formacion/1" && ruta.startsWith("/formacion/") ? "page" : actual(enlace.href)}>
             {enlace.texto}{enlace.href === "/formacion/1" && <span className={styles.contador}> {ids.length}</span>}
           </Link>
         ))}
-        <a href="https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo">El reto ↗</a>
         {sesion?.usuario.rol === "coordinador" && (
           <Link href="/coordinacion" aria-current={actual("/coordinacion")}>
             Coordinación
