@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import styles from "./FormularioAcceso.module.css";
 import { iniciarSesion, registrarUsuario, type Credenciales } from "../lib/autenticacion";
 import { erroresPorCampo } from "../lib/erroresFormulario";
 import { useSesion } from "../context/sesion";
@@ -48,30 +49,50 @@ export function FormularioAcceso() {
     }
   }
 
-  if (sesion) return <p>Sesión iniciada como {sesion.usuario.usuario}. <Link href="/">Ir a la campaña</Link>.</p>;
+  function cambiarModo(nuevoRegistro: boolean) {
+    if (isSubmitting || bloqueo.current || registro === nuevoRegistro) return;
+    setRegistro(nuevoRegistro);
+    reset({ usuario: getValues("usuario"), clave: "" });
+  }
 
   return (
-    <section aria-label="Acceso a Nexo">
-      <button type="button" disabled={isSubmitting} onClick={() => {
-        setRegistro(actual => !actual);
-        reset({ usuario: getValues("usuario"), clave: "" });
-      }}>{registro ? "Volver a ingresar" : "Crear una cuenta"}</button>
-      <form className="form-rest" onSubmit={evento => { void handleSubmit(enviar)(evento); }} noValidate>
-        <h2>{registro ? "Registro" : "Inicio de sesión"}</h2>
-        <label htmlFor={uid + "-usuario"}>Alias</label>
-        <input id={uid + "-usuario"} {...register("usuario")} autoComplete="username" disabled={isSubmitting}
-          aria-invalid={!!errors.usuario} aria-describedby={errors.usuario ? uid + "-error-usuario" : undefined} />
-        {errors.usuario && <p className="error-campo" role="alert" id={uid + "-error-usuario"}>{errors.usuario.message}</p>}
-        <label htmlFor={uid + "-clave"}>Clave</label>
-        <input id={uid + "-clave"} {...register("clave")} type="password" autoComplete={registro ? "new-password" : "current-password"}
-          disabled={isSubmitting} aria-invalid={!!errors.clave} aria-describedby={errors.clave ? uid + "-error-clave" : undefined} />
-        {errors.clave && <p className="error-campo" role="alert" id={uid + "-error-clave"}>{errors.clave.message}</p>}
-        {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? registro ? "Registrando…" : "Ingresando…" : registro ? "Registrarme" : "Ingresar"}
-        </button>
-        {isSubmitting && <p role="status">Procesando solicitud…</p>}
-      </form>
+    <section className={styles.tarjeta} aria-labelledby={uid + "-titulo"}>
+      <p className={`kicker ${styles.kicker}`}>Acceso a la central</p>
+      <h1 id={uid + "-titulo"}>{registro ? "Registrarse" : "Ingresar"}</h1>
+      {sesion ? (
+        <div className={styles.sesion}>
+          <p>Sesión iniciada como {sesion.usuario.usuario}.</p>
+          <Link href="/" className="boton-primario">Ir a la campaña</Link>
+        </div>
+      ) : (
+        <>
+          <p className={styles.intro}>{registro ? "Crea tu cuenta para guardar equipos y asignarlos a misiones." : "Inicia sesión para guardar equipos y asignarlos a misiones."}</p>
+          <div className={styles.modos} role="group" aria-label="Modo de acceso">
+            <button type="button" aria-pressed={!registro} disabled={isSubmitting} onClick={() => cambiarModo(false)}>Iniciar sesión</button>
+            <button type="button" aria-pressed={registro} disabled={isSubmitting} onClick={() => cambiarModo(true)}>Registrarse</button>
+          </div>
+          <form className={styles.formulario} onSubmit={evento => { void handleSubmit(enviar)(evento); }} noValidate>
+            <div className={styles.campo}>
+              <label htmlFor={uid + "-usuario"}>Alias (usuario)</label>
+              <input id={uid + "-usuario"} {...register("usuario")} placeholder="tu_alias" autoComplete="username" disabled={isSubmitting}
+                aria-invalid={!!errors.usuario} aria-describedby={errors.usuario ? uid + "-error-usuario" : undefined} />
+              {errors.usuario && <p className="error-campo" role="alert" id={uid + "-error-usuario"}>{errors.usuario.message}</p>}
+            </div>
+            <div className={styles.campo}>
+              <label htmlFor={uid + "-clave"}>Clave</label>
+              <input id={uid + "-clave"} {...register("clave")} type="password" placeholder="••••••••" autoComplete={registro ? "new-password" : "current-password"}
+                disabled={isSubmitting} aria-invalid={!!errors.clave} aria-describedby={errors.clave ? uid + "-error-clave" : undefined} />
+              {errors.clave && <p className="error-campo" role="alert" id={uid + "-error-clave"}>{errors.clave.message}</p>}
+            </div>
+            {errors.root?.servidor && <p className="error-campo" role="alert">{errors.root.servidor.message}</p>}
+            <button type="submit" className={`boton-primario ${styles.enviar}`} disabled={isSubmitting}>
+              {isSubmitting ? registro ? "Registrando…" : "Ingresando…" : registro ? "Registrarme" : "Ingresar"}
+            </button>
+            {isSubmitting && <p role="status" className={styles.procesando}>Procesando solicitud…</p>}
+          </form>
+          <p className={styles.nota}>Por seguridad, el token de sesión se conserva únicamente en memoria mientras la pestaña permanece abierta.</p>
+        </>
+      )}
     </section>
   );
 }
