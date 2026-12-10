@@ -1,9 +1,9 @@
 import { FormularioAcceso } from "../../components/FormularioAcceso";
-import styles from "../../components/FormularioAcceso.module.css";
 
 export default function Ingresar() {
   return (
-    <main className={styles.pagina}>
+    <main className="pagina">
+      <h1>Ingresar</h1>
       <FormularioAcceso />
     </main>
   );
