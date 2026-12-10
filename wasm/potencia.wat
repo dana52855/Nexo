@@ -16,3 +16,5 @@
     f64.div
   )
 )
+
+;; Define el módulo WebAssembly que calcula la media de las estadísticas de potencia.

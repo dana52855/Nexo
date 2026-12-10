@@ -44,3 +44,5 @@ export function TarjetaHeroe({ heroe, seleccionada = false, equipoCompleto = fal
     </li>
   );
 }
+
+// Muestra una tarjeta con los datos del héroe y las acciones disponibles para consultar su expediente o reclutarlo.

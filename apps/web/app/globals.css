@@ -9,3 +9,5 @@
   --nexo-fuente-texto: var(--fuente-dm-sans), system-ui, sans-serif;
   --nexo-fuente-titulo: var(--fuente-space-grotesk), system-ui, sans-serif;
 }
+
+/* Importa y aplica los estilos globales compartidos de la aplicación. */

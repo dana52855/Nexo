@@ -263,3 +263,5 @@ body > header { border-bottom: 2px solid var(--color-borde); }
 .panel-operaciones .panel-requisitos li[data-cumple="true"] { color: var(--color-acento); }
 .panel-operaciones .panel-estado-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .panel-operaciones .panel-despliegue { margin: var(--espacio-4) 0 var(--espacio-2); font-size: .62rem; }
+
+/* Define el diseño visual de las páginas, su distribución y sus adaptaciones a diferentes tamaños de pantalla. */

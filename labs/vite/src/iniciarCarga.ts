@@ -37,3 +37,5 @@ export function iniciarCarga<T>(
 
   return { cancelar, limpiar, terminada };
 }
+
+// Gestiona el inicio de la consulta del catálogo y sus estados de carga.

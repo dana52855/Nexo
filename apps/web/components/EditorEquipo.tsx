@@ -102,3 +102,5 @@ export function EditorEquipo({ inicial, integrantesExternos, onGuardar, onCancel
     </form>
   );
 }
+
+// Muestra un formulario para crear o editar equipos, valida sus datos y permite guardar los cambios.

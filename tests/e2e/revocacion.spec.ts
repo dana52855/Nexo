@@ -19,3 +19,5 @@ test("API real: logout revoca el token para consultar equipos", async () => {
     if (!cerrada) await cerrarSesion(sesion.token).catch(() => {});
   }
 });
+
+// Comprueba desde el navegador el comportamiento ante una sesión revocada.

@@ -49,3 +49,5 @@ test("rest suma 20 + 30 + 40 y admite un array expandido", () => {
 test("rest sin argumentos devuelve cero", () => {
   assert.equal(sumarCreditos(), 0);
 });
+
+// Comprueba las reglas para reclutar héroes y calcular créditos.

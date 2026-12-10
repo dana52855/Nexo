@@ -54,3 +54,5 @@ export async function obtenerCatalogoCompleto(renovar = false) {
   }
   return { count: datos.count, next: null, previous: null, results: resultados };
 }
+
+// Obtiene, pagina y actualiza los datos públicos del catálogo de héroes.

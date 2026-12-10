@@ -24,3 +24,5 @@ export function revisarEntrega(
   });
   return { lista: faltantes.length === 0, faltantes };
 }
+
+// Comprueba que los 29 pasos de la entrega tengan una evidencia única y completa e identifica los faltantes.

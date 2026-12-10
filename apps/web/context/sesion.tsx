@@ -94,3 +94,5 @@ export function useSesion() {
   if (!valor) throw new Error("useSesion se usa dentro de <SesionProveedor>.");
   return valor;
 }
+
+// Administra el estado global de la sesión, su verificación y los errores de autenticación.

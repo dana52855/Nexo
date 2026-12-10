@@ -75,3 +75,5 @@ export function FormularioAcceso() {
     </section>
   );
 }
+
+// Permite ingresar las credenciales del usuario, iniciar sesión mediante la API y controlar la validación, la carga y los errores.

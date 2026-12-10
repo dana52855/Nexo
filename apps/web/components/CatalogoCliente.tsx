@@ -82,3 +82,5 @@ export function CatalogoCliente({ heroes, ids = [], onReclutar, presupuestoDispo
     </section>
   );
 }
+
+// Muestra los héroes del catálogo y permite buscarlos, filtrarlos y seleccionarlos para el equipo.

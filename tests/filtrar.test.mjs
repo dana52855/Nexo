@@ -30,3 +30,5 @@ test("no modifica la lista original y acepta un catálogo vacío", () => {
   assert.deepEqual(heroes, original);
   assert.deepEqual(filtrarHeroes([], "Bruma"), []);
 });
+
+// Comprueba el filtrado de héroes según los criterios de búsqueda.

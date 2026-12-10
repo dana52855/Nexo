@@ -17,3 +17,5 @@ export function TarjetaHeroe({ heroe }: Props) {
     </Pendiente>
   );
 }
+
+// Contiene la plantilla de una tarjeta para mostrar los datos de un héroe.

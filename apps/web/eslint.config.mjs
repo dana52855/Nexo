@@ -7,3 +7,5 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
+
+// Configura las reglas de ESLint para revisar el código de la aplicación Next.js.

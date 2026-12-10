@@ -20,3 +20,5 @@ export function Pendiente({ pasos, titulo, children }: Props) {
     </div>
   );
 }
+
+// Muestra un aviso reutilizable para las funcionalidades que todavía están pendientes de implementar.

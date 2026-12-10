@@ -83,3 +83,5 @@ export async function actualizarAsignacion(token: string, id: number, cambios: R
 export async function eliminarAsignacion(token: string, id: number) {
   return solicitar(token, `/asignaciones/${id}`, "DELETE");
 }
+
+// Centraliza las solicitudes de operaciones privadas de equipos y misiones mediante la API.

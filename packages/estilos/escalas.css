@@ -43,3 +43,5 @@
   --duracion-lenta: 450ms;
   --curva-nexo: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Define las escalas de diseño reutilizables en los estilos del proyecto. */

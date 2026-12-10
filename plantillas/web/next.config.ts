@@ -8,3 +8,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Configura las opciones de Next.js para la plantilla web.

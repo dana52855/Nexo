@@ -14,3 +14,5 @@ test.each(archivos)("node:test: %s", archivo => {
   if (resultado.error) throw resultado.error;
   expect(resultado.status, resultado.stdout + "\n" + resultado.stderr).toBe(0);
 }, 30000);
+
+// Integra las pruebas existentes en el flujo de ejecución de Vitest.

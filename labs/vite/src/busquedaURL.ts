@@ -8,3 +8,5 @@ export function escribirBusqueda(url: string, texto: string): string {
   else destino.searchParams.set("q", texto);
   return destino.href;
 }
+
+// Gestiona la conversión de la búsqueda del catálogo a parámetros de la URL.

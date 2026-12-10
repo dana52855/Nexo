@@ -37,3 +37,5 @@ export function cumpleAA(
 ): boolean {
   return razonContraste(texto, fondo) >= (grande ? 3 : 4.5);
 }
+
+// Calcula el contraste entre colores para comprobar su accesibilidad visual.

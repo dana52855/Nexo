@@ -33,3 +33,5 @@ export async function publicarMision(token: string, datos: DatosMision): Promise
   }
   return respuesta.status === 204 ? undefined : respuesta.json();
 }
+
+// Define las reglas de validación y preparación de los datos del formulario de misiones.

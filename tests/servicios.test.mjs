@@ -58,3 +58,5 @@ test("conserva error.mensaje anidado de la API en los tres métodos", async (t) 
     await assert.rejects(invocar(), error => error instanceof Error && error.status === 403 && error.message === mensaje);
   }
 });
+
+// Comprueba las solicitudes a los servicios HTTP y el tratamiento de sus respuestas.

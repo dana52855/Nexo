@@ -8,3 +8,5 @@ test("una persona sin sesión no puede abrir Mis equipos", async ({ page }) => {
   await expect(page.getByRole("button", { name: /^ingresar$/i })).toBeVisible();
   await expect(page.getByRole("button", { name: /guardar equipo|eliminar equipo/i })).toHaveCount(0);
 });
+
+// Comprueba desde el navegador las restricciones de acceso a las vistas protegidas.

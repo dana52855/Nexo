@@ -54,3 +54,5 @@ test("potencia y presupuesto derivados usan la misma fórmula en ambos paneles",
   assert.equal(potenciaDe([25, 30]), 50);
   assert.equal(disponibleDe([25, 30]), 45);
 });
+
+// Comprueba mediante pruebas automatizadas las reglas de presupuesto del laboratorio.

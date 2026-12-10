@@ -35,3 +35,5 @@ test("medición incluye carga y comprueba paridad", async t => {
   assert.equal(resultado.paridad,true);
   assert.ok(resultado.totalMs >= resultado.cargaMs);
 });
+
+// Comprueba el cálculo de potencia mediante WebAssembly y su alternativa en JavaScript.

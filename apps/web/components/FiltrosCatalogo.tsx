@@ -11,3 +11,5 @@ export function FiltrosCatalogo() {
     </Pendiente>
   );
 }
+
+// Muestra un componente provisional que indica cómo implementar los filtros del catálogo mediante parámetros de la URL.

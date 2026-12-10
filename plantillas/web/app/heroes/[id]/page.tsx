@@ -20,3 +20,5 @@ export default async function ExpedienteHeroe({ params }: Props) {
     </main>
   );
 }
+
+// Contiene la plantilla de la página del expediente de un héroe.

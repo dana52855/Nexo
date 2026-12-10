@@ -63,3 +63,5 @@ export function FiltrosCatalogo({ filtros, rolesDisponibles, onFiltros }: {
           </Formulario>
   );
 }
+
+// Muestra los controles para buscar y filtrar los héroes del catálogo.

@@ -40,3 +40,5 @@ test("FormData rechaza campos ausentes, repetidos o archivos", () => {
   datos.set("rol", new Blob(["Defensa"]), "rol.txt");
   assert.throws(() => leerFormularioFiltros(datos), /texto/);
 });
+
+// Comprueba el tratamiento y validación de los formatos de intercambio de datos.

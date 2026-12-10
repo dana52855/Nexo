@@ -42,3 +42,5 @@ export default function EditorMision({ mision, onCambiar }: EditorMisionProps) {
     </fieldset>
   );
 }
+
+// Muestra los controles para editar la información de una misión.

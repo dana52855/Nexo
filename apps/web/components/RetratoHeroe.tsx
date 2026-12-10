@@ -41,3 +41,5 @@ export function RetratoHeroe({ heroe, cuerpoCompleto = false }: { heroe: Heroe; 
     </div>
   );
 }
+
+// Muestra el retrato de un héroe utilizando los recursos gráficos disponibles y sus datos de identificación.

@@ -33,3 +33,5 @@ export function resolverEquipo(ids: number[], heroes: Heroe[]) {
   }
   return { equipo, faltantes };
 }
+
+// Contiene las utilidades para guardar y recuperar la selección del equipo.

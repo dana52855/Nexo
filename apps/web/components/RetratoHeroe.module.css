@@ -16,3 +16,5 @@
 }
 
 .cuerpoCompleto { position: relative; aspect-ratio: 3 / 4; overflow: hidden; width: auto; height: 100%; max-width: 100%; max-height: 300px; margin: 0 auto; }
+
+/* Define los estilos del contenedor y la presentación de los retratos de héroes. */

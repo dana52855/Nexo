@@ -38,3 +38,5 @@ export async function medirPotencia(url: string, equipo: Estadisticas[], repetic
   return { tipo: motor.tipo, motivo: motor.motivo, repeticiones, cargaMs, jsMs: js.ms,
     calculoMs: alternativo.ms, totalMs: cargaMs + alternativo.ms, paridad: js.control === alternativo.control };
 }
+
+// Integra el módulo WebAssembly para calcular la potencia del equipo con una alternativa en JavaScript.

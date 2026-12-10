@@ -33,3 +33,5 @@ export function useEquipo() {
   if (!valor) throw new Error("useEquipo se usa dentro de <EquipoProveedor>.");
   return valor;
 }
+
+// Define el contexto de React para compartir el estado del equipo en la plantilla.

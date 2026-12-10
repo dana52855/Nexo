@@ -20,3 +20,5 @@ test("admite filtros vacíos y conserva sus claves", () => {
   assert.equal(serializarFiltros("", ""), "nombre=&rol=");
   assert.equal(new URLSearchParams(serializarFiltros("", "Defensa")).get("nombre"), "");
 });
+
+// Comprueba la serialización de los filtros como parámetros de URL.

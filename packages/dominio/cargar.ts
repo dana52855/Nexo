@@ -7,3 +7,5 @@ export async function cargarJSON<T>(url: string, signal?: AbortSignal): Promise<
 
   return response.json();
 }
+
+// Carga los datos desde una fuente remota y gestiona la respuesta HTTP.

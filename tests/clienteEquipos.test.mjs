@@ -62,3 +62,5 @@ test("consulta, reemplazo y actualización también validan respuestas", async t
   datos = { ...equipo, roles: [42] };
   for (const invocar of llamadas) await assert.rejects(invocar(), e => clasificarFalloEquipo(e).tipo === "formato");
 });
+
+// Comprueba las operaciones tipadas de equipos y la validación de sus respuestas.

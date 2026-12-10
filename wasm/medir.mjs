@@ -13,3 +13,5 @@ try {
   console.log("Node", process.version, "bytes", bytes.length);
   for (let i = 0; i < 5; i++) console.log(JSON.stringify(await medirPotencia(url,equipo,100000)));
 } finally { server.close(); }
+
+// Compara las mediciones de rendimiento del cálculo de potencia.

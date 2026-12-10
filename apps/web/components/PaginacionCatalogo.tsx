@@ -24,3 +24,5 @@ export function PaginacionCatalogo({ pagina, anterior, siguiente }: {
     </nav>
   );
 }
+
+// Muestra los controles para navegar entre las páginas del catálogo.

@@ -24,3 +24,5 @@ test("acepta espacios externos y no muta la entrada", () => {
   assert.equal(revisarEntrega(datos).lista, true);
   assert.equal(datos[0].ruta, "  archivo.ts  ");
 });
+
+// Comprueba la detección de evidencias faltantes o incorrectas en la entrega.

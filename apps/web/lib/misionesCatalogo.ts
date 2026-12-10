@@ -26,3 +26,5 @@ export const esquemaMisiones = z.object({
 
 
 export type MisionCampana = z.infer<typeof esquemaMisiones>["misiones"][number];
+
+// Define el esquema de validación de las misiones disponibles en el catálogo.

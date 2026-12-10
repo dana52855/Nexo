@@ -38,3 +38,5 @@ export function EstadoCatalogo(props: EstadoCatalogoProps) {
     </ul>
   );
 }
+
+// Representa los estados de carga, error y disponibilidad del catálogo.

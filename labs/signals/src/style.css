@@ -13,3 +13,5 @@ button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
 li { margin: .5rem 0; } li button { margin-left: .5rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Define el diseño visual del laboratorio de señales. */

@@ -14,3 +14,5 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });
+
+// Configura el entorno de las pruebas de navegador con Playwright.

@@ -57,3 +57,5 @@ test("conserva los mensajes de validación por campo reconocidos", () => {
   const error = Object.assign(new Error("Datos incorrectos"), { detalles: { nombre: ["Nombre ocupado"], integrantes: { mensaje: "ID no válido" }, otro: 42 } });
   assert.deepEqual({ ...erroresPorCampo(error) }, { nombre: "Nombre ocupado", integrantes: "ID no válido" });
 });
+
+// Comprueba las reglas de validación y lectura de los datos del formulario.

@@ -11,3 +11,5 @@ export function FiltrosCatalogo() {
     </Pendiente>
   );
 }
+
+// Muestra un aviso con las indicaciones para implementar los filtros del catálogo.

@@ -17,3 +17,5 @@ export function crearPresupuesto(limite: number) {
 
   return { costes, disponible, añadir, retirar };
 }
+
+// Contiene la lógica de presupuesto utilizada en el laboratorio de señales.

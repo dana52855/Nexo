@@ -43,3 +43,5 @@ export function CatalogoPagina({ inicial }: { inicial: PaginaCatalogo }) {
     </>
   );
 }
+
+// Gestiona los datos del catálogo en el cliente y permite actualizarlos desde el servidor, conservando la información anterior si ocurre un error.

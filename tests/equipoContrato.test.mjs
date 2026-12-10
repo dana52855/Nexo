@@ -26,3 +26,5 @@ for (const [nombre, reducer] of defectos) {
     assert.equal(probarReducer(reducer), false);
   });
 }
+
+// Ejecuta pruebas del contrato de comportamiento del equipo.

@@ -41,3 +41,5 @@ test("roles contiene solo strings", () => {
 test("resultado inválido exacto sin coerción", () => {
   assert.deepEqual(interpretarEquipo({ ...equipo, id: "83" }), { ok: false, error: "Respuesta inválida" });
 });
+
+// Comprueba la interpretación y validación de las respuestas de equipos.

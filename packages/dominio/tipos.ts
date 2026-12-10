@@ -18,3 +18,5 @@ export type Mision = {
   objetivo: number;
   rolesRequeridos: string[];
 };
+
+// Define los tipos de datos compartidos por la lógica de dominio.

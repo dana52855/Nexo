@@ -11,3 +11,5 @@ export function Proveedores({ children }: { children: ReactNode }) {
     </SesionProveedor>
   );
 }
+
+// Agrupa los proveedores de contexto de sesión y equipo para compartir su estado en toda la aplicación.

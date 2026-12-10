@@ -47,3 +47,5 @@ test("lista muestra nombres recibidos y selecciona IDs reales sin mutar props", 
   lista.forEach(boton => boton.props.onClick());
   assert.deepEqual(recibidos, [37, 92]);
 });
+
+// Comprueba los estados de la consulta del catálogo y su representación.

@@ -65,3 +65,5 @@ export function PanelEquipo({ misionId, mision, heroes }: { misionId: number; mi
     </aside>
   );
 }
+
+// Muestra los héroes seleccionados y el resumen del equipo, permitiendo gestionar sus integrantes y consultar sus condiciones.

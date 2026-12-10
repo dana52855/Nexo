@@ -17,3 +17,5 @@ export function resumirEquipo(equipo: Heroe[]) {
 
   return { coste, potencia, roles };
 }
+
+// Calcula un resumen de los atributos y el coste de los héroes seleccionados.

@@ -29,3 +29,5 @@ export function PanelEquipo({ misionId }: Props) {
     </aside>
   );
 }
+
+// Contiene la plantilla del panel de selección y resumen del equipo.

@@ -166,3 +166,5 @@ export function Catalogo({ url, filtros, onFiltros, rolesRequeridos, onRequisito
     </div>
   );
 }
+
+// Muestra y gestiona el catálogo de héroes del laboratorio, incluyendo la consulta y los filtros.

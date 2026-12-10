@@ -97,3 +97,5 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
         run: vercel deploy --prebuilt --prod --skip-domain
+
+# Define el flujo de integración continua que verifica el proyecto mediante GitHub Actions.

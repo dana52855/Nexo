@@ -99,3 +99,5 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
     await expect(page.getByRole("link", { name: textos.ingresar })).toBeVisible();
   });
 });
+
+// Comprueba desde el navegador el recorrido de uso de la aplicación.

@@ -70,3 +70,5 @@ test("descarta una respuesta tardía aunque la operación ignore la señal", asy
   await carga.terminada;
   assert.deepEqual(estados, [{ estado: "cargando" }]);
 });
+
+// Comprueba el inicio de la carga del catálogo y el manejo de las respuestas.

@@ -28,3 +28,5 @@ export function useEquipo() {
   if (!valor) throw new Error("useEquipo se usa dentro de <EquipoProveedor>.");
   return valor;
 }
+
+// Comparte el estado de los héroes seleccionados y las acciones del equipo mediante el contexto de React.

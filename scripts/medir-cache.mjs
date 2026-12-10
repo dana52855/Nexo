@@ -34,3 +34,5 @@ try {
     console.log(JSON.stringify({ ronda, antes, despues }));
   }
 } finally { await new Promise(resolve => servidor.close(resolve)); }
+
+// Mide el comportamiento de la caché del catálogo.

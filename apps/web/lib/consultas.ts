@@ -86,3 +86,5 @@ export async function asignarEquipo(
 
   return data.asignarEquipo;
 }
+
+// Centraliza las consultas y solicitudes a la API relacionadas con los recursos de Nexo.

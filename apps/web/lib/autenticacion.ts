@@ -53,3 +53,5 @@ export async function cerrarSesion(token: string): Promise<void> {
     headers: { Authorization: `Bearer ${token}` },
   });
 }
+
+// Gestiona las solicitudes de autenticación y los datos de sesión del usuario mediante la API.

@@ -20,3 +20,5 @@ export function prepararSeleccion(texto: string, disponibles: readonly number[])
   if (faltantes.length) return { ok: false, error: `IDs no disponibles: ${faltantes.join(", ")}.` };
   return { ok: true, ids, descartados: valor.length - ids.length };
 }
+
+// Valida los datos de una selección de héroes importada antes de incorporarla al equipo.

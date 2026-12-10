@@ -52,3 +52,5 @@ test("rechaza JSON mal formado", async t => {
   t.mock.method(globalThis, "fetch", async () => new Response("no es JSON"));
   await assert.rejects(cargarJSON(url), SyntaxError);
 });
+
+// Comprueba la carga de datos JSON y el manejo de errores.

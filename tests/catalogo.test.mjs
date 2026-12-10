@@ -56,3 +56,5 @@ test("esObjeto descarta valores primitivos y null", () => {
   assert.equal(esObjeto("texto"), false);
   assert.equal(esObjeto({ heroes: [] }), true);
 });
+
+// Comprueba la validación de la estructura y los datos del catálogo.

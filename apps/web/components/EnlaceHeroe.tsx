@@ -11,3 +11,5 @@ export function rutaHeroe(id: number): string {
 export function EnlaceHeroe({ heroe }: { heroe: { id: number; nombre: string } }) {
   return <a href={rutaHeroe(heroe.id)}>{heroe.nombre}</a>;
 }
+
+// Construye la ruta del expediente de un héroe y muestra un enlace para acceder a ella.

@@ -55,3 +55,5 @@ export function ImportarSeleccion({ disponibles }: { disponibles: readonly numbe
     </details>
   );
 }
+
+// Permite importar una selección de héroes al equipo y comunica el resultado de la operación.

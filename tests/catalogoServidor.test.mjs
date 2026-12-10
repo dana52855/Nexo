@@ -44,3 +44,5 @@ test("propaga JSON mal formado", async (t) => {
   t.mock.method(globalThis, "fetch", async () => new Response("no es JSON"));
   await assert.rejects(cargarCatalogoServidor(api), SyntaxError);
 });
+
+// Comprueba la consulta del catálogo desde el servidor.
