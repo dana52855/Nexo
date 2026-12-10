@@ -145,3 +145,5 @@ function Laboratorio() {
     </main>
   );
 }
+
+// Organiza la interfaz principal del laboratorio de Nexo con React y Vite.

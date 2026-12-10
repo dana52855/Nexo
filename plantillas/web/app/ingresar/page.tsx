@@ -13,3 +13,5 @@ export default function Ingresar() {
     </main>
   );
 }
+
+// Contiene la plantilla de la página de acceso de usuarios.

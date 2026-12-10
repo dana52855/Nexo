@@ -15,3 +15,5 @@ export default function Coordinacion() {
     </main>
   );
 }
+
+// Contiene la plantilla de la vista de coordinación de misiones.

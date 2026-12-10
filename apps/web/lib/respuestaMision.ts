@@ -35,3 +35,5 @@ export function interpretarAsignaciones(valor: unknown): Asignacion[] {
   if (!Array.isArray(valor)) throw new Error("Lista de asignaciones inválida.");
   return Array.from(valor, interpretarAsignacion);
 }
+
+// Valida e interpreta las respuestas de la API relacionadas con misiones y asignaciones.

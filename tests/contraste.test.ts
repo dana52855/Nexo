@@ -63,3 +63,5 @@ describe("paleta real de NEXO", () => {
     }
   });
 });
+
+// Comprueba los cálculos de contraste y los criterios de accesibilidad de colores.

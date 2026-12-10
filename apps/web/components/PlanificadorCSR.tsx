@@ -12,3 +12,5 @@ const Planificador = dynamic(() => import("./Planificador"), {
 export function PlanificadorCSR({ heroes, mision }: { heroes: Heroe[]; mision?: MisionCampana }) {
   return <Planificador heroes={heroes} mision={mision} />;
 }
+
+// Carga el planificador dinámicamente en el cliente para evitar su renderizado inicial en el servidor.

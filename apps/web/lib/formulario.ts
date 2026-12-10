@@ -19,3 +19,5 @@ export function leerFormulario(form: FormData) {
   };
   return equipoSchema.safeParse(datos);
 }
+
+// Contiene reglas y utilidades para validar los datos de formularios.

@@ -12,3 +12,5 @@ export function normalizarIds(valor: unknown): number[] {
 
   return [...new Set(ids)];
 }
+
+// Normaliza los identificadores de los héroes de una selección.

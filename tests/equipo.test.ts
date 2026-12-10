@@ -28,3 +28,5 @@ describe("reglas del equipo", () => {
     expect(probarReducer((estado, accion) => equipoReducer(estado, accion as Accion))).toBe(true);
   });
 });
+
+// Comprueba las reglas y operaciones de formación de equipos.

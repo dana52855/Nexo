@@ -16,3 +16,5 @@ export default function MisEquipos() {
     </main>
   );
 }
+
+// Contiene la plantilla de la sección de equipos guardados.

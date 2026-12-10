@@ -28,3 +28,5 @@ export default function Campana() {
     </main>
   );
 }
+
+// Contiene la plantilla de la página inicial de la campaña.

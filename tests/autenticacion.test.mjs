@@ -62,3 +62,5 @@ test("revocación simulada: token permite equipos antes y recibe 401 después", 
   await cerrarSesion(actual.token);
   await assert.rejects(listarEquipos(actual.token), e => e.status === 401 && e.message === "Token inválido");
 });
+
+// Comprueba el funcionamiento de las operaciones de autenticación y sesión.

@@ -76,3 +76,5 @@ test("JSON exitoso mal formado rechaza", async t => {
   t.mock.method(globalThis, "fetch", async () => new Response("no JSON"));
   for (const llamar of invocar) await assert.rejects(llamar(), SyntaxError);
 });
+
+// Comprueba las consultas de misiones y las solicitudes de asignación de equipos.

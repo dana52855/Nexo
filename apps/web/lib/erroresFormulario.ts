@@ -15,3 +15,5 @@ export function erroresPorCampo(error: unknown): Record<string, string> {
   }
   return campos;
 }
+
+// Adapta los errores recibidos a mensajes que pueden mostrarse en los campos de los formularios.

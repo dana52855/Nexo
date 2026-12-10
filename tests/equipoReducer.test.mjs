@@ -36,3 +36,5 @@ test("vacía el equipo sin mutarlo", () => {
   assert.deepEqual(equipoReducer(original, { tipo: "vaciar" }), []);
   assert.deepEqual(original, [1, 2]);
 });
+
+// Comprueba las acciones que modifican el estado del equipo.

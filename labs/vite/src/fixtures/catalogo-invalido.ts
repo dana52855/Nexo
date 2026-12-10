@@ -16,3 +16,5 @@ export const catalogoValido = {
 export const catalogoInvalido = {
   heroes: [{ ...catalogoValido.heroes[0], coste: "100" }],
 };
+
+// Proporciona ejemplos de catálogos válidos e inválidos para comprobar la validación.

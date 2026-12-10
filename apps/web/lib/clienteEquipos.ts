@@ -57,3 +57,5 @@ export async function actualizarEquipoTipado(token: string, id: number, cambios:
 }
 
 export { esEquipo };
+
+// Gestiona las consultas y operaciones sobre los equipos guardados y valida las respuestas de la API.

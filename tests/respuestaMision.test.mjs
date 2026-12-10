@@ -28,3 +28,5 @@ test("rechaza IDs inválidos y una lista que contiene una asignación incorrecta
   assert.throws(() => interpretarAsignaciones([asignacion, null]), /inválida/);
   assert.throws(() => interpretarAsignaciones({ results: [asignacion] }), /inválida/);
 });
+
+// Comprueba la interpretación de misiones y asignaciones recibidas desde la API.

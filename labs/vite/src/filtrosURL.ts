@@ -26,3 +26,5 @@ export function leerFormularioFiltros(datos: FormData): Filtros {
   }
   return { nombre: nombre[0], rol: rol[0] };
 }
+
+// Convierte los filtros del catálogo entre su representación en la URL y los valores de la aplicación.

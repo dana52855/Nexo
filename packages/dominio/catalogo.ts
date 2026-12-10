@@ -46,3 +46,5 @@ export function validarCatalogo(valor: unknown): EstadoCarga<Heroe[]> {
 
   return { estado: "listo", datos: resultado.data.heroes };
 }
+
+// Define los esquemas y tipos del catálogo de héroes para validar la información recibida.

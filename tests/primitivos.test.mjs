@@ -30,3 +30,5 @@ test("dos familias tipográficas con respaldo", () => {
   assert.equal(tokens.get("--nexo-fuente-texto"), '"DM Sans", system-ui, sans-serif');
   assert.equal(tokens.get("--nexo-fuente-titulo"), '"Space Grotesk", system-ui, sans-serif');
 });
+
+// Comprueba los valores y la estructura de los tokens primitivos de diseño.

@@ -65,3 +65,5 @@ export function FormularioEquipo({ onGuardado }: { onGuardado?: () => void } = {
     </section>
   );
 }
+
+// Permite guardar un equipo de héroes mediante un formulario y comunica el resultado de la operación.

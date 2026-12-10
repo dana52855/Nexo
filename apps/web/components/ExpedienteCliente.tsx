@@ -60,3 +60,5 @@ export function ExpedienteCliente({ heroe }: { heroe: Heroe & { descripcion?: st
     </main>
   );
 }
+
+// Muestra la información, las características y el retrato de un héroe en su expediente.

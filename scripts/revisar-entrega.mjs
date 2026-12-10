@@ -9,3 +9,5 @@ const evidencias = texto.split("\n").filter(linea => /^\|\s*\d+\s*\|/.test(linea
 const resultado = revisarEntrega(evidencias);
 console.log(JSON.stringify(resultado, null, 2));
 if (!resultado.lista) process.exitCode = 1;
+
+// Comprueba las evidencias y los pasos requeridos para la entrega.

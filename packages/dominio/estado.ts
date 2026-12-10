@@ -6,3 +6,5 @@ export type EstadoCarga<T> =
 export function esObjeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null;
 }
+
+// Define los tipos de estado utilizados al cargar datos.

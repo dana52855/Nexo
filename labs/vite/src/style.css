@@ -52,3 +52,5 @@ details select { width: min(100%,24rem); }
 @media (prefers-reduced-motion: reduce) {
   article, article:hover { transform: none; }
 }
+
+/* Define los estilos de las pantallas y componentes del laboratorio Vite. */

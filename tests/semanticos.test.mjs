@@ -58,3 +58,5 @@ test("todas las declaraciones usan var() de primitivos existentes", () => {
     }
   }
 });
+
+// Comprueba la definición y el uso de los tokens semánticos de diseño.

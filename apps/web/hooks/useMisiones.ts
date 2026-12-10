@@ -39,3 +39,5 @@ export function useMisiones(publicas: MisionCampana[]) {
   const actual = token && consulta?.token === token && consulta.intento === intento ? consulta : null;
   return { misiones: actual?.misiones ?? publicas, cargando: Boolean(token && !actual), error: actual?.error, reintentar: () => setIntento(n => n + 1), autenticado: Boolean(token) };
 }
+
+// Consulta las misiones del usuario autenticado y utiliza las públicas cuando no hay datos privados, controlando la carga y los errores.

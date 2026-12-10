@@ -7,3 +7,5 @@ import "../../../packages/estilos/base.css";
 import { App } from "./App";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><App /></React.StrictMode>);
+
+// Es el punto de entrada que monta la aplicación React de Vite.

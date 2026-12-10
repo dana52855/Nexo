@@ -26,3 +26,5 @@ test("conserva los dos campos explícitos sin modificar la entrada", () => {
   assert.deepEqual(etiquetaMision(mision), { nombre: "Exploración", presupuesto: 120 });
   assert.deepEqual(etiquetaMision(mision), mision);
 });
+
+// Comprueba los valores de la etiqueta de misión, incluidos sus valores predeterminados.

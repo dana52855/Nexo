@@ -34,3 +34,5 @@ export function probarReducer(
     return false;
   }
 }
+
+// Define comprobaciones del contrato de comportamiento del equipo.

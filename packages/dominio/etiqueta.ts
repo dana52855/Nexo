@@ -6,3 +6,5 @@ export function etiquetaMision(mision?: { nombre?: string | null; presupuesto?: 
     presupuesto: presupuesto ?? 100,
   };
 }
+
+// Devuelve el nombre y presupuesto de una misión, utilizando valores predeterminados cuando no están disponibles.

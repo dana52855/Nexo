@@ -88,3 +88,5 @@ test("excepción síncrona también rechaza y permite reintentar", async () => {
   await assert.rejects(cache.obtener(), /fallo/);
   assert.equal(await cache.obtener(), 3);
 });
+
+// Comprueba la reutilización, actualización y comportamiento de la caché del catálogo.

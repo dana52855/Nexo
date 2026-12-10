@@ -53,3 +53,5 @@ export default function Planificador({ heroes, mision }: { heroes: Heroe[]; misi
     </section>
   );
 }
+
+// Permite planificar un equipo de héroes y comprobar si cumple los requisitos de la misión.

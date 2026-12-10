@@ -23,3 +23,5 @@
 .estado:empty { display: none; }
 @media (max-width: 800px) { .expediente { grid-template-columns: 1fr; gap: var(--espacio-5); padding: var(--espacio-5); } .figura { height: 20rem; } }
 @media (max-width: 400px) { .metricas { grid-template-columns: 1fr; } .expediente { padding: var(--espacio-3); } }
+
+/* Define el diseño visual del expediente del héroe. */

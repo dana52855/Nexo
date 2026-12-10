@@ -44,3 +44,5 @@ test("importación rechaza exceso de integrantes y héroes inexistentes", () => 
   assert.equal(prepararSeleccion("[1,2,3,4,5]", [1,2,3,4,5]).ok, false);
   assert.deepEqual(prepararSeleccion("[2,9]", [2]), { ok: false, error: "IDs no disponibles: 9." });
 });
+
+// Comprueba la normalización de los identificadores de héroes.

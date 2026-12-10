@@ -6,3 +6,5 @@ export const filtrarHeroes = (heroes: Heroe[], texto: string): Heroe[] => {
     heroe.nombre.toLocaleLowerCase().includes(busqueda)
   );
 };
+
+// Filtra los héroes del catálogo según los criterios indicados.

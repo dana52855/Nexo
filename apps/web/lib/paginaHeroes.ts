@@ -12,3 +12,5 @@ export function interpretarPaginaHeroes(datos: unknown) {
   }
   return { count, next, previous, results: interpretarHeroes({ heroes: results }) };
 }
+
+// Define y valida la estructura de las páginas de héroes del catálogo.

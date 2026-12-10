@@ -56,3 +56,5 @@ export function DetalleMision({ misionId, token }: { misionId: number; token?: s
     </section>
   );
 }
+
+// Consulta y muestra los detalles de una misión mediante su identificador, gestionando la carga y los errores.

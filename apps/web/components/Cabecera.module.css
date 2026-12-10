@@ -137,3 +137,5 @@
 
 /* El contador acompaña el tamaño compacto de la navegación. */
 .cabecera nav .contador { width: 1.15rem; height: 1.15rem; font-size: var(--texto-xs); }
+
+/* Define los estilos de la cabecera, la navegación y los controles de sesión. */

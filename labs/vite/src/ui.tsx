@@ -41,3 +41,5 @@ export function Dialogo({ abierto, titulo, onCerrar, children }: {
     </dialog>
   );
 }
+
+// Proporciona componentes reutilizables para la interfaz del laboratorio.

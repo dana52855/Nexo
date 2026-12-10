@@ -55,3 +55,5 @@ test("catálogo mantiene selección y reclutamiento y usa clase global de botón
   const global = await leer("apps/web/app/componentes.css");
   assert.doesNotMatch(global, /\.lista-rendering|\.filtros-rendering|\.retrato-optimizado|\.gestor-recursos/);
 });
+
+// Comprueba que la tarjeta de héroe usa los tokens de diseño y los estilos correspondientes.

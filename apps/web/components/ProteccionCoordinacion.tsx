@@ -10,3 +10,5 @@ export function ProteccionCoordinacion({ children }: { children: ReactNode }) {
   if (sesion.usuario.rol !== "coordinador") return <p role="alert">Acceso denegado: esta sección requiere el rol coordinador.</p>;
   return <>{children}</>;
 }
+
+// Restringe la vista de coordinación a usuarios autenticados con el rol de coordinador.

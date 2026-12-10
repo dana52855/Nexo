@@ -19,3 +19,5 @@
 
 :global(.vista-formacion) .conteo > span { position: absolute; top: var(--espacio-6); right: var(--espacio-4); }
 @media(max-width:600px) { :global(.vista-formacion) .conteo > span { position: static; } }
+
+/* Define el diseño de la interfaz del catálogo de héroes. */

@@ -17,3 +17,5 @@ export default function Catalogo() {
     </main>
   );
 }
+
+// Contiene la plantilla de la página del catálogo de héroes.

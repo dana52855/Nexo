@@ -26,3 +26,5 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
+
+// Define la estructura compartida por las páginas de la plantilla.

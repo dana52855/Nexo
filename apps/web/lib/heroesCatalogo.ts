@@ -22,3 +22,5 @@ export function interpretarHeroes(datos: unknown) {
 export async function obtenerCatalogoValidado() {
   return interpretarHeroes(await cargarCatalogoServidor(apiCatalogo()));
 }
+
+// Obtiene e interpreta los datos de los héroes del catálogo, validando su estructura.

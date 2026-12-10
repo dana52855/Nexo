@@ -46,3 +46,5 @@ test("la búsqueda en URL se conserva y respeta otros parámetros y hash", () =>
   assert.equal(escribirBusqueda(destino, ""), url);
   assert.equal(leerBusqueda(url), "");
 });
+
+// Comprueba el estado global del equipo y su disponibilidad a través de los componentes.

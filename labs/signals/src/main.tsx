@@ -115,3 +115,5 @@ function App() {
 const root = document.getElementById("root");
 if (!root) throw new Error("No existe el contenedor root.");
 createRoot(root).render(<App />);
+
+// Muestra el laboratorio de señales de React y conecta sus controles con el estado y las mediciones.

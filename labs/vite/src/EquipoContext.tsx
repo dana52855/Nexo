@@ -46,3 +46,5 @@ export function useEquipo() {
   if (contexto === null) throw new Error("useEquipo requiere EquipoProvider");
   return contexto;
 }
+
+// Comparte el estado del equipo y las acciones para modificarlo mediante el contexto de React.

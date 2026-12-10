@@ -82,3 +82,5 @@ export function FormularioMision({ roles }: { roles: string[] }) {
     </form>
   );
 }
+
+// Permite publicar una misión mediante un formulario que valida sus requisitos y envía los datos a la API.

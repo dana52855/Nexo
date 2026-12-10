@@ -9,3 +9,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Configura opciones de Next.js para la aplicación web.

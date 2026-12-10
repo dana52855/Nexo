@@ -27,3 +27,5 @@ export function crearCacheCatalogo<T>(
 
   return { obtener, invalidar };
 }
+
+// Gestiona la caché del catálogo para reutilizar los datos y evitar consultas innecesarias.

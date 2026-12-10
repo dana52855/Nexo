@@ -19,3 +19,5 @@ document.getElementById("reiniciar-mediciones")?.addEventListener("click", () =>
   for (const id of contadores.keys()) contadores.set(id, 0);
   mostrar();
 });
+
+// Registra las mediciones utilizadas para comparar el comportamiento del laboratorio de señales.

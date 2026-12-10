@@ -41,3 +41,5 @@ export function interpretarEquipo(valor: unknown):
   }
   return { ok: false, error: "Respuesta inválida" };
 }
+
+// Valida e interpreta las respuestas de la API relacionadas con los equipos.

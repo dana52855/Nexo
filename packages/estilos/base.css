@@ -82,3 +82,5 @@ h2 {
 *::after {
   box-sizing: border-box;
 }
+
+/* Define los estilos base compartidos por las interfaces del proyecto. */

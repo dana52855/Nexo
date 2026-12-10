@@ -50,3 +50,5 @@ test("valores confirmados por el comprobador docente", () => {
   assert.equal(tokens.get("--duracion-rapida"), "180ms");
   assert.equal(tokens.get("--duracion-lenta"), "450ms");
 });
+
+// Comprueba las escalas de diseño compartidas y sus valores.

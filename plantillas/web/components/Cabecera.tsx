@@ -49,3 +49,5 @@ export function Cabecera() {
     </header>
   );
 }
+
+// Define la cabecera y los enlaces de navegación de la plantilla.

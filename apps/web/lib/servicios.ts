@@ -38,3 +38,5 @@ export async function crearEquipo(token: string, datos: EntradaEquipo) {
     body: JSON.stringify(datos),
   });
 }
+
+// Centraliza el acceso a los servicios HTTP de Nexo y el manejo de sus respuestas.

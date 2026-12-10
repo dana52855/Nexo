@@ -295,3 +295,5 @@ export function GestionRecursos() {
     </div>
   );
 }
+
+// Permite consultar y administrar los equipos guardados y las asignaciones del usuario, gestionando las operaciones con la API y sus estados.

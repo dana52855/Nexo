@@ -35,3 +35,5 @@ export default async function Formacion({ params }: Props) {
     </main>
   );
 }
+
+// Contiene la plantilla de la vista de formación para una misión identificada por su ruta.

@@ -11,3 +11,5 @@ export async function cargarCatalogoServidor(api: string): Promise<unknown> {
 
   return respuesta.json();
 }
+
+// Centraliza la carga del catálogo desde el servidor.

@@ -13,3 +13,5 @@ export function reclutar(equipo: Heroe[], heroe: Heroe): Heroe[] {
 export function sumarCreditos(...costes: number[]): number {
   return costes.reduce((suma, coste) => suma + coste, 0);
 }
+
+// Aplica las reglas de reclutamiento al añadir héroes a un equipo.

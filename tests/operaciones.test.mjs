@@ -62,3 +62,5 @@ test("204 en cualquier operación no lee JSON", async t => {
   assert.equal(await ops.actualizarEquipo(token, 83, cambios), undefined);
   assert.equal(json.mock.callCount(), 0);
 });
+
+// Comprueba las solicitudes de operaciones sobre equipos y asignaciones.

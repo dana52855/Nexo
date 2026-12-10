@@ -8,3 +8,5 @@
 
 .acceso { max-width: 35rem; background: var(--color-superficie); border: 2px solid var(--color-borde); border-radius: var(--radio-lg); padding: var(--espacio-5); }
 .acceso p { margin: 0 0 var(--espacio-4); color: var(--color-texto-suave); line-height: 1.7; }
+
+/* Define los estilos de la sección de gestión de equipos y asignaciones. */

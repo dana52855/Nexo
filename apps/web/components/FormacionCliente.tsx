@@ -40,3 +40,5 @@ export function FormacionCliente({ misionId, publicas, heroes }: { misionId: num
     </main>
   );
 }
+
+// Organiza la vista de formación de equipos para una misión, conectando la información de la misión, los héroes y los componentes de planificación.

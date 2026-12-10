@@ -46,3 +46,5 @@ test("reset no se pierde si un comprobador plano sobrescribe selectores agrupado
     assert.equal(plano.get(nombre)["box-sizing"], "border-box");
   }
 });
+
+// Comprueba que los estilos base utilizan los tokens de diseño, el foco visible y las preferencias de movimiento reducido.

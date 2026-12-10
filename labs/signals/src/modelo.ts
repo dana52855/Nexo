@@ -20,3 +20,5 @@ export function potenciaDe(costes: number[]): number {
 export function disponibleDe(costes: number[]): number {
   return LIMITE - costes.reduce((total, coste) => total + coste, 0);
 }
+
+// Define el estado y los valores derivados del modelo de señales del laboratorio.

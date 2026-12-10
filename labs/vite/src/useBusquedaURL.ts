@@ -19,3 +19,5 @@ export function useBusquedaURL() {
 
   return { filtros, cambiarFiltros };
 }
+
+// Sincroniza la búsqueda del catálogo con la URL mediante un hook de React.

@@ -16,3 +16,5 @@ export function equipoReducer(estado: number[], accion: Accion): number[] {
       return estado;
   }
 }
+
+// Centraliza las acciones que modifican la selección de héroes del equipo.

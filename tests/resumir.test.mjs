@@ -34,3 +34,5 @@ test("no modifica el equipo original", () => {
   resumirEquipo(equipo);
   assert.deepEqual(equipo, copia);
 });
+
+// Comprueba los cálculos del resumen y la puntuación del equipo.

@@ -31,3 +31,5 @@ export function useSesion() {
   if (!valor) throw new Error("useSesion se usa dentro de <SesionProveedor>.");
   return valor;
 }
+
+// Define el contexto de React para compartir el estado de sesión en la plantilla.

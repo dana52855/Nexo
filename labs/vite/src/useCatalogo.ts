@@ -47,3 +47,5 @@ export function useCatalogo(url: string) {
 
   return { heroes, error, cargando, carga, reintentar, cancelarCarga };
 }
+
+// Gestiona la consulta y el estado del catálogo mediante un hook de React.

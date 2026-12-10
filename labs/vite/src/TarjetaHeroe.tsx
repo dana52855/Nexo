@@ -54,3 +54,5 @@ export function TarjetaHeroe({ heroe, onReclutar, reclutado = false, equipoCompl
     </article>
   );
 }
+
+// Muestra los datos y acciones de cada héroe del catálogo.

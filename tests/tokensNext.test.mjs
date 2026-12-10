@@ -39,3 +39,5 @@ test("Next conserva acceso al monorepo y estilos locales sin colores duplicados"
     for (const [, token] of css.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(tokens.has(token), token);
   }
 });
+
+// Comprueba la integración de los tokens de diseño en la aplicación Next.js.
