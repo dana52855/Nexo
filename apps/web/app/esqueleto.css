@@ -32,7 +32,7 @@
 .plaza-vacia { display: flex; flex: 1; width: 100%; flex-direction: column; align-items: center; justify-content: center; gap: var(--espacio-2); text-decoration: none; border: 1px dashed var(--color-borde-fuerte); border-radius: var(--radio-md); color: var(--color-texto); padding: var(--espacio-2); }
 .plaza-vacia span { font-size: 2.5rem; color: var(--color-acento); }
 .plaza-nexo small { color: var(--color-texto-suave); }
-.arte-unidad { width: 100%; aspect-ratio: 2 / 3; background-image: url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/cuerpos-completos.png"); background-repeat: no-repeat; }
+.arte-unidad { width: 100%; aspect-ratio: 2 / 3;  }
 .plaza-nexo button { padding: var(--espacio-2); width: 100%; margin-top: var(--espacio-2); }
 .lateral-nexo { display: grid; gap: var(--espacio-4); }
 .lateral-nexo .panel-equipo { padding: var(--espacio-4); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); background: var(--color-superficie); }
@@ -59,7 +59,7 @@
 .vista-campana .titulo-nexo > p { font-size: var(--texto-sm); max-width: 22rem; margin: 0; }
 .vista-campana .misiones-nexo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espacio-3); }
 .vista-campana .mision-nexo { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; overflow: hidden; background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio-md); }
-.mini-escenario { aspect-ratio: 2.05 / 1; position: relative; isolation: isolate; overflow: hidden; background-color: var(--color-fondo-profundo); background-image: var(--arte-ciudad, linear-gradient(145deg, var(--color-superficie-elevada), var(--color-fondo-profundo))); background-size: cover; background-position: center; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--espacio-1); padding: var(--espacio-3); }
+.mini-escenario { aspect-ratio: 2.05 / 1; position: relative; isolation: isolate; overflow: hidden; background-color: var(--color-fondo-profundo); background-image: linear-gradient(145deg, var(--color-superficie-elevada), var(--color-fondo-profundo)); background-size: cover; background-position: center; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--espacio-1); padding: var(--espacio-3); }
 .imagen-mision { object-fit: cover; z-index: -1; }
 .riesgo-mision, .mision-prioritaria { border-radius: var(--radio-pildora); font-size: var(--texto-xs); padding: var(--espacio-1) var(--espacio-2); font-weight: 700; }
 .riesgo-mision { color: var(--color-texto); background: var(--color-fondo-profundo); border: 1px solid var(--color-borde-fuerte); }
@@ -96,8 +96,6 @@
   .vista-campana .seccion-misiones { padding-top: var(--espacio-7); }
 }
 
-/* Recorte de referencia provisional, únicamente si la API no proporciona arte. */
-.vista-campana, .vista-formacion { --arte-ciudad: url("data:image/webp;base64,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"); }
 
 /* Vistas operativas: composición de las referencias de escritorio. */
 .vista-catalogo, .vista-equipos, .vista-formacion { width: min(90%, 64rem); padding-inline: 0; margin-inline: auto; }
@@ -116,7 +114,7 @@
 .sugeridos-nexo strong { color: var(--color-acento); }
 .sugeridos-nexo a { color: inherit; text-decoration: none; }
 .vista-formacion .dos-columnas > section { display: contents; }
-.vista-formacion .cuartel-nexo { grid-column: 1 / -1; min-height: 25rem; display: flex; flex-direction: column; border: 2px solid var(--color-borde-fuerte); background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-fondo-profundo) 38%, transparent), color-mix(in srgb, var(--color-fondo-profundo) 48%, transparent)), url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad.png"), var(--arte-ciudad, none); background-position: center; background-size: cover; padding: var(--espacio-5); }
+.vista-formacion .cuartel-nexo { grid-column: 1 / -1; min-height: 25rem; display: flex; flex-direction: column; border: 2px solid var(--color-borde-fuerte); background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-fondo-profundo) 28%, transparent), color-mix(in srgb, var(--color-fondo-profundo) 38%, transparent)), url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad-misiones.png"); background-position: center; background-size: cover; padding: var(--espacio-5); }
 .vista-formacion .leyenda-cuartel { color: var(--color-acento); font-size: var(--texto-xs); text-transform: uppercase; letter-spacing: var(--interletra-etiqueta); }
 .vista-formacion .leyenda-cuartel h2 { margin: 0; font-size: inherit; }
 .vista-formacion .plazas-nexo { flex: 1; align-items: end; min-height: 17rem; gap: var(--espacio-6); }
@@ -133,7 +131,7 @@
 .vista-campana .seccion-misiones { max-width: 64rem; }
 .vista-campana .mision-nexo { border-width: 2px; transition: border-color var(--duracion-rapida); }
 .vista-campana .mision-nexo:hover, .vista-campana .mision-nexo:focus-within { border-color: var(--color-acento); }
-.vista-campana .mini-escenario { aspect-ratio: 2.05 / 1; background-image: url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad.png"), var(--arte-ciudad, none); }
+.vista-campana .mini-escenario { aspect-ratio: 2.05 / 1; background-image: url("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad-misiones.png"); }
 .vista-campana .mini-escenario .imagen-mision { z-index: 0; }
 .riesgo-mision, .mision-prioritaria { position: relative; z-index: 1; }
 .vista-campana .resumen-mision { padding: var(--espacio-5); }
