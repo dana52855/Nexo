@@ -1,34 +1,41 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import styles from "./RetratoHeroe.module.css";
 import type { Heroe } from "../../../packages/dominio/tipos";
 
-export function RetratoHeroe({ heroe }: { heroe: Heroe }) {
+const origen = "https://frontend-ucaldas-yanethm.fly.dev";
+
+function urlDocente(ruta: string) {
+  try {
+    const url = new URL(ruta, origen);
+    return url.origin === origen ? url.href : undefined;
+  } catch { return undefined; }
+}
+
+export function RetratoHeroe({ heroe, cuerpoCompleto = false }: { heroe: Heroe; cuerpoCompleto?: boolean }) {
+  const [fallo, setFallo] = useState(false);
   const arte = heroe.arte;
   if (!arte) return null;
   const { retrato, columna, fila, columnas, filas } = arte;
   if (![columna, fila, columnas, filas].every(Number.isInteger) ||
       columnas < 1 || filas < 1 || columna < 0 || fila < 0 ||
       columna >= columnas || fila >= filas) return null;
-
-  let url: URL;
-  try {
-    url = new URL(retrato, "https://frontend-ucaldas-yanethm.fly.dev");
-  } catch {
-    return null;
-  }
-  // Solo el origen público docente; no permitir URLs arbitrarias en el optimizador.
-  if (url.origin !== "https://frontend-ucaldas-yanethm.fly.dev") return null;
+  const completo = cuerpoCompleto && !fallo;
+  const url = urlDocente(completo ? arte.cuerpoCompleto ?? "/imagenes/nexo/cuerpos-completos.png" : retrato);
+  if (!url) return null;
 
   return (
-    <div className={styles.retrato}>
+    <div className={completo ? styles.cuerpoCompleto : styles.retrato}>
       <div className={styles.lamina} style={{
         width: `${columnas * 100}%`,
         height: `${filas * 100}%`,
         left: `${-columna * 100}%`,
         top: `${-fila * 100}%`,
       }}>
-        <Image src={url.href} alt="" fill loading="lazy"
-          sizes={`(max-width: 600px) ${columnas * 100}vw, ${columnas * 320}px`} />
+        <Image key={url} src={url} alt="" fill loading="lazy" unoptimized
+          sizes="100vw" onError={completo ? () => setFallo(true) : undefined} />
       </div>
     </div>
   );
