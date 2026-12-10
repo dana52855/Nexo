@@ -73,12 +73,13 @@
   gap: clamp(1rem, 2vw, 2rem);
 }
 .cabecera nav {
-  justify-content: flex-start;
-  gap: clamp(.65rem, 1.4vw, 1.25rem);
-  font-size: var(--texto-base);
+  justify-content: center;
+  justify-self: stretch;
+  gap: clamp(.5rem, 1vw, 1rem);
+  font-size: var(--texto-sm);
 }
 .cabecera nav a {
-  padding-block: var(--espacio-3);
+  padding-block: var(--espacio-2);
   white-space: nowrap;
   border-bottom: 2px solid transparent;
 }
@@ -119,17 +120,20 @@
 .cabecera a.ingresar:hover {
   background: var(--color-acento-hover);
 }
-@media (max-width: 1100px) {
+@media (max-width: 1020px) {
   .cabecera, .operaciones {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
-  .cabecera nav { grid-column: 1 / -1; grid-row: 2; }
+  .cabecera nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
   .central { justify-self: center; }
 }
 @media (max-width: 540px) {
   .cabecera, .operaciones { gap: var(--espacio-2); }
   .central { font-size: var(--texto-xs); letter-spacing: .08em; }
   .cabecera a.ingresar { min-width: 0; min-height: 2.75rem; padding: var(--espacio-2) var(--espacio-3); font-size: var(--texto-sm); }
-  .cabecera nav { font-size: var(--texto-sm); gap: var(--espacio-2) var(--espacio-3); }
+  .cabecera nav { font-size: var(--texto-xs); gap: var(--espacio-2) var(--espacio-3); }
   .cabecera .sesion { flex-wrap: wrap; min-width: 0; }
 }
+
+/* El contador acompaña el tamaño compacto de la navegación. */
+.cabecera nav .contador { width: 1.15rem; height: 1.15rem; font-size: var(--texto-xs); }
