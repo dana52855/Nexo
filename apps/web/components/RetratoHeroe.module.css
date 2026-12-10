@@ -1,6 +1,6 @@
 .retrato {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   margin-bottom: var(--espacio-3);
   border-radius: var(--radio-md);
@@ -15,4 +15,4 @@
   object-fit: fill;
 }
 
-.cuerpoCompleto { position: relative; aspect-ratio: 2 / 3; overflow: hidden; width: auto; height: 100%; max-width: 100%; margin: 0 auto; }
+.cuerpoCompleto { position: relative; aspect-ratio: 3 / 4; overflow: hidden; width: auto; height: 100%; max-width: 100%; max-height: 300px; margin: 0 auto; }
