@@ -24,7 +24,7 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
     <main className="pagina vista-campana">
       <section className="portada-nexo" aria-labelledby="titulo-portada">
         <Image src={origenArte + "/imagenes/nexo/guardianes.png"}
-          alt="Tres guardianes de Ciudad Nexo" fill priority sizes="100vw" className="arte-portada" />
+          alt="Tres guardianes de Ciudad Nexo" fill priority unoptimized sizes="100vw" className="arte-portada" />
         <div className="portada-texto">
           <p className="kicker">Ciudad Nexo / Sector 07</p>
           <h1 id="titulo-portada">El mañana<br />necesita<br /><em>un equipo.</em></h1>
@@ -50,7 +50,7 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
               return (
                 <article key={mision.id} className="mision-nexo">
                   <div className="mini-escenario">
-                    {imagen && <Image src={imagen} alt="" fill sizes="(max-width: 600px) 90vw, 300px" className="imagen-mision" />}
+                    {imagen && <Image src={imagen} alt="" fill unoptimized sizes="(max-width: 600px) 90vw, 300px" className="imagen-mision" />}
                     {mision.riesgo && <span className="riesgo-mision">Riesgo {mision.riesgo}</span>}
                     {mision.prioritaria && <span className="mision-prioritaria">Prioritaria</span>}
                   </div>
