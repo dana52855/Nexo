@@ -34,8 +34,7 @@ export function DetalleMision({ misionId, token }: { misionId: number; token?: s
   }, [misionId, intento, token, gestionarErrorPrivado]);
 
   return (
-    <section aria-labelledby="briefing-mision">
-      <h2 id="briefing-mision">Briefing de la misión</h2>
+    <section className="sugeridos-nexo" aria-label="Héroes sugeridos por GraphQL">
       {estado.tipo === "cargando" && <p role="status">Consultando misión…</p>}
       {estado.tipo === "error" && (
         <>
@@ -48,19 +47,10 @@ export function DetalleMision({ misionId, token }: { misionId: number; token?: s
       )}
       {estado.tipo === "listo" && (
         <>
-          <h3>{estado.mision.nombre}</h3>
-          <p>Lugar: {estado.mision.lugar.nombre}</p>
-          <h4>Héroes de la misión</h4>
-          {estado.mision.heroes.length === 0 ? <p>Sin héroes asociados.</p> : (
-            <ul className="lista-rendering">
-              {estado.mision.heroes.map(heroe => (
-                <li key={heroe.id}>
-                  <Link href={`/heroes/${heroe.id}`}>{heroe.nombre}</Link>
-                  <p>{heroe.rol}</p>
-                </li>
-              ))}
-            </ul>
-          )}
+          <strong>Sugeridos (GraphQL · {estado.mision.lugar.nombre}): </strong>
+          {estado.mision.heroes.length === 0 ? <span>Sin héroes asociados.</span> : estado.mision.heroes.map((heroe, indice) => (
+            <span key={heroe.id}>{indice > 0 && " · "}<Link href={`/heroes/${heroe.id}`}>{heroe.nombre}</Link> ({heroe.rol})</span>
+          ))}
         </>
       )}
     </section>
