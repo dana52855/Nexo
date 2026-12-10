@@ -9,25 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Consultar metadatos públicos
+      - name: Comprobar archivos originales
         run: |
           node --input-type=module <<'NODE'
           const base = 'https://frontend-ucaldas-yanethm.fly.dev';
-          for (const path of ['/api/nexo/v2/catalogo', '/api/nexo/v2/lugares/1', '/api/nexo/v2/heroes/1', '/api/nexo/v2/misiones/1', '/ejemplos/nexo/nexo.css']) {
-            try {
-              const r = await fetch(base + path, {signal: AbortSignal.timeout(15000)});
-              console.log(path, r.status);
-              if (!r.ok) continue;
-              if (path.endsWith('.css')) {
-                const css = await r.text();
-                console.log(css.match(/url\([^)]*\)/g));
-                continue;
-              }
-              const data = await r.json();
-              if (path.endsWith('/catalogo')) {
-                console.log('keys', Object.keys(data));
-                for (const [key,value] of Object.entries(data)) console.log(key, JSON.stringify(Array.isArray(value) ? value[0] : value)?.slice(0,6000));
-              } else console.log(JSON.stringify(data).slice(0,6000));
-            } catch (e) { console.log(String(e), String(e.cause ?? '')); }
+          for (const name of ['guardianes.png', 'agentes.png', 'cuerpos-completos.png', 'ciudad-misiones.png']) {
+            const r = await fetch(base + '/imagenes/nexo/' + name);
+            const b = Buffer.from(await r.arrayBuffer());
+            console.log(name, r.status, r.headers.get('content-type'), b.length, r.ok && b.length > 24 ? [b.readUInt32BE(16), b.readUInt32BE(20)] : null);
           }
+          const css = await (await fetch(base + '/ejemplos/nexo/nexo.css')).text();
+          console.log([...css.matchAll(/[^{}]*(?:cuerpo-completo|mini-escenario|fondo-cuartel|visual-heroe)[^{}]*\{[^{}]*\}/g)].map(m => m[0]).join('\n'));
           NODE
