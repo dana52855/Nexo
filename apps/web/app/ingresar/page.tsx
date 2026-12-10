@@ -8,3 +8,6 @@ export default function Ingresar() {
     </main>
   );
 }
+
+
+//Muestra la página de inicio de sesión utilizando el componente `FormularioAcceso` para ingresar las credenciales del usuario.

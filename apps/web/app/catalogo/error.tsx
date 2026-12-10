@@ -16,3 +16,9 @@ export default function ErrorCatalogo({ reset }: { error: Error & { digest?: str
     </main>
   );
 }
+
+
+
+
+
+//Muestra un mensaje de error cuando no se puede cargar el catálogo y permite reintentar la carga mediante un botón.

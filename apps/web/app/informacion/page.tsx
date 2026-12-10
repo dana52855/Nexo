@@ -12,3 +12,5 @@ export default function Informacion() {
     </main>
   );
 }
+
+//Muestra información estática sobre Nexo sin consultar la API ni depender de la sesión del usuario, y permite acceder al catálogo.

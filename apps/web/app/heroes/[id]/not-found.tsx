@@ -9,3 +9,5 @@ export default function HeroeNoEncontrado() {
     </main>
   );
 }
+
+//Muestra un mensaje cuando el héroe no existe o su identificador no es válido, y permite regresar al catálogo.

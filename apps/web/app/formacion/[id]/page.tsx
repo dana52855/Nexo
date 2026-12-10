@@ -16,3 +16,5 @@ export default async function Formacion({ params }: Props) {
   const { misiones } = esquemaMisiones.parse(datos);
   return <FormacionCliente misionId={misionId} publicas={misiones} heroes={heroes} />;
 }
+
+//Permite formar equipos para una misión específica, validando su identificador, obteniendo los héroes y las misiones desde la API y enviándolos al componente `FormacionCliente`.

@@ -9,3 +9,5 @@ export default function ErrorPagina({ reset }: { error: Error & { digest?: strin
     </main>
   );
 }
+
+//Muestra un mensaje de error cuando una página no se puede cargar y permite reintentar mediante la función `reset()`.

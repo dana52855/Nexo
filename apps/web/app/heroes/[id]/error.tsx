@@ -12,3 +12,5 @@ export default function ErrorHeroe({ reset }: { error: Error & { digest?: string
     </main>
   );
 }
+
+//Muestra un mensaje de error cuando no se puede cargar el expediente de un héroe y permite reintentar la carga mediante un botón.

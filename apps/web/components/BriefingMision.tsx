@@ -36,3 +36,5 @@ export function BriefingMision({ mision, texto = "Ver briefing y requisitos ↗"
     </dialog>
   </>;
 }
+
+//Muestra una ventana emergente con los detalles de una misión, incluyendo su objetivo, nivel de riesgo, presupuesto, potencia mínima, cantidad de héroes y roles obligatorios. Utiliza `useRef` para abrir y cerrar la ventana y `useId` para mejorar la accesibilidad. También permite acceder a la formación del equipo para esa misión.

@@ -18,3 +18,5 @@ export default async function Coordinacion() {
     </main>
   );
 }
+
+//Permite publicar misiones mediante un formulario protegido, utilizando los roles disponibles de los héroes del catálogo.

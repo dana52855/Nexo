@@ -11,3 +11,5 @@ export default async function Campana() {
   const { misiones } = esquemaMisiones.parse(datos);
   return <CampanaCliente publicas={misiones} totalHeroes={heroes.length} />;
 }
+
+//Carga los héroes y las misiones desde la API y muestra la página principal de la campaña mediante el componente `CampanaCliente`.

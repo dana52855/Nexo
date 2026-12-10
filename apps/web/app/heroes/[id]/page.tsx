@@ -26,3 +26,5 @@ export default async function ExpedienteHeroe({ params }: Props) {
   if (heroe.id !== numero) throw new Error("Héroe inválido");
   return <ExpedienteCliente heroe={heroe} />;
 }
+
+//Obtiene el expediente de un héroe mediante su identificador, valida los datos con Zod, controla los errores y muestra su información mediante el componente `ExpedienteCliente`.

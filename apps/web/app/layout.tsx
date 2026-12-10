@@ -37,3 +37,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
+
+
+//Define la estructura general de Nexo, incluyendo los estilos globales, las fuentes, los metadatos, la cabecera, los proveedores de contexto y el pie de página compartidos por toda la aplicación.

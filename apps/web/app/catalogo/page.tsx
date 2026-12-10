@@ -18,3 +18,5 @@ export default async function Catalogo() {
     </main>
   );
 }
+
+//Obtiene y muestra el catálogo completo de héroes disponibles, permitiendo explorar sus expedientes y acceder a la formación de equipos.

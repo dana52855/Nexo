@@ -9,3 +9,5 @@ export default function MisEquipos() {
     </main>
   );
 }
+
+//Muestra la sección de equipos guardados y permite gestionar los equipos y sus recursos.

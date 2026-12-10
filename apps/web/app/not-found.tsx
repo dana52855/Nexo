@@ -9,3 +9,5 @@ export default function NotFound() {
     </main>
   );
 }
+
+//Muestra un mensaje cuando una página no existe y permite regresar a la página principal de Nexo.

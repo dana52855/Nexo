@@ -129,3 +129,5 @@ export function AsignadorEquipo({ misionId, revisionEquipos }: { misionId: numbe
   if (!sesion) return <p><Link href="/ingresar">Ingresa</Link> para asignar un equipo guardado.</p>;
   return <AsignadorPrivado key={sesion.token + ":" + misionId} token={sesion.token} misionId={misionId} revisionEquipos={revisionEquipos} />;
 }
+
+//Permite seleccionar y asignar equipos guardados a una misión mediante la API, verificando la sesión del usuario, evitando asignaciones duplicadas y controlando los errores.

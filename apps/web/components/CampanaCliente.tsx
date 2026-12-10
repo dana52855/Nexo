@@ -74,3 +74,5 @@ export function CampanaCliente({ publicas, totalHeroes }: { publicas: MisionCamp
     </main>
   );
 }
+
+//Muestra la página principal de Nexo y las misiones disponibles. Utiliza `useMisiones` para obtener y actualizar las misiones, `.map()` para mostrar cada una con su imagen, descripción, presupuesto, potencia y roles requeridos, y `BriefingMision` para consultar sus detalles. También controla los estados de carga y error.

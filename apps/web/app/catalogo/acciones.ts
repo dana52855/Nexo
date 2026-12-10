@@ -19,3 +19,7 @@ export async function actualizarCatalogoCompleto() {
     return { ok: false as const, error: "No se pudo actualizar el catálogo. Intenta nuevamente." };
   }
 }
+
+
+
+//Permite actualizar el catálogo desde el servidor, ya sea por página o de forma completa, controlando los errores durante la actualización.

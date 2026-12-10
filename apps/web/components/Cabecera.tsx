@@ -85,3 +85,5 @@ export function Cabecera() {
     </header>
   );
 }
+
+//Define la cabecera y el menú de navegación de Nexo. Utiliza `usePathname` para identificar la página actual, `useEquipo` para mostrar la cantidad de héroes seleccionados y `useSesion` para controlar la autenticación. También permite cerrar sesión, gestionar errores y mostrar el enlace de Coordinación únicamente a los usuarios con ese rol.
